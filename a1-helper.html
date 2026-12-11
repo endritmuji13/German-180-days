@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1 Core Helper · Basiswortschatz &amp; Grammatik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+  <!-- TOP NAVIGATION -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html"
+           class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+          ← Zurück zum Hub
+        </a>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900">📘 A1 Core Helper</h1>
+          <p class="text-xs text-slate-500">Schnellhilfe für Basis-Grammatik, Artikel, Verben &amp; W-Fragen</p>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="switchTab('grammar')" id="tabGrammar"
+                class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold transition">
+          Grammatik-Regeln
+        </button>
+        <button onclick="switchTab('vocab')" id="tabVocab"
+                class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition">
+          A1 Basiswortschatz
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- SECTION 1: CORE A1 GRAMMAR RULES -->
+    <section id="grammarSection" class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- CARD 1: WORD ORDER -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">1. Satzbau (Word Order)</span>
+          <h2 class="font-bold text-base">Position des Verbs (V2-Regel)</h2>
+          <ul class="text-sm text-slate-700 space-y-1.5 leading-relaxed">
+            <li><strong>Aussagesatz:</strong> Konjugiertes Verb immer auf <strong>Position 2</strong>.<br/>
+              <span class="text-xs text-slate-500">Ich <u>lerne</u> heute Deutsch. / Heute <u>lerne</u> ich Deutsch.</span></li>
+            <li><strong>Ja/Nein-Frage:</strong> Verb auf <strong>Position 1</strong>.<br/>
+              <span class="text-xs text-slate-500"><u>Hast</u> du heute Zeit?</span></li>
+            <li><strong>W-Frage:</strong> W-Wort auf Pos. 1, Verb auf <strong>Position 2</strong>.<br/>
+              <span class="text-xs text-slate-500">Wann <u>fährt</u> der Zug ab?</span></li>
+            <li><strong>Satzklammer (Modalverb / Perfekt):</strong> Verb 2 am Ende.<br/>
+              <span class="text-xs text-slate-500">Ich <u>muss</u> heute viel <u>lernen</u>. / Ich <u>habe</u> gestern <u>gearbeitet</u>.</span></li>
+          </ul>
+        </div>
+
+        <!-- CARD 2: ARTICLES & CASES -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">2. Artikel &amp; Fälle</span>
+          <h2 class="font-bold text-base">Nominativ, Akkusativ &amp; Dativ</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500">
+                  <th class="py-1.5">Fall</th>
+                  <th class="py-1.5 text-blue-700">Maskulin</th>
+                  <th class="py-1.5 text-rose-700">Feminin</th>
+                  <th class="py-1.5 text-emerald-700">Neutral</th>
+                  <th class="py-1.5">Plural</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-1.5 font-semibold">Nominativ (Wer?)</td>
+                  <td>der / ein</td>
+                  <td>die / eine</td>
+                  <td>das / ein</td>
+                  <td>die / -</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 font-semibold">Akkusativ (Wen?)</td>
+                  <td class="font-bold text-blue-700">den / einen</td>
+                  <td>die / eine</td>
+                  <td>das / ein</td>
+                  <td>die / -</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 font-semibold">Dativ (Wem?)</td>
+                  <td class="font-bold">dem / einem</td>
+                  <td class="font-bold">der / einer</td>
+                  <td class="font-bold">dem / einem</td>
+                  <td class="font-bold">den (+n)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-500">Merke: Im Akkusativ ändert sich nur <strong>der → den</strong> (ein → einen).</p>
+        </div>
+
+        <!-- CARD 3: MODAL VERBS -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full">3. Modalverben</span>
+          <h2 class="font-bold text-base">Präsens (ich / er-sie-es sind gleich!)</h2>
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-700">
+            <div class="p-2 rounded-xl bg-slate-50"><strong>können:</strong> ich kann, du kannst, er kann, wir können</div>
+            <div class="p-2 rounded-xl bg-slate-50"><strong>müssen:</strong> ich muss, du musst, er muss, wir müssen</div>
+            <div class="p-2 rounded-xl bg-slate-50"><strong>wollen:</strong> ich will, du willst, er will, wir wollen</div>
+            <div class="p-2 rounded-xl bg-slate-50"><strong>dürfen:</strong> ich darf, du darfst, er darf, wir dürfen</div>
+            <div class="p-2 rounded-xl bg-slate-50"><strong>sollen:</strong> ich soll, du sollst, er soll, wir sollen</div>
+            <div class="p-2 rounded-xl bg-slate-50"><strong>möchten:</strong> ich möchte, du möchtest, er möchte</div>
+          </div>
+        </div>
+
+        <!-- CARD 4: NEGATION & PREPOSITIONS -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">4. Negation &amp; Präpositionen</span>
+          <h2 class="font-bold text-base">nicht vs. kein &amp; Wichtige Präpositionen</h2>
+          <ul class="text-sm text-slate-700 space-y-1.5 leading-relaxed">
+            <li><strong>kein / keine:</strong> Vor Nomen ohne Artikel oder mit <em>ein/eine</em>.<br/>
+              <span class="text-xs text-slate-500">Ich habe <u>keine</u> Zeit. / Das ist <u>kein</u> Problem.</span></li>
+            <li><strong>nicht:</strong> Vor Adjektiven, Adverbien, Namen und am Satzende bei Verben.<br/>
+              <span class="text-xs text-slate-500">Das ist <u>nicht</u> teuer. / Ich komme heute <u>nicht</u>.</span></li>
+            <li><strong>Zeit-Präpositionen:</strong> <u>am</u> Montag, <u>um</u> 8 Uhr, <u>im</u> Januar / Sommer.</li>
+            <li><strong>Immer mit Dativ:</strong> aus, bei, mit, nach, seit, von, zu.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: CORE A1 VOCABULARY -->
+    <section id="vocabSection" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="filterVocab('ALL')" class="vcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white" data-cat="ALL">Alle</button>
+          <button onclick="filterVocab('W-Fragen')" class="vcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700" data-cat="W-Fragen">W-Fragen</button>
+          <button onclick="filterVocab('Verben')" class="vcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700" data-cat="Verben">Basisverben</button>
+          <button onclick="filterVocab('Zeit & Ort')" class="vcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700" data-cat="Zeit & Ort">Zeit &amp; Ort</button>
+          <button onclick="filterVocab('Konnektoren')" class="vcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700" data-cat="Konnektoren">Konnektoren</button>
+        </div>
+
+        <input id="vocabSearch" type="text" oninput="renderVocab()"
+               placeholder="Wort suchen (Deutsch / Englisch)..."
+               class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-200 text-sm" />
+      </div>
+
+      <div id="vocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const A1_WORDS = [
+      { de: 'wer / was', en: 'who / what', cat: 'W-Fragen', ex: 'Wer ist das? Was machst du?' },
+      { de: 'wo / wohin / woher', en: 'where / where to / where from', cat: 'W-Fragen', ex: 'Woher kommst du? Wohin gehst du?' },
+      { de: 'wann / wie lange', en: 'when / how long', cat: 'W-Fragen', ex: 'Wann beginnt der Kurs?' },
+      { de: 'warum / weshalb', en: 'why', cat: 'W-Fragen', ex: 'Warum lernst du Deutsch?' },
+      { de: 'wie viel / wie viele', en: 'how much / how many', cat: 'W-Fragen', ex: 'Wie viele Geschwister hast du?' },
+      { de: 'sein (ist · war · gewesen)', en: 'to be', cat: 'Verben', ex: 'Ich bin müde. Gestern war ich zu Hause.' },
+      { de: 'haben (hat · hatte · gehabt)', en: 'to have', cat: 'Verben', ex: 'Wir haben heute viel Zeit.' },
+      { de: 'werden (wird · wurde · geworden)', en: 'to become / will', cat: 'Verben', ex: 'Er wird Arzt.' },
+      { de: 'gehen (geht · ging · gegangen)', en: 'to go / walk', cat: 'Verben', ex: 'Ich gehe jetzt nach Hause.' },
+      { de: 'kommen (kommt · kam · gekommen)', en: 'to come', cat: 'Verben', ex: 'Kommst du morgen mit?' },
+      { de: 'machen (macht · machte · gemacht)', en: 'to do / make', cat: 'Verben', ex: 'Was machst du am Wochenende?' },
+      { de: 'brauchen (braucht · brauchte · gebraucht)', en: 'to need', cat: 'Verben', ex: 'Ich brauche Hilfe.' },
+      { de: 'wissen (weiß · wusste · gewusst)', en: 'to know (a fact)', cat: 'Verben', ex: 'Ich weiß es leider nicht.' },
+      { de: 'kennen (kennt · kannte · gekannt)', en: 'to know (a person/place)', cat: 'Verben', ex: 'Kennst du Berlin?' },
+      { de: 'heute / gestern / morgen', en: 'today / yesterday / tomorrow', cat: 'Zeit & Ort', ex: 'Gestern war Sonntag, heute ist Montag.' },
+      { de: 'immer / oft / manchmal / nie', en: 'always / often / sometimes / never', cat: 'Zeit & Ort', ex: 'Ich trinke morgens immer Kaffee.' },
+      { de: 'schon / noch / erst', en: 'already / still / only (not until)', cat: 'Zeit & Ort', ex: 'Bist du schon fertig? Es ist erst 7 Uhr.' },
+      { de: 'links / rechts / geradeaus', en: 'left / right / straight ahead', cat: 'Zeit & Ort', ex: 'Gehen Sie bitte geradeaus und dann links.' },
+      { de: 'und / oder / aber / denn', en: 'and / or / but / because (Pos. 0)', cat: 'Konnektoren', ex: 'Ich möchte kommen, aber ich habe keine Zeit.' },
+      { de: 'deshalb / trotzdem / dann', en: 'therefore / nevertheless / then', cat: 'Konnektoren', ex: 'Es regnet, deshalb bleibe ich zu Hause.' }
+    ];
+
+    let activeCat = 'ALL';
+
+    function switchTab(tab) {
+      const isGrammar = tab === 'grammar';
+      document.getElementById('grammarSection').classList.toggle('hidden', !isGrammar);
+      document.getElementById('vocabSection').classList.toggle('hidden', isGrammar);
+
+      document.getElementById('tabGrammar').className = isGrammar
+        ? 'px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold transition'
+        : 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition';
+
+      document.getElementById('tabVocab').className = !isGrammar
+        ? 'px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold transition'
+        : 'px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition';
+
+      if (!isGrammar) renderVocab();
+    }
+
+    function filterVocab(cat) {
+      activeCat = cat;
+      document.querySelectorAll('.vcat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'vcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white'
+          : 'vcat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700';
+      });
+      renderVocab();
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderVocab() {
+      const q = document.getElementById('vocabSearch').value.trim().toLowerCase();
+      const filtered = A1_WORDS.filter(w => {
+        if (activeCat !== 'ALL' && w.cat !== activeCat) return false;
+        if (q && !w.de.toLowerCase().includes(q) && !w.en.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById('vocabGrid').innerHTML = filtered.map(w => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">${w.cat}</span>
+              <button onclick="speak('${w.ex.replace(/'/g, "\\'")}')" class="text-xs px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200">🔊 Hören</button>
+            </div>
+            <h3 class="font-bold text-slate-900 mt-2 text-sm">${w.de}</h3>
+            <p class="text-xs text-emerald-700 font-medium">${w.en}</p>
+          </div>
+          <p class="text-xs text-slate-600 bg-slate-50 p-2 rounded-xl mt-1">${w.ex}</p>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
