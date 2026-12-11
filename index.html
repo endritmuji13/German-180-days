@@ -3,344 +3,1494 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>180-Tage Deutsch-Programm · Study Hub</title>
+  <title>180-Tage Deutsch-Hub (A2 → B2)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .editorial-serif {
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .day-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .day-card:hover {
+      transform: translateY(-2px);
+    }
+    .token-chip {
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .token-chip:hover {
+      transform: translateY(-1px);
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen">
+<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-slate-900">
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+  <!-- =====================================================================
+       TOP NAVIGATION BAR
+       ===================================================================== -->
+  <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center text-sm shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-300 font-extrabold flex items-center justify-center text-sm shadow-sm tracking-tight">
           180D
         </div>
         <div>
-          <h1 class="text-lg font-bold tracking-tight text-slate-900">180-Tage Deutsch-Hub</h1>
-          <p class="text-xs text-slate-500">A2 → B2 Intensivprogramm · Gemeinsam lernen</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+              180-Tage Deutsch-Hub
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-950 border border-amber-200">
+              A2 → B2
+            </span>
+          </div>
+          <p class="text-xs text-slate-500" data-en="6-Month Intensive Program · Shared Study Hub">
+            6-Monats-Intensivprogramm · Gemeinsamer Lern-Hub
+          </p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2.5">
-        <!-- PROMINENT A1 CORE HELPER BUTTON -->
-        <a href="a1-helper.html"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-sm shadow-sm transition">
+      <!-- Navigation & Global Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Prominent A1 Core Helper Link -->
+        <a
+          href="a1-helper.html"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-xs transition"
+        >
           <span>📘</span>
           <span>A1 Core Helper</span>
         </a>
 
-        <button onclick="exportProgress()"
-                class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
-          Fortschritt sichern
+        <!-- Global English Translation ON/OFF Toggle -->
+        <button
+          id="toggle-english-btn"
+          type="button"
+          aria-pressed="true"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm transition cursor-pointer"
+        >
+          <span id="english-toggle-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="english-toggle-label">English: ON</span>
         </button>
+
+        <!-- Backup & Restore JSON -->
+        <button
+          id="export-progress-btn"
+          type="button"
+          class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer"
+        >
+          <span class="en-label">Export JSON</span><span class="de-only hidden">Sichern</span>
+        </button>
+
         <label class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer transition">
-          Importieren
-          <input type="file" accept=".json" onchange="importProgress(event)" class="hidden" />
+          <span class="en-label">Import JSON</span><span class="de-only hidden">Laden</span>
+          <input id="import-progress-input" type="file" accept="application/json,.json" class="hidden" />
         </label>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-    <!-- GLOBAL PROGRESS & TODAY'S FOCUS -->
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              Dein lokaler Lernstand
-            </span>
-            <h2 class="text-xl font-bold mt-2">Gesamtfortschritt (180 Tage)</h2>
-          </div>
-          <div class="text-right">
-            <div id="completedCount" class="text-2xl font-extrabold text-slate-900">0 / 180</div>
-            <div class="text-xs text-slate-500">Tage abgeschlossen</div>
-          </div>
-        </div>
-
-        <div class="mt-4">
-          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-            <div id="globalBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="flex justify-between text-xs text-slate-500 mt-1.5">
-            <span>Phase 1: A2→B1 (Tage 1–60)</span>
-            <span>Phase 2: B1 (Tage 61–120)</span>
-            <span>Phase 3: B2 (Tage 121–180)</span>
-          </div>
-        </div>
+    <!-- Status Banner (replaces browser alert/confirm) -->
+    <div id="status-banner" class="hidden rounded-xl border px-4 py-3 text-sm font-medium flex flex-wrap items-center justify-between gap-3">
+      <span id="status-banner-text"></span>
+      <div class="flex items-center gap-2">
+        <span id="status-banner-actions"></span>
+        <button id="dismiss-banner-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold hover:bg-black/5 cursor-pointer">
+          ✕
+        </button>
       </div>
+    </div>
 
-      <!-- TODAY'S FOCUS / DAY 1 LAUNCHER -->
-      <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+    <!-- =====================================================================
+         GLOBAL PROGRESS DASHBOARD & TODAY'S FOCUS (DAY 1)
+         ===================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left 7 Columns: Progress & Metrics -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Aktive Lektion</span>
-            <span id="day1Badge" class="text-xs bg-slate-800 px-2.5 py-0.5 rounded-full text-slate-200">Tag 1: 0%</span>
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                <span class="en-label">Personal Browser Progress · Private per User</span>
+                <span class="de-only hidden">Persönlicher Browser-Fortschritt</span>
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+                <span class="en-label">180-Day Curriculum Overview</span>
+                <span class="de-only hidden">180-Tage-Lernübersicht</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                <span class="en-label">Each friend’s progress is saved locally in their own browser.</span>
+                <span class="de-only hidden">Der Fortschritt jeder Person bleibt lokal im eigenen Browser gespeichert.</span>
+              </p>
+            </div>
+
+            <div class="text-right">
+              <div id="completed-days-kpi" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">0 / 180</div>
+              <div class="text-xs text-slate-500">
+                <span class="en-label">days completed</span>
+                <span class="de-only hidden">Tage erledigt</span>
+              </div>
+            </div>
           </div>
-          <h3 class="text-lg font-bold mt-2">Tag 1: Alltag &amp; Vergangenheit</h3>
-          <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-            25 Alltagswörter, Präteritum vs. Perfekt, Nebensätze (weil, dass, wenn) &amp; Shadowing.
+
+          <!-- Mini Stat Pills -->
+          <div class="mt-4 grid grid-cols-3 gap-2.5">
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <span class="en-label">Completion</span>
+                <span class="de-only hidden">Fortschritt</span>
+              </div>
+              <div id="percent-kpi" class="text-lg sm:text-xl font-extrabold text-amber-600 mt-0.5 tabular-nums">0%</div>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <span class="en-label">Best Streak</span>
+                <span class="de-only hidden">Längste Serie</span>
+              </div>
+              <div id="streak-kpi" class="text-lg sm:text-xl font-extrabold text-emerald-600 mt-0.5 tabular-nums">0d</div>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <span class="en-label">Ready Lessons</span>
+                <span class="de-only hidden">Bereite Tage</span>
+              </div>
+              <div id="ready-kpi" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5 tabular-nums">1</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phase Breakdown Bar -->
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-700 mb-2">
+            <span>
+              <span class="en-label">Phase Breakdown (60 Days per Phase)</span>
+              <span class="de-only hidden">Phasen-Übersicht (je 60 Tage)</span>
+            </span>
+            <span id="phase-counts-label" class="text-slate-500 tabular-nums">P1: 0/60 · P2: 0/60 · P3: 0/60</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex border border-slate-200/70">
+            <div id="phase1-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+            <div id="phase2-bar" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
+            <div id="phase3-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Days 1–60 (A2→B1)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>Days 61–120 (B1)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>Days 121–180 (B2)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Columns: Active Day 1 Focus Card -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950">
+              <span class="en-label">Active Lesson · Day 1</span>
+              <span class="de-only hidden">Aktive Lektion · Tag 1</span>
+            </span>
+            <span id="day1-live-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-300 border border-white/15 tabular-nums">
+              Day 1: 0%
+            </span>
+          </div>
+
+          <h3 class="text-xl sm:text-2xl font-extrabold mt-3 tracking-tight">
+            Tag 1: Alltag und Vergangenheit
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+            25 Vokabeln · Präteritum vs. Perfekt · Nebensätze (<em>weil, dass, wenn</em>) · Lesen &amp; Shadowing
           </p>
+          <p class="en-label text-xs text-amber-200/90 mt-1 italic">
+            Everyday life &amp; past tense: 25 words, Präteritum vs. Perfekt, subordinate clauses &amp; shadowing.
+          </p>
+
+          <div id="day1-live-detail" class="mt-3 text-xs text-slate-300 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+            <span class="en-label">Reads live progress from <code>deutsch_w1d1_state_v1</code> when opened on the same origin.</span>
+            <span class="de-only hidden">Liest Live-Fortschritt aus <code>deutsch_w1d1_state_v1</code>.</span>
+          </div>
         </div>
 
-        <div class="mt-4 flex flex-col gap-2">
-          <a href="day-01-alltag-und-vergangenheit.html"
-             class="w-full text-center py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
-            Tag 1 starten →
+        <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+          <a
+            href="day-01-alltag-und-vergangenheit.html"
+            class="flex-1 text-center py-2.5 px-4 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm transition"
+          >
+            <span class="en-label">Open Day 1 →</span>
+            <span class="de-only hidden">Tag 1 öffnen →</span>
           </a>
-          <a href="a1-helper.html"
-             class="w-full text-center py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-xs transition">
-            📘 A1 Grammatik &amp; Basiswortschatz öffnen
+          <a
+            href="a1-helper.html"
+            class="text-center py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-amber-300 font-semibold text-xs sm:text-sm border border-white/15 transition"
+          >
+            📘 A1 Helper
           </a>
         </div>
       </div>
     </section>
 
-    <!-- FILTER & SEARCH BAR -->
-    <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="setFilter('ALL')" data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">Alle (180)</button>
-        <button onclick="setFilter('READY')" data-filter="READY" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Verfügbar</button>
-        <button onclick="setFilter('DONE')" data-filter="DONE" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Erledigt</button>
-        <button onclick="setFilter('P1')" data-filter="P1" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tage 1–60</button>
-        <button onclick="setFilter('P2')" data-filter="P2" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tage 61–120</button>
-        <button onclick="setFilter('P3')" data-filter="P3" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tage 121–180</button>
+    <!-- =====================================================================
+         INTERACTIVE WORD-BY-WORD & GRAMMAR BREAKDOWN ANALYZER
+         ===================================================================== -->
+    <section aria-label="Word and Grammar Analyzer" class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">
+              <span class="en-label">Word &amp; Grammar Inspector</span>
+              <span class="de-only hidden">Wort- &amp; Grammatik-Analyse</span>
+            </span>
+            <span class="text-xs text-slate-500">
+              <span class="en-label">Click any word to inspect its lemma, case, gender/person &amp; tense</span>
+              <span class="de-only hidden">Klicke auf jedes Wort für Grundform, Fall, Genus &amp; Zeitform</span>
+            </span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">
+            <span class="en-label">Every Word, Case &amp; Tense Explained</span>
+            <span class="de-only hidden">Jedes Wort, jeder Fall &amp; jede Zeitform erklärt</span>
+          </h2>
+        </div>
+
+        <!-- Sentence Selector Pills -->
+        <div id="sentence-selector-pills" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <input id="searchInput" type="text" oninput="renderDays()"
-             placeholder="Tag oder Thema suchen (z. B. Tag 1, Alltag)..."
-             class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+      <!-- Interactive Clickable Sentence Tokens -->
+      <div class="mt-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div id="sentence-tokens-row" class="flex flex-wrap items-center gap-2"></div>
+          <button
+            id="speak-sentence-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer shrink-0"
+          >
+            <span>🔊</span>
+            <span class="en-label">Listen</span>
+            <span class="de-only hidden">Anhören</span>
+          </button>
+        </div>
+
+        <p id="sentence-translation-line" class="en-label text-xs sm:text-sm text-slate-600 italic mb-4"></p>
+
+        <!-- Detailed Breakdown Grid for Selected Word -->
+        <div id="word-inspector-card" class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/70">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="inspected-word-title" class="text-xl sm:text-2xl font-extrabold text-slate-900"></span>
+              <span id="inspected-pos-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white"></span>
+              <span id="inspected-lemma-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-200"></span>
+            </div>
+            <button
+              id="speak-word-btn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-semibold transition cursor-pointer"
+            >
+              🔊 <span class="en-label">Pronounce Word</span><span class="de-only hidden">Wort sprechen</span>
+            </button>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+            <div class="rounded-xl bg-white border border-slate-200/80 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                <span class="en-label">Case &amp; Gender / Form</span>
+                <span class="de-only hidden">Kasus &amp; Genus / Form</span>
+              </div>
+              <p id="inspected-case-text" class="mt-1 font-semibold text-slate-900"></p>
+              <p id="inspected-case-en" class="en-label mt-1 text-xs text-slate-600"></p>
+            </div>
+
+            <div class="rounded-xl bg-white border border-slate-200/80 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-purple-700">
+                <span class="en-label">Tense &amp; Verb Role</span>
+                <span class="de-only hidden">Zeitform &amp; Verbrolle</span>
+              </div>
+              <p id="inspected-tense-text" class="mt-1 font-semibold text-slate-900"></p>
+              <p id="inspected-tense-en" class="en-label mt-1 text-xs text-slate-600"></p>
+            </div>
+
+            <div class="rounded-xl bg-white border border-slate-200/80 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                <span class="en-label">Grammar &amp; Meaning Note</span>
+                <span class="de-only hidden">Erklärung &amp; Bedeutung</span>
+              </div>
+              <p id="inspected-note-de" class="mt-1 text-slate-800 leading-relaxed"></p>
+              <p id="inspected-note-en" class="en-label mt-1 text-xs text-slate-600 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- 180-DAY GRID -->
-    <section id="daysGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+    <!-- =====================================================================
+         FILTER & SEARCH CONTROLS FOR 180-DAY CURRICULUM
+         ===================================================================== -->
+    <section aria-label="Curriculum Filters" class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-filter="ALL" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer">
+            <span class="en-label">All 180</span><span class="de-only hidden">Alle (180)</span>
+          </button>
+          <button type="button" data-filter="READY" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            <span class="en-label">Available</span><span class="de-only hidden">Verfügbar</span>
+          </button>
+          <button type="button" data-filter="DONE" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            <span class="en-label">Completed</span><span class="de-only hidden">Erledigt</span>
+          </button>
+          <button type="button" data-filter="P1" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Days 1–60
+          </button>
+          <button type="button" data-filter="P2" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Days 61–120
+          </button>
+          <button type="button" data-filter="P3" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Days 121–180
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="day-search-input"
+            type="search"
+            placeholder="Search day or topic (e.g. Day 1, Alltag)..."
+            class="w-full sm:w-64 px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 cursor-pointer"
+          >
+            <span class="en-label">Reset</span><span class="de-only hidden">Zurücksetzen</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <span id="visible-results-count">Showing 180 of 180 days</span>
+        <span class="en-label">Tip: Click “Edit” on any day card to attach a new HTML file or update its title.</span>
+        <span class="de-only hidden">Tipp: Klicke auf „Bearbeiten“, um eine neue HTML-Datei zu verknüpfen.</span>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         180-DAY CURRICULUM GRID
+         ===================================================================== -->
+    <section id="days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
 
   </main>
 
-  <!-- EDIT LESSON MODAL -->
-  <div id="editModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="modalTitle" class="font-bold text-lg">Tag bearbeiten</h3>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+    <span>180-Tage Deutsch-Programm (A2 → B2) · Study Hub</span>
+    <button id="reset-hub-btn" type="button" class="text-rose-600 hover:underline font-medium cursor-pointer">
+      <span class="en-label">Reset Local Hub Data</span>
+      <span class="de-only hidden">Lokale Hub-Daten zurücksetzen</span>
+    </button>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL: EDIT DAY TITLE, LINK, STATUS & COMPLETION
+       ===================================================================== -->
+  <div id="edit-modal" class="fixed inset-0 bg-slate-900/55 hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="modal-day-heading" class="font-bold text-lg text-slate-900">Configure Day</h3>
+        <button id="close-modal-btn" type="button" class="px-2 py-1 rounded-lg text-slate-500 hover:bg-slate-100 font-bold cursor-pointer">✕</button>
       </div>
+
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Thema / Titel</label>
-          <input id="editTitle" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <label for="modal-title-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            German Topic / Title
+          </label>
+          <input id="modal-title-input" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900" />
         </div>
+
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">HTML-Dateiname (z. B. day-02.html)</label>
-          <input id="editFile" type="text" placeholder="day-02.html" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <label for="modal-en-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            English Subtitle / Focus
+          </label>
+          <input id="modal-en-input" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900" />
         </div>
-        <label class="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
-          <input id="editDone" type="checkbox" class="rounded text-emerald-600" />
-          <span>Als abgeschlossen markieren</span>
+
+        <div>
+          <label for="modal-file-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            HTML File Name or URL
+          </label>
+          <input id="modal-file-input" type="text" placeholder="day-02.html" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono text-slate-900" />
+        </div>
+
+        <label class="flex items-center gap-2.5 text-sm font-semibold text-slate-800 pt-1 cursor-pointer select-none">
+          <input id="modal-done-checkbox" type="checkbox" class="w-4 h-4 rounded accent-emerald-600" />
+          <span>Mark day as completed</span>
         </label>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Abbrechen</button>
-        <button onclick="saveDayEdit()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Speichern</button>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button id="cancel-modal-btn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+          Cancel
+        </button>
+        <button id="save-modal-btn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 cursor-pointer">
+          Save
+        </button>
       </div>
     </div>
   </div>
 
   <script>
-    const HUB_KEY = 'deutsch_180_hub_v1';
-    const DAY1_KEY = 'deutsch_w1d1_state_v1';
+    // =========================================================================
+    // STORAGE KEYS & CURRICULUM DATA
+    // =========================================================================
+    const HUB_STORAGE_KEY = 'deutsch_180_hub_v1';
+    const DAY1_STORAGE_KEY = 'deutsch_w1d1_state_v1';
 
-    const DEFAULT_TOPICS = {
-      1: { title: 'Alltag und Vergangenheit', file: 'day-01-alltag-und-vergangenheit.html' },
-      2: { title: 'Arbeit, Studium & Tagesablauf', file: '' },
-      3: { title: 'Wohnen, Stadt & Nachbarschaft', file: '' },
-      4: { title: 'Reisen, Verkehr & Orientierung', file: '' },
-      5: { title: 'Gesundheit, Körper & Arztbesuch', file: '' },
-      6: { title: 'Freizeit, Medien & Gewohnheiten', file: '' },
-      7: { title: 'Wochenrückblick & Wiederholung', file: '' }
+    const DEFAULT_DAYS = {
+      1: {
+        title: 'Alltag und Vergangenheit',
+        en: 'Everyday life & past tense · 25 words, Präteritum vs. Perfekt & subordinate clauses',
+        file: 'day-01-alltag-und-vergangenheit.html'
+      },
+      2: {
+        title: 'Arbeit, Studium & Tagesablauf',
+        en: 'Work, studies & daily routine · Modal verbs in past & purpose clauses',
+        file: ''
+      },
+      3: {
+        title: 'Wohnen, Stadt & Nachbarschaft',
+        en: 'Living, city & neighborhood · Two-way prepositions & directions',
+        file: ''
+      },
+      4: {
+        title: 'Reisen, Verkehr & Orientierung',
+        en: 'Travel, transit & orientation · Perfekt with sein vs. haben & delays',
+        file: ''
+      },
+      5: {
+        title: 'Gesundheit, Körper & Arztbesuch',
+        en: 'Health, body & doctor visit · Reflexive verbs & advice with sollen',
+        file: ''
+      },
+      6: {
+        title: 'Freizeit, Medien & Gewohnheiten',
+        en: 'Leisure, media & habits · Connectors obwohl, trotzdem & deshalb',
+        file: ''
+      },
+      7: {
+        title: 'Wochenrückblick & Wiederholung',
+        en: 'Weekly review & consolidation · Mixed grammar & speaking check',
+        file: ''
+      }
     };
 
-    let hubState = JSON.parse(localStorage.getItem(HUB_KEY) || '{}');
-    if (!hubState.days) hubState.days = {};
-    let currentFilter = 'ALL';
-    let editingDay = null;
+    const PHASE_TOPICS = {
+      1: [
+        { de: 'Alltag & Routinen', en: 'Daily routines & habits' },
+        { de: 'Beruf & Kommunikation', en: 'Work & everyday communication' },
+        { de: 'Unterwegs & Reisen', en: 'Getting around & travel' },
+        { de: 'Gesundheit & Freizeit', en: 'Health & free time' },
+        { de: 'Satzbau & Konnektoren', en: 'Word order & connectors' },
+        { de: 'Rückblick & Festigung', en: 'Review & consolidation' }
+      ],
+      2: [
+        { de: 'B1-Argumentation & Meinung', en: 'B1 argumentation & opinions' },
+        { de: 'Gesellschaft & Umwelt', en: 'Society & environment' },
+        { de: 'Passiv & Zeitformen', en: 'Passive voice & past tenses' },
+        { de: 'Konjunktiv II & Wünsche', en: 'Hypotheticals & polite requests' },
+        { de: 'Relativsätze & Attribute', en: 'Relative clauses & noun phrases' },
+        { de: 'B1-Praxistraining', en: 'B1 practical fluency' }
+      ],
+      3: [
+        { de: 'B2-Debatte & Präzision', en: 'B2 debate & stylistic precision' },
+        { de: 'Wirtschaft, Technik & Zukunft', en: 'Economy, tech & future trends' },
+        { de: 'Nomen-Verb-Verbindungen', en: 'Formal noun-verb collocations' },
+        { de: 'Indirekte Rede & Konjunktiv I', en: 'Reported speech & journalism' },
+        { de: 'Stellungnahme & Textaufbau', en: 'Structured essays & formal writing' },
+        { de: 'B2-Prüfungsvorbereitung', en: 'B2 exam readiness & mastery' }
+      ]
+    };
 
-    function getDayData(dayNum) {
-      const saved = hubState.days[dayNum] || {};
-      const def = DEFAULT_TOPICS[dayNum] || {};
+    // Word-by-word grammatical breakdown sentences (every word explained with POS, lemma, case/gender, tense)
+    const ANALYZER_SENTENCES = [
+      {
+        id: 's1',
+        labelDe: 'Satz 1 (Perfekt + weil)',
+        labelEn: 'Sentence 1 (Perfekt + weil)',
+        translationEn: 'I overslept this morning because my alarm clock did not ring.',
+        tokens: [
+          {
+            word: 'Ich',
+            lemma: 'ich',
+            posDe: 'Personalpronomen (1. Person Singular)',
+            posEn: 'Personal pronoun (1st person singular)',
+            caseDe: 'Nominativ (Subjekt)',
+            caseEn: 'Nominative (Subject doing the action)',
+            tenseDe: 'Kein Tempus (Pronomen)',
+            tenseEn: 'Non-finite pronoun',
+            noteDe: 'Steht auf Position 1 und bestimmt das Verb („habe“).',
+            noteEn: 'Sits in Position 1 and agrees with the conjugated auxiliary „habe“.'
+          },
+          {
+            word: 'habe',
+            lemma: 'haben',
+            posDe: 'Hilfsverb (konjugiert, 1. Pers. Sg.)',
+            posEn: 'Auxiliary verb (conjugated, 1st sg.)',
+            caseDe: 'Verb-Position 2 (Satzklammer links)',
+            caseEn: 'Verb Position 2 (left bracket of Perfekt)',
+            tenseDe: 'Präsens-Form als Hilfsverb für das Perfekt',
+            tenseEn: 'Present-tense auxiliary forming the Perfekt',
+            noteDe: 'Bildet zusammen mit „verschlafen“ das Perfekt für vergangene Ereignisse im Alltag.',
+            noteEn: 'Pairs with „verschlafen“ to form the spoken past (Perfekt).'
+          },
+          {
+            word: 'heute',
+            lemma: 'heute',
+            posDe: 'Temporaladverb',
+            posEn: 'Time adverb',
+            caseDe: 'Unveränderlich (kein Kasus)',
+            caseEn: 'Invariable adverb (no case)',
+            tenseDe: 'Bezieht sich auf den heutigen Tag',
+            tenseEn: 'Refers to today',
+            noteDe: 'Teil der Zeitangabe „heute Morgen“ im Mittelfeld.',
+            noteEn: 'Part of the time phrase „heute Morgen“ inside the middle field.'
+          },
+          {
+            word: 'Morgen',
+            lemma: 'der Morgen',
+            posDe: 'Nomen (maskulin)',
+            posEn: 'Noun (masculine)',
+            caseDe: 'Akkusativ der Zeit (adverbialer Akkusativ)',
+            caseEn: 'Adverbial Accusative of time',
+            tenseDe: 'Kein Tempus (Nomen)',
+            tenseEn: 'Noun (no tense)',
+            noteDe: 'Tageszeiten ohne Artikel stehen oft im adverbialen Akkusativ („heute Morgen“).',
+            noteEn: 'Times of day without an article often take adverbial accusative.'
+          },
+          {
+            word: 'verschlafen,',
+            lemma: 'verschlafen',
+            posDe: 'Partizip II (untrennbares Verb)',
+            posEn: 'Past participle (inseparable verb)',
+            caseDe: 'Rechte Satzklammer (Perfekt-Ende)',
+            caseEn: 'Right sentence bracket (closes Perfekt)',
+            tenseDe: 'Perfekt (Partizip II ohne „ge-“)',
+            tenseEn: 'Perfekt participle (no „ge-“ due to prefix ver-)',
+            noteDe: 'Untrennbare Präfixe (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-) bekommen kein „ge-“.',
+            noteEn: 'Inseparable prefixes like ver- never take „ge-“ in the past participle.'
+          },
+          {
+            word: 'weil',
+            lemma: 'weil',
+            posDe: 'Subjunktion (kausaler Nebensatz)',
+            posEn: 'Subordinating conjunction (causal clause)',
+            caseDe: 'Leitet Nebensatz ein (Verb wandert ans Ende)',
+            caseEn: 'Introduces subordinate clause (verb goes to end)',
+            tenseDe: 'Steuert Satzbau des Nebensatzes',
+            tenseEn: 'Governs subordinate clause word order',
+            noteDe: '„weil“ begründet die Ursache und schickt das konjugierte Verb („hat“) ans Satzende.',
+            noteEn: '„weil“ gives the reason and pushes the conjugated verb („hat“) to the end.'
+          },
+          {
+            word: 'mein',
+            lemma: 'mein',
+            posDe: 'Possessivartikel (1. Pers. Sg.)',
+            posEn: 'Possessive determiner (my)',
+            caseDe: 'Nominativ Maskulin (kein Endungs-e)',
+            caseEn: 'Nominative Masculine (zero ending before masc./neut. nom.)',
+            tenseDe: 'Kein Tempus (Artikelwort)',
+            tenseEn: 'Determiner (no tense)',
+            noteDe: 'Bezieht sich auf „Wecker“ (maskulin, Nominativ).',
+            noteEn: 'Modifies „Wecker“ (masculine subject in Nominative).'
+          },
+          {
+            word: 'Wecker',
+            lemma: 'der Wecker',
+            posDe: 'Nomen (maskulin, Sg. = Pl.)',
+            posEn: 'Noun (masculine, alarm clock)',
+            caseDe: 'Nominativ (Subjekt des Nebensatzes)',
+            caseEn: 'Nominative (Subject of the „weil“ clause)',
+            tenseDe: 'Kein Tempus (Nomen)',
+            tenseEn: 'Noun (no tense)',
+            noteDe: 'Wer oder was hat nicht geklingelt? -> „mein Wecker“ (Nominativ).',
+            noteEn: 'Answers „who/what didn’t ring?“ -> Nominative subject.'
+          },
+          {
+            word: 'nicht',
+            lemma: 'nicht',
+            posDe: 'Negationsadverb',
+            posEn: 'Negation adverb (not)',
+            caseDe: 'Unveränderlich (kein Kasus)',
+            caseEn: 'Invariable (no case)',
+            tenseDe: 'Negiert die Verbhandlung',
+            tenseEn: 'Negates the verb action',
+            noteDe: 'Steht im Nebensatz direkt vor dem finiten Verb bzw. der Verbgruppe.',
+            noteEn: 'Placed before the finite verb at the end of the subordinate clause.'
+          },
+          {
+            word: 'geklingelt',
+            lemma: 'klingeln',
+            posDe: 'Partizip II (schwaches Verb)',
+            posEn: 'Past participle (weak/regular verb)',
+            caseDe: 'Teil der Verbklammer am Nebensatzende',
+            caseEn: 'Participle inside clause-final verb cluster',
+            tenseDe: 'Perfekt (ge- + Stamm + -t)',
+            tenseEn: 'Perfekt participle (ge-klingel-t)',
+            noteDe: 'Regelmäßiges Verb: bildet das Partizip II mit „ge-...-t“.',
+            noteEn: 'Regular weak verb forming its participle with ge- and -t.'
+          },
+          {
+            word: 'hat.',
+            lemma: 'haben',
+            posDe: 'Hilfsverb (3. Person Singular)',
+            posEn: 'Auxiliary verb (3rd person singular)',
+            caseDe: 'Ganz am Ende des „weil“-Nebensatzes',
+            caseEn: 'Final word of the subordinate clause',
+            tenseDe: 'Präsens-Form im Perfekt',
+            tenseEn: 'Present-tense auxiliary in Perfekt',
+            noteDe: 'Im Nebensatz steht das konjugierte Verb („hat“) nach dem Partizip II.',
+            noteEn: 'In subordinate clauses, the finite auxiliary follows the past participle.'
+          }
+        ]
+      },
+      {
+        id: 's2',
+        labelDe: 'Satz 2 (Präteritum + Modalverb)',
+        labelEn: 'Sentence 2 (Präteritum + Modal)',
+        translationEn: 'Yesterday I had to hurry up because the train had a delay.',
+        tokens: [
+          {
+            word: 'Gestern',
+            lemma: 'gestern',
+            posDe: 'Temporaladverb',
+            posEn: 'Time adverb (yesterday)',
+            caseDe: 'Position 1 -> Inversion des Subjekts',
+            caseEn: 'Position 1 -> subject moves after verb',
+            tenseDe: 'Vergangenheitsbezug',
+            tenseEn: 'Past time reference',
+            noteDe: 'Wenn „Gestern“ auf Position 1 steht, folgt das Verb („musste“) auf Position 2.',
+            noteEn: 'Starting with „Gestern“ puts the verb in Position 2 and shifts „ich“ to Position 3.'
+          },
+          {
+            word: 'musste',
+            lemma: 'müssen',
+            posDe: 'Modalverb (konjugiert, 1. Pers. Sg.)',
+            posEn: 'Modal verb (conjugated, 1st sg.)',
+            caseDe: 'Position 2 (finites Verb)',
+            caseEn: 'Position 2 (finite verb)',
+            tenseDe: 'Präteritum (ohne Umlaut „ü“)',
+            tenseEn: 'Präteritum / simple past (umlaut „ü“ drops to „u“)',
+            noteDe: 'Modalverben im Präteritum haben keinen Umlaut: ich musste, du musstest, er musste.',
+            noteEn: 'Modal verbs drop their umlaut in Präteritum: ich musste.'
+          },
+          {
+            word: 'ich',
+            lemma: 'ich',
+            posDe: 'Personalpronomen (1. Pers. Sg.)',
+            posEn: 'Personal pronoun (1st sg.)',
+            caseDe: 'Nominativ (Subjekt)',
+            caseEn: 'Nominative (Subject)',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: 'Subjekt direkt nach dem finiten Verb auf Position 2.',
+            noteEn: 'Subject placed immediately after the finite verb.'
+          },
+          {
+            word: 'mich',
+            lemma: 'sich',
+            posDe: 'Reflexivpronomen (1. Pers. Sg.)',
+            posEn: 'Reflexive pronoun (myself)',
+            caseDe: 'Akkusativ (bei „sich beeilen“)',
+            caseEn: 'Accusative (required by reflexive „sich beeilen“)',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: '„sich beeilen“ verlangt das Reflexivpronomen im Akkusativ („mich“).',
+            noteEn: '„sich beeilen“ takes an Accusative reflexive pronoun („mich“).'
+          },
+          {
+            word: 'beeilen,',
+            lemma: 'beeilen',
+            posDe: 'Infinitiv (untrennbar mit be-)',
+            posEn: 'Infinitive (inseparable prefix be-)',
+            caseDe: 'Infinitiv-Ergänzung zum Modalverb',
+            caseEn: 'Infinitive complement of modal „musste“',
+            tenseDe: 'Infinitiv (Tempus trägt „musste“)',
+            tenseEn: 'Infinitive form (tense is carried by „musste“)',
+            noteDe: 'Steht am Ende des Hauptsatzes als Infinitiv.',
+            noteEn: 'Rests at the end of the main clause as an infinitive.'
+          },
+          {
+            word: 'weil',
+            lemma: 'weil',
+            posDe: 'Subjunktion',
+            posEn: 'Subordinating conjunction (because)',
+            caseDe: 'Nebensatz-Einleitung',
+            caseEn: 'Introduces subordinate clause',
+            tenseDe: 'Verb ans Ende',
+            tenseEn: 'Sends finite verb to clause end',
+            noteDe: 'Leitet den Grund ein.',
+            noteEn: 'Introduces the reason clause.'
+          },
+          {
+            word: 'der',
+            lemma: 'der',
+            posDe: 'Bestimmter Artikel',
+            posEn: 'Definite article (the)',
+            caseDe: 'Nominativ Maskulin Singular',
+            caseEn: 'Nominative Masculine Singular',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: 'Markiert „Zug“ als maskulines Subjekt im Nominativ.',
+            noteEn: 'Marks „Zug“ as masculine Nominative subject.'
+          },
+          {
+            word: 'Zug',
+            lemma: 'der Zug',
+            posDe: 'Nomen (maskulin)',
+            posEn: 'Noun (masculine, train)',
+            caseDe: 'Nominativ (Subjekt)',
+            caseEn: 'Nominative (Subject)',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: 'Subjekt des Nebensatzes.',
+            noteEn: 'Subject of the subordinate clause.'
+          },
+          {
+            word: 'Verspätung',
+            lemma: 'die Verspätung',
+            posDe: 'Nomen (feminin)',
+            posEn: 'Noun (feminine, delay)',
+            caseDe: 'Akkusativobjekt zu „hatte“ (die -> die)',
+            caseEn: 'Accusative direct object of „hatte“',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: '„Verspätung haben“ ist eine feste Wendung mit Akkusativobjekt.',
+            noteEn: '„Verspätung haben“ (to be delayed) takes an Accusative object.'
+          },
+          {
+            word: 'hatte.',
+            lemma: 'haben',
+            posDe: 'Vollverb (konjugiert, 3. Pers. Sg.)',
+            posEn: 'Main verb (conjugated, 3rd sg.)',
+            caseDe: 'Am Ende des „weil“-Satzes',
+            caseEn: 'At the end of the subordinate clause',
+            tenseDe: 'Präteritum (im Alltag bei „haben“ häufig)',
+            tenseEn: 'Präteritum / simple past (very common for „haben“)',
+            noteDe: '„haben“ und „sein“ stehen im gesprochenen Deutsch oft im Präteritum.',
+            noteEn: '„haben“ and „sein“ are frequently used in Präteritum even in speech.'
+          }
+        ]
+      },
+      {
+        id: 's3',
+        labelDe: 'Satz 3 (Dativ + dass-Satz)',
+        labelEn: 'Sentence 3 (Dative + dass-clause)',
+        translationEn: 'I am glad that you let me know right away.',
+        tokens: [
+          {
+            word: 'Ich',
+            lemma: 'ich',
+            posDe: 'Personalpronomen (1. Pers. Sg.)',
+            posEn: 'Personal pronoun (I)',
+            caseDe: 'Nominativ (Subjekt)',
+            caseEn: 'Nominative (Subject)',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: 'Subjekt auf Position 1.',
+            noteEn: 'Subject in Position 1.'
+          },
+          {
+            word: 'bin',
+            lemma: 'sein',
+            posDe: 'Kopulaverb (1. Pers. Sg.)',
+            posEn: 'Copula verb (am)',
+            caseDe: 'Position 2 (finites Verb)',
+            caseEn: 'Position 2 (finite verb)',
+            tenseDe: 'Präsens (aktuelles Gefühl)',
+            tenseEn: 'Present tense (current feeling)',
+            noteDe: 'Verbindet das Subjekt mit dem Adjektiv „froh“.',
+            noteEn: 'Links subject with adjective „froh“.'
+          },
+          {
+            word: 'froh,',
+            lemma: 'froh',
+            posDe: 'Adjektiv (prädikativ)',
+            posEn: 'Adjective (glad / relieved)',
+            caseDe: 'Unveränderlich (nach „sein“)',
+            caseEn: 'Uninflected predicate adjective',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: 'Prädikative Adjektive nach „sein“ bekommen keine Endung.',
+            noteEn: 'Predicate adjectives after „sein“ take no ending.'
+          },
+          {
+            word: 'dass',
+            lemma: 'dass',
+            posDe: 'Subjunktion',
+            posEn: 'Subordinating conjunction (that)',
+            caseDe: 'Leitet Inhaltssatz ein (Verb ans Ende)',
+            caseEn: 'Introduces content clause (verb goes to end)',
+            tenseDe: 'Steuert Satzbau',
+            tenseEn: 'Governs clause word order',
+            noteDe: 'Nach „ich bin froh“ folgt ein „dass“-Satz mit Verb am Ende.',
+            noteEn: 'Follows „ich bin froh“ and sends the finite verb to the end.'
+          },
+          {
+            word: 'du',
+            lemma: 'du',
+            posDe: 'Personalpronomen (2. Pers. Sg.)',
+            posEn: 'Personal pronoun (you, informal)',
+            caseDe: 'Nominativ (Subjekt im „dass“-Satz)',
+            caseEn: 'Nominative (Subject of „dass“ clause)',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: 'Subjekt im Nebensatz.',
+            noteEn: 'Subject inside the subordinate clause.'
+          },
+          {
+            word: 'mir',
+            lemma: 'ich',
+            posDe: 'Personalpronomen (1. Pers. Sg.)',
+            posEn: 'Personal pronoun (to me)',
+            caseDe: 'Dativ (Empfänger bei „Bescheid geben“)',
+            caseEn: 'Dative (recipient: „jemandem Bescheid geben“)',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: 'Wem hast du Bescheid gegeben? -> „mir“ (Dativ von „ich“).',
+            noteEn: 'Answers „to whom?“ -> Dative form of „ich“ is „mir“.'
+          },
+          {
+            word: 'Bescheid',
+            lemma: 'der Bescheid',
+            posDe: 'Nomen (maskulin, hier ohne Artikel)',
+            posEn: 'Noun (notice / word)',
+            caseDe: 'Akkusativobjekt in fester Wendung',
+            caseEn: 'Accusative inside fixed idiom „Bescheid geben“',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: 'Feste Wendung: „jemandem Bescheid geben“ = someone let know.',
+            noteEn: 'Fixed expression meaning „to let someone know“.'
+          },
+          {
+            word: 'gegeben',
+            lemma: 'geben',
+            posDe: 'Partizip II (starkes Verb)',
+            posEn: 'Past participle (strong verb)',
+            caseDe: 'Vor dem Hilfsverb am Satzende',
+            caseEn: 'Precedes auxiliary at end of clause',
+            tenseDe: 'Perfekt (ge-geb-en)',
+            tenseEn: 'Perfekt participle (ge-geb-en)',
+            noteDe: 'Starkes Verb: „geben -> gab -> gegeben“.',
+            noteEn: 'Strong verb: „geben -> gab -> gegeben“.'
+          },
+          {
+            word: 'hast.',
+            lemma: 'haben',
+            posDe: 'Hilfsverb (2. Pers. Sg.)',
+            posEn: 'Auxiliary verb (2nd sg.)',
+            caseDe: 'Am Ende des „dass“-Satzes',
+            caseEn: 'Final word of the subordinate clause',
+            tenseDe: 'Präsens-Form im Perfekt',
+            tenseEn: 'Present-tense auxiliary in Perfekt',
+            noteDe: 'Konjugiert für „du“ und steht ganz am Ende des Nebensatzes.',
+            noteEn: 'Conjugated for „du“ at the very end of the clause.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (PERSISTED IN LOCALSTORAGE)
+    // =========================================================================
+    function getDefaultHubState() {
+      return {
+        showEnglish: true,
+        filter: 'ALL',
+        search: '',
+        activeSentenceId: 's1',
+        activeTokenIdx: 0,
+        days: {} // { [dayNum]: { title, en, file, done } }
+      };
+    }
+
+    function loadHubState() {
+      try {
+        const raw = localStorage.getItem(HUB_STORAGE_KEY);
+        if (!raw) return getDefaultHubState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultHubState(),
+          ...parsed,
+          showEnglish: parsed.showEnglish !== undefined ? Boolean(parsed.showEnglish) : true,
+          days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {}
+        };
+      } catch {
+        return getDefaultHubState();
+      }
+    }
+
+    let state = loadHubState();
+    let editingDayNum = null;
+    let confirmResetPending = false;
+
+    function saveHubState() {
+      try {
+        localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not persist hub state:', err);
+      }
+    }
+
+    function getDayInfo(dayNum) {
+      const saved = state.days[dayNum] || {};
+      const def = DEFAULT_DAYS[dayNum];
+      const phase = dayNum <= 60 ? 1 : dayNum <= 120 ? 2 : 3;
+      const week = Math.min(26, Math.ceil(dayNum / 7));
+      const phaseList = PHASE_TOPICS[phase];
+      const fallbackTopic = phaseList[(dayNum - 1) % phaseList.length];
+
       return {
         day: dayNum,
-        title: saved.title !== undefined ? saved.title : (def.title || `Tag ${dayNum} · Lektion & Training`),
-        file: saved.file !== undefined ? saved.file : (def.file || ''),
+        week,
+        phase,
+        title: saved.title !== undefined && saved.title !== ''
+          ? saved.title
+          : (def ? def.title : `Tag ${dayNum} · ${fallbackTopic.de}`),
+        en: saved.en !== undefined && saved.en !== ''
+          ? saved.en
+          : (def ? def.en : fallbackTopic.en),
+        file: saved.file !== undefined ? saved.file : (def ? def.file : ''),
         done: Boolean(saved.done)
       };
     }
 
-    function getDay1LivePct() {
+    function getDay1ProgressPct() {
       try {
-        const raw = localStorage.getItem(DAY1_KEY);
+        const raw = localStorage.getItem(DAY1_STORAGE_KEY);
         if (!raw) return 0;
-        const s = JSON.parse(raw);
-        const v = ((s.learnedVocabIds?.length || 0) / 25) * 30;
-        const g = (Object.values(s.grammarAnswers || {}).filter(a => a.correct).length / 18) * 30;
-        const r = s.storyQuizSubmitted ? 15 : 0;
-        const wc = (s.writingDraft || '').trim() ? (s.writingDraft || '').trim().split(/\s+/).length : 0;
-        const w = Math.min(15, (wc / 60) * 15);
-        const sp = (Math.min(3, s.spokenPromptIds?.length || 0) / 3) * 10;
-        return Math.min(100, Math.round(v + g + r + w + sp));
+        const d = JSON.parse(raw);
+        const vocabPct = ((d.learnedVocabIds?.length || 0) / 25) * 30;
+        const correctGram = Object.values(d.grammarAnswers || {}).filter(x => x && x.correct).length;
+        const gramPct = (correctGram / 18) * 30;
+        const readPct = d.storyQuizSubmitted ? 15 : 0;
+        const words = (d.writingDraft || '').trim() ? (d.writingDraft || '').trim().split(/\s+/).length : 0;
+        const writePct = Math.min(15, (words / 60) * 15);
+        const speakPct = (Math.min(3, d.spokenPromptIds?.length || 0) / 3) * 10;
+        return Math.min(100, Math.round(vocabPct + gramPct + readPct + writePct + speakPct));
       } catch {
         return 0;
       }
     }
 
-    function setFilter(f) {
-      currentFilter = f;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        const active = btn.dataset.filter === f;
-        btn.className = active
-          ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white'
-          : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+    function computeBestStreak(doneDayNumbers) {
+      if (!doneDayNumbers.length) return 0;
+      const sorted = [...doneDayNumbers].sort((a, b) => a - b);
+      let best = 1;
+      let run = 1;
+      for (let i = 1; i < sorted.length; i++) {
+        if (sorted[i] === sorted[i - 1] + 1) {
+          run++;
+          if (run > best) best = run;
+        } else {
+          run = 1;
+        }
+      }
+      return best;
+    }
+
+    // =========================================================================
+    // AUDIO SYNTHESIS (GERMAN TTS) & NON-BLOCKING BANNER
+    // =========================================================================
+    function speakGerman(text, rate = 0.92) {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'de-DE';
+      utterance.rate = rate;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function showBanner(msg, { tone = 'info', onConfirm = null } = {}) {
+      const banner = document.getElementById('status-banner');
+      const textEl = document.getElementById('status-banner-text');
+      const actionsEl = document.getElementById('status-banner-actions');
+      const tones = {
+        info: 'bg-sky-50 border-sky-200 text-sky-950',
+        success: 'bg-emerald-50 border-emerald-200 text-emerald-950',
+        warning: 'bg-amber-50 border-amber-200 text-amber-950'
+      };
+      banner.className = `rounded-xl border px-4 py-3 text-sm font-medium flex flex-wrap items-center justify-between gap-3 ${tones[tone] || tones.info}`;
+      textEl.textContent = msg;
+      actionsEl.innerHTML = '';
+
+      if (onConfirm) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer';
+        btn.textContent = state.showEnglish ? 'Confirm Reset' : 'Bestätigen';
+        btn.addEventListener('click', () => {
+          confirmResetPending = false;
+          banner.classList.add('hidden');
+          onConfirm();
+        });
+        actionsEl.appendChild(btn);
+      }
+
+      banner.classList.remove('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function applyEnglishVisibility() {
+      const show = state.showEnglish;
+      document.querySelectorAll('.en-label').forEach(el => {
+        el.classList.toggle('hidden', !show);
       });
-      renderDays();
+      document.querySelectorAll('.de-only').forEach(el => {
+        el.classList.toggle('hidden', show);
+      });
+
+      const btn = document.getElementById('toggle-english-btn');
+      const dot = document.getElementById('english-toggle-dot');
+      const label = document.getElementById('english-toggle-label');
+      const searchInput = document.getElementById('day-search-input');
+
+      btn.setAttribute('aria-pressed', String(show));
+      dot.className = show ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-slate-400';
+      label.textContent = show ? 'English: ON' : 'English: OFF';
+      searchInput.placeholder = show
+        ? 'Search day or topic (e.g. Day 1, Alltag)...'
+        : 'Tag oder Thema suchen (z. B. Tag 1, Alltag)...';
     }
 
-    function toggleDone(dayNum) {
-      const d = getDayData(dayNum);
-      hubState.days[dayNum] = { ...d, done: !d.done };
-      localStorage.setItem(HUB_KEY, JSON.stringify(hubState));
-      renderDays();
+    function renderDashboard() {
+      const day1Pct = getDay1ProgressPct();
+      document.getElementById('day1-live-badge').textContent = `Day 1: ${day1Pct}%`;
+
+      let doneList = [];
+      let p1 = 0, p2 = 0, p3 = 0, readyCount = 0;
+
+      for (let d = 1; d <= 180; d++) {
+        const info = getDayInfo(d);
+        if (d === 1 && day1Pct >= 80 && !info.done && !state.days[1]) {
+          // Non-mutating display hint; user can check box to save explicitly
+        }
+        if (info.done) {
+          doneList.push(d);
+          if (d <= 60) p1++;
+          else if (d <= 120) p2++;
+          else p3++;
+        }
+        if (info.file) readyCount++;
+      }
+
+      const totalDone = doneList.length;
+      const pct = Math.round((totalDone / 180) * 100);
+      const streak = computeBestStreak(doneList);
+
+      document.getElementById('completed-days-kpi').textContent = `${totalDone} / 180`;
+      document.getElementById('percent-kpi').textContent = `${pct}%`;
+      document.getElementById('streak-kpi').textContent = `${streak}d`;
+      document.getElementById('ready-kpi').textContent = String(readyCount);
+
+      document.getElementById('phase1-bar').style.width = `${(p1 / 180) * 100}%`;
+      document.getElementById('phase2-bar').style.width = `${(p2 / 180) * 100}%`;
+      document.getElementById('phase3-bar').style.width = `${(p3 / 180) * 100}%`;
+      document.getElementById('phase-counts-label').textContent = `P1: ${p1}/60 · P2: ${p2}/60 · P3: ${p3}/60`;
     }
 
-    function openEdit(dayNum) {
-      editingDay = dayNum;
-      const d = getDayData(dayNum);
-      document.getElementById('modalTitle').textContent = `Tag ${dayNum} konfigurieren`;
-      document.getElementById('editTitle').value = d.title;
-      document.getElementById('editFile').value = d.file;
-      document.getElementById('editDone').checked = d.done;
-      const modal = document.getElementById('editModal');
+    function renderWordAnalyzer() {
+      const pillsContainer = document.getElementById('sentence-selector-pills');
+      pillsContainer.innerHTML = ANALYZER_SENTENCES.map(s => {
+        const active = s.id === state.activeSentenceId;
+        const text = state.showEnglish ? s.labelEn : s.labelDe;
+        return `
+          <button
+            type="button"
+            data-sentence-id="${s.id}"
+            class="sentence-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
+              active
+                ? 'bg-indigo-600 text-white shadow-xs'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+            }"
+          >
+            ${escapeHtml(text)}
+          </button>
+        `;
+      }).join('');
+
+      const sentence = ANALYZER_SENTENCES.find(s => s.id === state.activeSentenceId) || ANALYZER_SENTENCES[0];
+      const safeTokenIdx = Math.min(state.activeTokenIdx || 0, sentence.tokens.length - 1);
+
+      const tokensRow = document.getElementById('sentence-tokens-row');
+      tokensRow.innerHTML = sentence.tokens.map((t, idx) => {
+        const selected = idx === safeTokenIdx;
+        return `
+          <button
+            type="button"
+            data-token-idx="${idx}"
+            class="token-chip px-3 py-1.5 rounded-xl text-sm font-bold border transition cursor-pointer ${
+              selected
+                ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-xs'
+                : 'bg-slate-50 text-slate-900 border-slate-200 hover:border-slate-400 hover:bg-white'
+            }"
+          >
+            ${escapeHtml(t.word)}
+          </button>
+        `;
+      }).join('');
+
+      const transLine = document.getElementById('sentence-translation-line');
+      transLine.textContent = `English: “${sentence.translationEn}”`;
+
+      const tok = sentence.tokens[safeTokenIdx];
+      document.getElementById('inspected-word-title').textContent = tok.word;
+      document.getElementById('inspected-pos-badge').textContent = state.showEnglish ? tok.posEn : tok.posDe;
+      document.getElementById('inspected-lemma-badge').textContent = `Lemma: ${tok.lemma}`;
+
+      document.getElementById('inspected-case-text').textContent = tok.caseDe;
+      document.getElementById('inspected-case-en').textContent = tok.caseEn;
+
+      document.getElementById('inspected-tense-text').textContent = tok.tenseDe;
+      document.getElementById('inspected-tense-en').textContent = tok.tenseEn;
+
+      document.getElementById('inspected-note-de').textContent = tok.noteDe;
+      document.getElementById('inspected-note-en').textContent = tok.noteEn;
+
+      // Bind pill & token clicks
+      pillsContainer.querySelectorAll('.sentence-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeSentenceId = btn.dataset.sentenceId;
+          state.activeTokenIdx = 0;
+          saveHubState();
+          renderWordAnalyzer();
+          applyEnglishVisibility();
+        });
+      });
+
+      tokensRow.querySelectorAll('.token-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTokenIdx = Number(btn.dataset.tokenIdx);
+          saveHubState();
+          renderWordAnalyzer();
+          applyEnglishVisibility();
+        });
+      });
+
+      document.getElementById('speak-sentence-btn').onclick = () => {
+        const fullText = sentence.tokens.map(x => x.word).join(' ');
+        speakGerman(fullText, 0.9);
+      };
+
+      document.getElementById('speak-word-btn').onclick = () => {
+        speakGerman(tok.lemma || tok.word, 0.88);
+      };
+    }
+
+    function renderFilterChips() {
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const active = btn.dataset.filter === state.filter;
+        btn.className = active
+          ? 'filter-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer'
+          : 'filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      });
+    }
+
+    function renderDaysGrid() {
+      renderFilterChips();
+      const grid = document.getElementById('days-grid');
+      const q = (state.search || '').trim().toLowerCase();
+      const day1Pct = getDay1ProgressPct();
+      const cards = [];
+
+      for (let i = 1; i <= 180; i++) {
+        const d = getDayInfo(i);
+
+        if (state.filter === 'READY' && !d.file) continue;
+        if (state.filter === 'DONE' && !d.done) continue;
+        if (state.filter === 'P1' && i > 60) continue;
+        if (state.filter === 'P2' && (i < 61 || i > 120)) continue;
+        if (state.filter === 'P3' && i < 121) continue;
+
+        if (q) {
+          const matchesDay = `day ${i}`.includes(q) || `tag ${i}`.includes(q) || String(i) === q;
+          const matchesText = d.title.toLowerCase().includes(q) || d.en.toLowerCase().includes(q);
+          if (!matchesDay && !matchesText) continue;
+        }
+
+        const phaseTag = i <= 60 ? 'A2→B1' : i <= 120 ? 'B1' : 'B2';
+        const statusBadge = d.done
+          ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ${state.showEnglish ? 'Done' : 'Fertig'}</span>`
+          : d.file
+            ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">${state.showEnglish ? 'Ready' : 'Bereit'}</span>`
+            : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">${state.showEnglish ? 'Planned' : 'Geplant'}</span>`;
+
+        const actionBtn = d.file
+          ? `<a href="${escapeHtml(d.file)}" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">${state.showEnglish ? 'Open →' : 'Öffnen →'}</a>`
+          : `<button type="button" data-edit-day="${i}" class="open-edit-btn px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">${state.showEnglish ? 'Set Link' : 'Link setzen'}</button>`;
+
+        cards.push(`
+          <article class="day-card bg-white rounded-2xl border ${d.done ? 'border-emerald-300' : 'border-slate-200/90'} p-4 shadow-xs flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold tracking-wider text-slate-500 uppercase">
+                  Day ${i} · W${d.week} (${phaseTag})
+                </span>
+                ${statusBadge}
+              </div>
+              <h3 class="font-bold text-slate-900 mt-1.5 text-sm sm:text-base leading-snug">
+                ${escapeHtml(d.title)}
+              </h3>
+              <p class="en-label text-xs text-slate-500 mt-1 leading-relaxed">
+                ${escapeHtml(d.en)}
+              </p>
+              ${i === 1 ? `<div class="mt-2 inline-block text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">Day 1 App: ${day1Pct}%</div>` : ''}
+            </div>
+
+            <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
+              <div class="flex items-center gap-3">
+                <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    data-check-day="${i}"
+                    ${d.done ? 'checked' : ''}
+                    class="day-check w-4 h-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <span>${state.showEnglish ? 'Done' : 'Erledigt'}</span>
+                </label>
+                <button
+                  type="button"
+                  data-edit-day="${i}"
+                  class="open-edit-btn text-xs font-medium text-slate-400 hover:text-slate-800 underline cursor-pointer"
+                >
+                  ${state.showEnglish ? 'Edit' : 'Bearbeiten'}
+                </button>
+              </div>
+              ${actionBtn}
+            </div>
+          </article>
+        `);
+      }
+
+      document.getElementById('visible-results-count').textContent =
+        state.showEnglish
+          ? `Showing ${cards.length} of 180 days`
+          : `${cards.length} von 180 Tagen angezeigt`;
+
+      grid.innerHTML = cards.join('') || `
+        <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
+          ${state.showEnglish ? 'No matching days found.' : 'Keine passenden Tage gefunden.'}
+        </div>
+      `;
+
+      grid.querySelectorAll('.day-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const dayNum = Number(cb.dataset.checkDay);
+          const cur = getDayInfo(dayNum);
+          state.days[dayNum] = {
+            title: cur.title,
+            en: cur.en,
+            file: cur.file,
+            done: cb.checked
+          };
+          saveHubState();
+          renderAll();
+        });
+      });
+
+      grid.querySelectorAll('.open-edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openEditModal(Number(btn.dataset.editDay));
+        });
+      });
+
+      applyEnglishVisibility();
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderWordAnalyzer();
+      renderDaysGrid();
+      applyEnglishVisibility();
+    }
+
+    // =========================================================================
+    // MODAL & BACKUP CONTROLS
+    // =========================================================================
+    function openEditModal(dayNum) {
+      editingDayNum = dayNum;
+      const d = getDayInfo(dayNum);
+      document.getElementById('modal-day-heading').textContent = `Day ${dayNum} · Week ${d.week}`;
+      document.getElementById('modal-title-input').value = d.title;
+      document.getElementById('modal-en-input').value = d.en;
+      document.getElementById('modal-file-input').value = d.file;
+      document.getElementById('modal-done-checkbox').checked = d.done;
+
+      const modal = document.getElementById('edit-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function closeModal() {
-      const modal = document.getElementById('editModal');
+    function closeEditModal() {
+      editingDayNum = null;
+      const modal = document.getElementById('edit-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      editingDay = null;
     }
 
-    function saveDayEdit() {
-      if (!editingDay) return;
-      hubState.days[editingDay] = {
-        title: document.getElementById('editTitle').value.trim() || `Tag ${editingDay}`,
-        file: document.getElementById('editFile').value.trim(),
-        done: document.getElementById('editDone').checked
-      };
-      localStorage.setItem(HUB_KEY, JSON.stringify(hubState));
-      closeModal();
-      renderDays();
+    function bindEvents() {
+      document.getElementById('toggle-english-btn').addEventListener('click', () => {
+        state.showEnglish = !state.showEnglish;
+        saveHubState();
+        renderAll();
+      });
+
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          saveHubState();
+          renderDaysGrid();
+        });
+      });
+
+      const searchInput = document.getElementById('day-search-input');
+      searchInput.value = state.search || '';
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        saveHubState();
+        renderDaysGrid();
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        state.filter = 'ALL';
+        state.search = '';
+        searchInput.value = '';
+        saveHubState();
+        renderDaysGrid();
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', closeEditModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeEditModal);
+
+      document.getElementById('save-modal-btn').addEventListener('click', () => {
+        if (!editingDayNum) return;
+        state.days[editingDayNum] = {
+          title: document.getElementById('modal-title-input').value.trim() || `Tag ${editingDayNum}`,
+          en: document.getElementById('modal-en-input').value.trim(),
+          file: document.getElementById('modal-file-input').value.trim(),
+          done: document.getElementById('modal-done-checkbox').checked
+        };
+        saveHubState();
+        closeEditModal();
+        renderAll();
+        showBanner(
+          state.showEnglish
+            ? `Saved settings for Day ${editingDayNum || ''}.`
+            : 'Einstellungen gespeichert.',
+          { tone: 'success' }
+        );
+      });
+
+      document.getElementById('export-progress-btn').addEventListener('click', () => {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          hub: JSON.parse(localStorage.getItem(HUB_STORAGE_KEY) || '{}'),
+          day1: JSON.parse(localStorage.getItem(DAY1_STORAGE_KEY) || '{}')
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'deutsch-180-fortschritt.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showBanner('Progress JSON downloaded.', { tone: 'success' });
+      });
+
+      document.getElementById('import-progress-input').addEventListener('change', (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = JSON.parse(String(e.target.result));
+            if (parsed.hub) {
+              localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(parsed.hub));
+              state = loadHubState();
+            }
+            if (parsed.day1) {
+              localStorage.setItem(DAY1_STORAGE_KEY, JSON.stringify(parsed.day1));
+            }
+            renderAll();
+            showBanner('Progress restored from JSON backup.', { tone: 'success' });
+          } catch {
+            showBanner('Invalid JSON backup file.', { tone: 'warning' });
+          }
+          event.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('dismiss-banner-btn').addEventListener('click', () => {
+        confirmResetPending = false;
+        document.getElementById('status-banner').classList.add('hidden');
+      });
+
+      document.getElementById('reset-hub-btn').addEventListener('click', () => {
+        if (confirmResetPending) return;
+        confirmResetPending = true;
+        showBanner(
+          state.showEnglish
+            ? 'Reset all local hub checkmarks and custom day links?'
+            : 'Alle lokalen Hub-Markierungen und Links zurücksetzen?',
+          {
+            tone: 'warning',
+            onConfirm: () => {
+              state = getDefaultHubState();
+              saveHubState();
+              searchInput.value = '';
+              renderAll();
+              showBanner(state.showEnglish ? 'Hub data reset.' : 'Hub-Daten zurückgesetzt.', { tone: 'info' });
+            }
+          }
+        );
+      });
     }
 
-    function renderDays() {
-      const grid = document.getElementById('daysGrid');
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const day1Pct = getDay1LivePct();
-      document.getElementById('day1Badge').textContent = `Tag 1: ${day1Pct}%`;
-
-      let completed = 0;
-      const cards = [];
-
-      for (let i = 1; i <= 180; i++) {
-        const d = getDayData(i);
-        if (i === 1 && day1Pct >= 80 && !d.done) d.done = true;
-        if (d.done) completed++;
-
-        if (currentFilter === 'READY' && !d.file) continue;
-        if (currentFilter === 'DONE' && !d.done) continue;
-        if (currentFilter === 'P1' && i > 60) continue;
-        if (currentFilter === 'P2' && (i < 61 || i > 120)) continue;
-        if (currentFilter === 'P3' && i < 121) continue;
-
-        if (query && !`tag ${i}`.includes(query) && !d.title.toLowerCase().includes(query)) continue;
-
-        const week = Math.ceil(i / 7);
-        const phase = i <= 60 ? 'A2→B1' : i <= 120 ? 'B1' : 'B2';
-        const statusBadge = d.done
-          ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Fertig</span>`
-          : d.file
-            ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Bereit</span>`
-            : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Geplant</span>`;
-
-        const actionBtn = d.file
-          ? `<a href="${d.file}" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Öffnen →</a>`
-          : `<button onclick="openEdit(${i})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Link setzen</button>`;
-
-        cards.push(`
-          <div class="bg-white rounded-2xl border ${d.done ? 'border-emerald-200' : 'border-slate-200'} p-4 shadow-sm flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-500">TAG ${i} · WOCHE ${week} (${phase})</span>
-                ${statusBadge}
-              </div>
-              <h3 class="font-bold text-slate-900 mt-1.5 text-sm">${d.title}</h3>
-              ${i === 1 ? `<div class="mt-2 text-xs text-emerald-700 font-medium">Lernfortschritt: ${day1Pct}%</div>` : ''}
-            </div>
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-              <div class="flex items-center gap-2">
-                <button onclick="toggleDone(${i})" class="text-xs font-medium text-slate-500 hover:text-slate-900">
-                  ${d.done ? '☑ Erledigt' : '☐ Abhaken'}
-                </button>
-                <button onclick="openEdit(${i})" class="text-xs text-slate-400 hover:text-slate-700">Bearbeiten</button>
-              </div>
-              ${actionBtn}
-            </div>
-          </div>
-        `);
-      }
-
-      document.getElementById('completedCount').textContent = `${completed} / 180`;
-      document.getElementById('globalBar').style.width = `${Math.round((completed / 180) * 100)}%`;
-      grid.innerHTML = cards.join('') || `<div class="col-span-full text-center py-10 text-sm text-slate-500">Keine passenden Tage gefunden.</div>`;
-    }
-
-    function exportProgress() {
-      const payload = {
-        hub: JSON.parse(localStorage.getItem(HUB_KEY) || '{}'),
-        day1: JSON.parse(localStorage.getItem(DAY1_KEY) || '{}')
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'deutsch-180-fortschritt.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importProgress(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const data = JSON.parse(e.target.result);
-          if (data.hub) localStorage.setItem(HUB_KEY, JSON.stringify(data.hub));
-          if (data.day1) localStorage.setItem(DAY1_KEY, JSON.stringify(data.day1));
-          hubState = JSON.parse(localStorage.getItem(HUB_KEY) || '{"days":{}}');
-          renderDays();
-          alert('Fortschritt erfolgreich geladen!');
-        } catch {
-          alert('Ungültige Backup-Datei.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    renderDays();
+    document.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderAll();
+    });
   </script>
 </body>
 </html>
