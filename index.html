@@ -1,1304 +1,346 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>180-Day German Study Hub (A2 → B2 in 6 Months)</title>
+  <title>180-Tage Deutsch-Programm · Study Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Newsreader', 'Georgia', 'serif'],
-          },
-        },
-      },
-    };
-  </script>
   <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-    }
-    .editorial-serif {
-      font-family: 'Newsreader', Georgia, serif;
-    }
-    .card-hover {
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-    }
-    .card-hover:hover {
-      transform: translateY(-2px);
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-slate-900">
-  <div id="app" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+<body class="bg-slate-50 text-slate-900 min-h-screen">
 
-    <!-- =====================================================================
-         TOP HEADER & GLOBAL 180-DAY PROGRESS TRACKER
-         ===================================================================== -->
-    <header class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-5 sm:p-8 mb-6">
-      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 pb-6 border-b border-slate-100">
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center text-sm shadow-sm">
+          180D
+        </div>
         <div>
-          <div class="flex flex-wrap items-center gap-2 mb-2.5">
-            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white tracking-wide">
-              180-DAY GERMAN PROGRAM
-            </span>
-            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-200">
-              A2 → B2 in 6 Months
-            </span>
-            <span id="current-cefr-badge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
-              Phase 1 · A2+ Foundation &amp; Structure
-            </span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900">
-            Intensivkurs Deutsch · Study Hub
-          </h1>
-          <p class="mt-1.5 text-sm sm:text-base text-slate-600 max-w-3xl">
-            Your central launchpad for all 180 daily lessons. Open ready lessons, track your personal completion streak in your browser, configure links as new days go live, and study together with friends.
-          </p>
-        </div>
-
-        <!-- Hub Utility Controls: Group Study Toggle + Backup JSON -->
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button
-            id="toggle-group-banner-btn"
-            type="button"
-            aria-pressed="false"
-            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition cursor-pointer"
-          >
-            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-            <span>Group Study &amp; Share</span>
-          </button>
-
-          <button
-            id="export-json-btn"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer"
-          >
-            <span>Export Backup</span>
-          </button>
-
-          <label class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
-            <span>Import JSON</span>
-            <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
-          </label>
+          <h1 class="text-lg font-bold tracking-tight text-slate-900">180-Tage Deutsch-Hub</h1>
+          <p class="text-xs text-slate-500">A2 → B2 Intensivprogramm · Gemeinsam lernen</p>
         </div>
       </div>
 
-      <!-- KPI Cards & Global Progress Bar -->
-      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Completed Days</span>
-          <div class="mt-1 flex items-baseline gap-2">
-            <span id="stat-completed-days" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">0</span>
-            <span class="text-sm font-semibold text-slate-500">/ 180</span>
-          </div>
-          <p id="stat-ready-count" class="mt-1 text-xs text-slate-500">1 lesson ready to launch</p>
-        </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- PROMINENT A1 CORE HELPER BUTTON -->
+        <a href="a1-helper.html"
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold text-sm shadow-sm transition">
+          <span>📘</span>
+          <span>A1 Core Helper</span>
+        </a>
 
-        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overall Progress</span>
-          <div class="mt-1 flex items-baseline gap-2">
-            <span id="stat-percent" class="text-2xl sm:text-3xl font-extrabold text-amber-600 tabular-nums">0%</span>
-          </div>
-          <p class="mt-1 text-xs text-slate-500">Saved locally in browser</p>
-        </div>
-
-        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Current Streak</span>
-          <div class="mt-1 flex items-baseline gap-2">
-            <span id="stat-streak" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 tabular-nums">0</span>
-            <span class="text-sm font-semibold text-slate-500">days</span>
-          </div>
-          <p class="mt-1 text-xs text-slate-500">Consecutive completed days</p>
-        </div>
-
-        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active CEFR Milestone</span>
-          <div class="mt-1">
-            <span id="stat-milestone-title" class="text-base sm:text-lg font-bold text-slate-900">A2+ Foundation</span>
-          </div>
-          <p id="stat-milestone-sub" class="mt-1 text-xs text-slate-500">Days 1–60 · Core Grammar</p>
-        </div>
-      </div>
-
-      <!-- Segmented 3-Phase Progress Bar -->
-      <div class="mt-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-medium text-slate-700 mb-2">
-          <span>6-Month Curriculum Trajectory (180 Days · 26 Weeks)</span>
-          <span id="phase-breakdown-text" class="text-xs text-slate-500 tabular-nums">
-            Phase 1: 0/60 · Phase 2: 0/60 · Phase 3: 0/60
-          </span>
-        </div>
-        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80 flex">
-          <div id="bar-phase-1" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%;" title="Phase 1 (Days 1-60)"></div>
-          <div id="bar-phase-2" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%;" title="Phase 2 (Days 61-120)"></div>
-          <div id="bar-phase-3" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%;" title="Phase 3 (Days 121-180)"></div>
-        </div>
-        <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
-            <span><strong>Phase 1 (Days 1–60):</strong> A2+ Foundation &amp; Structure</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0"></span>
-            <span><strong>Phase 2 (Days 61–120):</strong> B1 Fluency &amp; Complex Clauses</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
-            <span><strong>Phase 3 (Days 121–180):</strong> B2 Precision &amp; Exam Readiness</span>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Non-blocking Inline Status Notification Banner -->
-    <div id="inline-banner" class="hidden mb-6 rounded-xl border px-4 py-3 text-sm font-medium flex flex-wrap items-center justify-between gap-3">
-      <span id="inline-banner-text"></span>
-      <button id="inline-banner-close" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold hover:bg-black/5 cursor-pointer">
-        Dismiss
-      </button>
-    </div>
-
-    <!-- =====================================================================
-         GROUP STUDY & SHARE HUB COLLAPSIBLE PANEL
-         ===================================================================== -->
-    <section id="group-study-panel" class="hidden mb-6 rounded-2xl border border-emerald-200 bg-emerald-50/75 p-5 sm:p-6 shadow-xs">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-emerald-200/80">
-        <div>
-          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-white">
-            Study Together · Gemeinsam Lernen
-          </span>
-          <h2 class="text-lg sm:text-xl font-bold text-emerald-950 mt-1.5">
-            Share This Hub With Your Study Group
-          </h2>
-          <p class="text-xs sm:text-sm text-emerald-900 mt-0.5">
-            Each friend’s completion checkboxes and custom links save privately in their own browser—nobody overwrites anyone else’s progress.
-          </p>
-        </div>
-
-        <!-- One-Click Copy Hub URL -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
-          <input
-            id="hub-share-url-input"
-            type="text"
-            readonly
-            aria-label="Shareable hub URL"
-            class="px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm text-slate-800 w-full sm:w-72 focus:outline-none"
-          />
-          <button
-            id="copy-hub-url-btn"
-            type="button"
-            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 active:scale-[0.99] transition cursor-pointer shrink-0"
-          >
-            Copy Hub Link
-          </button>
-        </div>
-      </div>
-
-      <!-- 4-Step Study Group Session Routine -->
-      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="rounded-xl bg-white/90 border border-emerald-200/80 p-3.5">
-          <div class="text-xs font-bold text-emerald-700">STEP 1 · 10 MIN</div>
-          <h3 class="text-sm font-bold text-slate-900 mt-0.5">Solo Prep</h3>
-          <p class="text-xs text-slate-600 mt-1">Review the 25 daily words and complete the grammar drills on your own device before meeting.</p>
-        </div>
-        <div class="rounded-xl bg-white/90 border border-emerald-200/80 p-3.5">
-          <div class="text-xs font-bold text-emerald-700">STEP 2 · 5 MIN</div>
-          <h3 class="text-sm font-bold text-slate-900 mt-0.5">Shadowing Aloud</h3>
-          <p class="text-xs text-slate-600 mt-1">Read the daily passage aloud together, focusing on rhythm, pauses, and verbs at the end of clauses.</p>
-        </div>
-        <div class="rounded-xl bg-white/90 border border-emerald-200/80 p-3.5">
-          <div class="text-xs font-bold text-emerald-700">STEP 3 · 10 MIN</div>
-          <h3 class="text-sm font-bold text-slate-900 mt-0.5">Sentence Swap</h3>
-          <p class="text-xs text-slate-600 mt-1">Take turns building personal examples using the day’s target grammar connectors and past forms.</p>
-        </div>
-        <div class="rounded-xl bg-white/90 border border-emerald-200/80 p-3.5">
-          <div class="text-xs font-bold text-emerald-700">STEP 4 · 5 MIN</div>
-          <h3 class="text-sm font-bold text-slate-900 mt-0.5">Quick Quiz &amp; Check-Off</h3>
-          <p class="text-xs text-slate-600 mt-1">Test tricky words with meanings hidden, then mark the day complete on your hub tracker.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         TODAY'S FOCUS / ACTIVE LESSON HERO CARD
-         ===================================================================== -->
-    <section id="todays-focus-section" class="mb-7 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white p-6 sm:p-8 shadow-md border border-slate-800">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-        <div class="max-w-2xl">
-          <div class="flex flex-wrap items-center gap-2 mb-2.5">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-950">
-              Today’s Focus · Active Lesson
-            </span>
-            <span id="hero-week-phase" class="text-xs font-semibold text-slate-300">
-              Week 1 · Phase 1 (A2+ Foundation)
-            </span>
-            <span id="day1-sync-badge" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-              Day 1 App Activity Detected
-            </span>
-          </div>
-
-          <h2 id="hero-lesson-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            Day 1: Alltag und Vergangenheit
-          </h2>
-          <p id="hero-lesson-subtitle" class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
-            25 Vokabeln · Präteritum vs. Perfekt · Nebensätze mit <em>weil, dass, wenn</em> · Lesen &amp; Shadowing
-          </p>
-
-          <!-- Automatic Day 1 localStorage progress detection banner -->
-          <div id="day1-sync-details" class="hidden mt-4 rounded-xl bg-white/10 border border-white/15 px-4 py-2.5 text-xs sm:text-sm text-emerald-200"></div>
-        </div>
-
-        <!-- Hero Action Buttons -->
-        <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
-          <a
-            id="hero-launch-link"
-            href="day-01-alltag-und-vergangenheit.html"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-sm"
-          >
-            <span>Open Lesson</span>
-            <span>→</span>
-          </a>
-
-          <button
-            id="hero-complete-btn"
-            type="button"
-            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold border border-slate-600 bg-slate-800/90 text-white hover:bg-slate-700 transition cursor-pointer"
-          >
-            <span id="hero-complete-icon">○</span>
-            <span id="hero-complete-label">Mark Day Complete</span>
-          </button>
-
-          <button
-            id="hero-edit-btn"
-            type="button"
-            class="inline-flex items-center justify-center px-3.5 py-3 rounded-xl text-xs sm:text-sm font-medium border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 transition cursor-pointer"
-          >
-            Configure Link
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         FILTER BAR: PHASES, WEEKS, STATUS, SEARCH
-         ===================================================================== -->
-    <section aria-label="Curriculum Filters" class="bg-white border border-slate-200/90 rounded-2xl shadow-xs p-4 sm:p-5 mb-6">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <!-- Phase Tabs -->
-        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter by Phase">
-          <button type="button" data-phase-filter="all" class="phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white cursor-pointer">
-            All 180 Days
-          </button>
-          <button type="button" data-phase-filter="1" class="phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-            Phase 1 (1–60)
-          </button>
-          <button type="button" data-phase-filter="2" class="phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-            Phase 2 (61–120)
-          </button>
-          <button type="button" data-phase-filter="3" class="phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-            Phase 3 (121–180)
-          </button>
-        </div>
-
-        <!-- Search, Week Selector & Status Filter -->
-        <div class="flex flex-wrap items-center gap-2.5">
-          <input
-            id="search-days-input"
-            type="search"
-            placeholder="Search day #, topic, grammar..."
-            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 w-full sm:w-56 focus:outline-none focus:ring-2 focus:ring-amber-500"
-          />
-
-          <select
-            id="week-filter-select"
-            aria-label="Filter by Week"
-            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
-          >
-            <option value="all">All 26 Weeks</option>
-          </select>
-
-          <select
-            id="status-filter-select"
-            aria-label="Filter by Lesson Status"
-            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
-          >
-            <option value="all">All Statuses</option>
-            <option value="ready">Ready to Study</option>
-            <option value="completed">Completed</option>
-            <option value="upcoming">Upcoming</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <span id="visible-days-count">Showing 180 of 180 days across 26 weeks</span>
-        <button id="reset-filters-btn" type="button" class="font-semibold text-amber-700 hover:underline cursor-pointer">
-          Reset Filters
+        <button onclick="exportProgress()"
+                class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+          Fortschritt sichern
         </button>
+        <label class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer transition">
+          Importieren
+          <input type="file" accept=".json" onchange="importProgress(event)" class="hidden" />
+        </label>
       </div>
-    </section>
-
-    <!-- =====================================================================
-         180-DAY STRUCTURED CURRICULUM GRID (GROUPED BY WEEK)
-         ===================================================================== -->
-    <main id="curriculum-weeks-container" class="space-y-8"></main>
-
-    <!-- Empty Filter State -->
-    <div id="empty-filter-state" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-      <p class="text-base font-bold text-slate-800">No days match your current search or filters.</p>
-      <p class="text-sm text-slate-500 mt-1">Try clearing the search box or switching back to All 180 Days.</p>
-      <button id="empty-reset-btn" type="button" class="mt-4 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
-        Show All 180 Days
-      </button>
     </div>
+  </header>
 
-    <!-- Footer -->
-    <footer class="mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-      <span>180-Day German Learning Program (A2 → B2) · Self-Contained Study Hub</span>
-      <button id="reset-hub-progress-btn" type="button" class="text-rose-600 hover:underline font-medium cursor-pointer">
-        Reset Hub Progress
-      </button>
-    </footer>
-  </div>
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
 
-  <!-- =========================================================================
-       MODAL: CONFIGURE LESSON LINK, TITLE & STATUS FOR ANY DAY
-       ========================================================================= -->
-  <div id="config-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-white border border-slate-200 rounded-2xl shadow-xl max-w-lg w-full p-6">
-      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
-        <div>
-          <span id="modal-day-badge" class="text-xs font-bold uppercase tracking-wider text-amber-700">Day 1 Configuration</span>
-          <h3 id="modal-title" class="text-lg font-bold text-slate-900 mt-0.5">Configure Lesson Link &amp; Status</h3>
-        </div>
-        <button id="close-modal-btn" type="button" class="px-2.5 py-1 rounded-lg text-sm font-semibold text-slate-500 hover:bg-slate-100 cursor-pointer">
-          ✕
-        </button>
-      </div>
-
-      <form id="config-form" class="mt-4 space-y-4">
-        <input type="hidden" id="modal-day-number" />
-
-        <div>
-          <label for="modal-lesson-title" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-            Lesson Title
-          </label>
-          <input
-            id="modal-lesson-title"
-            type="text"
-            required
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-          />
-        </div>
-
-        <div>
-          <label for="modal-lesson-focus" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-            Grammar &amp; Vocabulary Focus
-          </label>
-          <input
-            id="modal-lesson-focus"
-            type="text"
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-          />
-        </div>
-
-        <div>
-          <label for="modal-lesson-url" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-            Lesson HTML Filename or URL
-          </label>
-          <input
-            id="modal-lesson-url"
-            type="text"
-            placeholder="e.g., day-02.html or https://..."
-            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"
-          />
-          <p class="mt-1 text-xs text-slate-500">
-            Use a relative filename like <code class="bg-slate-100 px-1 rounded">day-02.html</code> if hosted in the same GitHub repository.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <!-- GLOBAL PROGRESS & TODAY'S FOCUS -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <label for="modal-lesson-status" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-              Lesson Status
-            </label>
-            <select
-              id="modal-lesson-status"
-              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
-            >
-              <option value="ready">Ready (Launchable)</option>
-              <option value="upcoming">Upcoming (Planned)</option>
-            </select>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              Dein lokaler Lernstand
+            </span>
+            <h2 class="text-xl font-bold mt-2">Gesamtfortschritt (180 Tage)</h2>
           </div>
-
-          <div class="flex items-end">
-            <label class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 w-full cursor-pointer select-none">
-              <input id="modal-lesson-completed" type="checkbox" class="w-4 h-4 rounded accent-emerald-600" />
-              <span class="text-sm font-semibold text-slate-800">Completed</span>
-            </label>
+          <div class="text-right">
+            <div id="completedCount" class="text-2xl font-extrabold text-slate-900">0 / 180</div>
+            <div class="text-xs text-slate-500">Tage abgeschlossen</div>
           </div>
         </div>
 
-        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-          <button
-            id="modal-set-active-btn"
-            type="button"
-            class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 cursor-pointer"
-          >
-            Set as Today’s Focus
-          </button>
-
-          <div class="flex items-center gap-2">
-            <button
-              id="modal-cancel-btn"
-              type="button"
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer"
-            >
-              Save Changes
-            </button>
+        <div class="mt-4">
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div id="globalBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex justify-between text-xs text-slate-500 mt-1.5">
+            <span>Phase 1: A2→B1 (Tage 1–60)</span>
+            <span>Phase 2: B1 (Tage 61–120)</span>
+            <span>Phase 3: B2 (Tage 121–180)</span>
           </div>
         </div>
-      </form>
+      </div>
+
+      <!-- TODAY'S FOCUS / DAY 1 LAUNCHER -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Aktive Lektion</span>
+            <span id="day1Badge" class="text-xs bg-slate-800 px-2.5 py-0.5 rounded-full text-slate-200">Tag 1: 0%</span>
+          </div>
+          <h3 class="text-lg font-bold mt-2">Tag 1: Alltag &amp; Vergangenheit</h3>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+            25 Alltagswörter, Präteritum vs. Perfekt, Nebensätze (weil, dass, wenn) &amp; Shadowing.
+          </p>
+        </div>
+
+        <div class="mt-4 flex flex-col gap-2">
+          <a href="day-01-alltag-und-vergangenheit.html"
+             class="w-full text-center py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+            Tag 1 starten →
+          </a>
+          <a href="a1-helper.html"
+             class="w-full text-center py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold text-xs transition">
+            📘 A1 Grammatik &amp; Basiswortschatz öffnen
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER & SEARCH BAR -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="setFilter('ALL')" data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">Alle (180)</button>
+        <button onclick="setFilter('READY')" data-filter="READY" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Verfügbar</button>
+        <button onclick="setFilter('DONE')" data-filter="DONE" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Erledigt</button>
+        <button onclick="setFilter('P1')" data-filter="P1" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tage 1–60</button>
+        <button onclick="setFilter('P2')" data-filter="P2" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tage 61–120</button>
+        <button onclick="setFilter('P3')" data-filter="P3" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Tage 121–180</button>
+      </div>
+
+      <input id="searchInput" type="text" oninput="renderDays()"
+             placeholder="Tag oder Thema suchen (z. B. Tag 1, Alltag)..."
+             class="w-full sm:w-64 px-3 py-1.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900" />
+    </section>
+
+    <!-- 180-DAY GRID -->
+    <section id="daysGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+  </main>
+
+  <!-- EDIT LESSON MODAL -->
+  <div id="editModal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="font-bold text-lg">Tag bearbeiten</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Thema / Titel</label>
+          <input id="editTitle" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">HTML-Dateiname (z. B. day-02.html)</label>
+          <input id="editFile" type="text" placeholder="day-02.html" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+        <label class="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+          <input id="editDone" type="checkbox" class="rounded text-emerald-600" />
+          <span>Als abgeschlossen markieren</span>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold">Abbrechen</button>
+        <button onclick="saveDayEdit()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold">Speichern</button>
+      </div>
     </div>
   </div>
 
   <script>
-    /**
-     * =========================================================================
-     * 180-DAY GERMAN STUDY HUB (A2 -> B2) — DATA & APPLICATION CONTROLLER
-     * Pure vanilla JS with localStorage persistence (`german_180_hub_v1`).
-     * =========================================================================
-     */
+    const HUB_KEY = 'deutsch_180_hub_v1';
+    const DAY1_KEY = 'deutsch_w1d1_state_v1';
 
-    const HUB_STORAGE_KEY = "german_180_hub_v1";
-
-    // 26 Weekly Themes across the 3 Phases (180 Days total)
-    const WEEK_SYLLABUS = [
-      // PHASE 1: DAYS 1–60 (Weeks 1–9) — A2+ Foundation & Structure
-      { week: 1, phase: 1, title: "Alltag, Vergangenheit & Nebensätze", subtitle: "Building fluent everyday narrative and core clause word order" },
-      { week: 2, phase: 1, title: "Wohnen, Stadt & Mobilität", subtitle: "Two-way prepositions, local descriptions, and polite requests" },
-      { week: 3, phase: 1, title: "Beruf, Bewerbung & Arbeitsalltag", subtitle: "Modal verbs in past/present, temporal prepositions, and workplace vocabulary" },
-      { week: 4, phase: 1, title: "Gesundheit, Ernährung & Wohlbefinden", subtitle: "Reflexive verbs, giving advice with sollten, and expressing symptoms" },
-      { week: 5, phase: 1, title: "Einkaufen, Konsum & Dienstleistungen", subtitle: "Adjective endings (Nominative/Accusative) and comparative structures" },
-      { week: 6, phase: 1, title: "Freizeit, Kultur & Veranstaltungen", subtitle: "Future intentions with werden, invitations, and event reviews" },
-      { week: 7, phase: 1, title: "Reisen, Urlaub & Interkulturelles", subtitle: "Directional prepositions, recounting travel stories, and complaints" },
-      { week: 8, phase: 1, title: "Medien, Nachrichten & Digitales Leben", subtitle: "Relative clauses (Nominative/Accusative) and expressing opinions" },
-      { week: 9, phase: 1, title: "Phase-1 Konsolidierung & A2+/B1-Brücke", subtitle: "Comprehensive review of Days 1–59, verb-preposition pairs, and milestone check" },
-
-      // PHASE 2: DAYS 61–120 (Weeks 10–18) — B1 Fluency & Complex Clauses
-      { week: 10, phase: 2, title: "Bildung, Lernen & Lebenslanges Wissen", subtitle: "Infinitive clauses with um ... zu, ohne ... zu, and statt ... zu" },
-      { week: 11, phase: 2, title: "Beziehungen, Familie & Generationen", subtitle: "Dative & genitive relative clauses and nuanced emotional vocabulary" },
-      { week: 12, phase: 2, title: "Umwelt, Klima & Nachhaltigkeit", subtitle: "Causal & concessive connectors (obwohl, trotzdem, deshalb, da)" },
-      { week: 13, phase: 2, title: "Wirtschaft, Geld & Arbeitswelt im Wandel", subtitle: "Passive voice (Vorgangspassiv) in present and past tenses" },
-      { week: 14, phase: 2, title: "Wünsche, Hypothesen & Höflichkeit", subtitle: "Konjunktiv II (wäre, hätte, würde + Infinitiv, könnte) in everyday life" },
-      { week: 15, phase: 2, title: "Geschichte, Politik & Gesellschaft", subtitle: "Plusquamperfekt and temporal clauses with nachdem, bevor, während" },
-      { week: 16, phase: 2, title: "Kunst, Literatur & Film", subtitle: "Partizip I and Partizip II used as adjectives, describing atmosphere" },
-      { week: 17, phase: 2, title: "Wissenschaft, Technik & Zukunft", subtitle: "Two-part connectors (nicht nur ... sondern auch, sowohl ... als auch, weder ... noch)" },
-      { week: 18, phase: 2, title: "Phase-2 Konsolidierung & B1-Zertifikatscheck", subtitle: "Full B1 reading, listening/shadowing, and structured argumentation review" },
-
-      // PHASE 3: DAYS 121–180 (Weeks 19–26) — B2 Precision & Exam Readiness
-      { week: 19, phase: 3, title: "Argumentation, Debatte & Rhetorik", subtitle: "Advanced discourse markers, counterarguments, and formal register" },
-      { week: 20, phase: 3, title: "Arbeitsmarkt, Führung & Globalisierung", subtitle: "Passive alternatives (sich lassen + Infinitiv, -bar adjectives, man)" },
-      { week: 21, phase: 3, title: "Psychologie, Motivation & Verhalten", subtitle: "Nomen-Verb-Verbindungen (eine Entscheidung treffen, in Frage kommen)" },
-      { week: 22, phase: 3, title: "Recht, Ethik & Soziale Verantwortung", subtitle: "Subjective meaning of modal verbs (müsste, dürfte, soll, will)" },
-      { week: 23, phase: 3, title: "Forschung, Innovation & Künstliche Intelligenz", subtitle: "Extended participial attributes and nominalization vs. verbal style" },
-      { week: 24, phase: 3, title: "Kulturvergleich, Migration & Identität", subtitle: "Konjunktiv I for indirect speech in journalism and academic texts" },
-      { week: 25, phase: 3, title: "B2-Schreibtraining: Stellungnahme & Beschwerde", subtitle: "Cohesion, formal structure, stylistic precision, and error proofing" },
-      { week: 26, phase: 3, title: "B2-Generalprobe & 180-Tage-Abschluss", subtitle: "Final B2 mock modules, oral presentation mastery, and next-step roadmap" }
-    ];
-
-    // Custom curriculum entries for Days 1–7 (Week 1)
-    const WEEK_1_CUSTOM_DAYS = {
-      1: {
-        title: "Alltag und Vergangenheit",
-        focus: "25 Vokabeln · Präteritum vs. Perfekt · weil, dass, wenn",
-        url: "day-01-alltag-und-vergangenheit.html",
-        status: "ready"
-      },
-      2: {
-        title: "Arbeit, Studium & Ziele",
-        focus: "25 Vokabeln · Modalverben im Präteritum · um ... zu & damit",
-        url: "day-02.html",
-        status: "upcoming"
-      },
-      3: {
-        title: "Gesundheit & Körper",
-        focus: "25 Vokabeln · Reflexive Verben · Ratschläge mit sollten & Imperativ",
-        url: "day-03.html",
-        status: "upcoming"
-      },
-      4: {
-        title: "Medien & Kommunikation",
-        focus: "25 Vokabeln · Relativsätze (Nominativ/Akkusativ) · indirekte Fragen",
-        url: "day-04.html",
-        status: "upcoming"
-      },
-      5: {
-        title: "Reisen & Unterwegs",
-        focus: "25 Vokabeln · Wechselpräpositionen · Perfekt mit haben vs. sein",
-        url: "day-05.html",
-        status: "upcoming"
-      },
-      6: {
-        title: "Meinung äußern & Diskutieren",
-        focus: "25 Vokabeln · obwohl, trotzdem & deshalb · Redemittel für Diskussionen",
-        url: "day-06.html",
-        status: "upcoming"
-      },
-      7: {
-        title: "Wochenrückblick & B1-Check",
-        focus: "Wiederholung Woche 1 · Gemischtes Grammatik-Quiz · Freies Sprechen",
-        url: "day-07.html",
-        status: "upcoming"
-      }
+    const DEFAULT_TOPICS = {
+      1: { title: 'Alltag und Vergangenheit', file: 'day-01-alltag-und-vergangenheit.html' },
+      2: { title: 'Arbeit, Studium & Tagesablauf', file: '' },
+      3: { title: 'Wohnen, Stadt & Nachbarschaft', file: '' },
+      4: { title: 'Reisen, Verkehr & Orientierung', file: '' },
+      5: { title: 'Gesundheit, Körper & Arztbesuch', file: '' },
+      6: { title: 'Freizeit, Medien & Gewohnheiten', file: '' },
+      7: { title: 'Wochenrückblick & Wiederholung', file: '' }
     };
 
-    // Topic seeds for Days 8–180 so every single day has a realistic, structured German topic
-    const DAILY_TOPIC_PATTERNS = [
-      { topic: "Wortschatz & Kontext", focus: "25 neue Vokabeln · Kollokationen · Hör- & Leseverstehen" },
-      { topic: "Struktur & Satzbau", focus: "Kern-Grammatik · Satzklammern · Interaktive Übungen" },
-      { topic: "Praxis & Alltagssituationen", focus: "Dialoge · Redemittel · Shadowing-Training" },
-      { topic: "Vertiefung & Komplexität", focus: "Nebensätze & Konnektoren · Textanalyse" },
-      { topic: "Aktiver Ausdruck", focus: "Schreibimpuls (100+ Wörter) · Sprechtraining" },
-      { topic: "Lesen & Hörverständnis", focus: "Authentischer Lesetext · Detailfragen · Wortschatz-Check" },
-      { topic: "Wochenrückblick & Transfer", focus: "Wochen-Quiz · Fehleranalyse · Partner-Übung" }
-    ];
+    let hubState = JSON.parse(localStorage.getItem(HUB_KEY) || '{}');
+    if (!hubState.days) hubState.days = {};
+    let currentFilter = 'ALL';
+    let editingDay = null;
 
-    function padDay(num) {
-      return String(num).padStart(2, "0");
-    }
-
-    function getPhaseForDay(dayNum) {
-      if (dayNum <= 60) return 1;
-      if (dayNum <= 120) return 2;
-      return 3;
-    }
-
-    function getWeekForDay(dayNum) {
-      // 26 weeks across 180 days (Weeks 1–25 have 7 days = 175 days; Week 26 has Days 176–180)
-      return Math.min(26, Math.ceil(dayNum / 7));
-    }
-
-    // Build baseline 180-day curriculum catalog
-    function buildBaseCatalog() {
-      const days = [];
-      for (let d = 1; d <= 180; d++) {
-        const weekNum = getWeekForDay(d);
-        const phaseNum = getPhaseForDay(d);
-        const weekInfo = WEEK_SYLLABUS[weekNum - 1];
-
-        if (WEEK_1_CUSTOM_DAYS[d]) {
-          const c = WEEK_1_CUSTOM_DAYS[d];
-          days.push({
-            day: d,
-            week: weekNum,
-            phase: phaseNum,
-            title: c.title,
-            focus: c.focus,
-            defaultUrl: c.url,
-            defaultStatus: c.status
-          });
-        } else {
-          const pattern = DAILY_TOPIC_PATTERNS[(d - 1) % DAILY_TOPIC_PATTERNS.length];
-          const shortWeekTopic = weekInfo.title.split("&")[0].trim();
-          days.push({
-            day: d,
-            week: weekNum,
-            phase: phaseNum,
-            title: `${shortWeekTopic}: ${pattern.topic}`,
-            focus: pattern.focus,
-            defaultUrl: `day-${padDay(d)}.html`,
-            defaultStatus: "upcoming"
-          });
-        }
-      }
-      return days;
-    }
-
-    const BASE_CATALOG = buildBaseCatalog();
-
-    // Default persisted state
-    function getDefaultState() {
+    function getDayData(dayNum) {
+      const saved = hubState.days[dayNum] || {};
+      const def = DEFAULT_TOPICS[dayNum] || {};
       return {
-        completedDays: [],        // array of completed day numbers [1, 2, ...]
-        activeFocusDay: 1,        // which day is highlighted in Today's Focus hero card
-        dayOverrides: {},         // { [dayNum]: { title?, focus?, url?, status? } }
-        phaseFilter: "all",       // 'all' | '1' | '2' | '3'
-        weekFilter: "all",        // 'all' | '1'..'26'
-        statusFilter: "all",      // 'all' | 'ready' | 'completed' | 'upcoming'
-        searchQuery: "",
-        showGroupPanel: false
+        day: dayNum,
+        title: saved.title !== undefined ? saved.title : (def.title || `Tag ${dayNum} · Lektion & Training`),
+        file: saved.file !== undefined ? saved.file : (def.file || ''),
+        done: Boolean(saved.done)
       };
     }
 
-    function loadState() {
+    function getDay1LivePct() {
       try {
-        const raw = localStorage.getItem(HUB_STORAGE_KEY);
-        if (!raw) return getDefaultState();
-        const parsed = JSON.parse(raw);
-        return {
-          ...getDefaultState(),
-          ...parsed,
-          completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
-          dayOverrides: parsed.dayOverrides && typeof parsed.dayOverrides === "object" ? parsed.dayOverrides : {}
-        };
-      } catch (err) {
-        console.warn("Failed to parse hub localStorage state:", err);
-        return getDefaultState();
+        const raw = localStorage.getItem(DAY1_KEY);
+        if (!raw) return 0;
+        const s = JSON.parse(raw);
+        const v = ((s.learnedVocabIds?.length || 0) / 25) * 30;
+        const g = (Object.values(s.grammarAnswers || {}).filter(a => a.correct).length / 18) * 30;
+        const r = s.storyQuizSubmitted ? 15 : 0;
+        const wc = (s.writingDraft || '').trim() ? (s.writingDraft || '').trim().split(/\s+/).length : 0;
+        const w = Math.min(15, (wc / 60) * 15);
+        const sp = (Math.min(3, s.spokenPromptIds?.length || 0) / 3) * 10;
+        return Math.min(100, Math.round(v + g + r + w + sp));
+      } catch {
+        return 0;
       }
     }
 
-    let state = loadState();
-
-    function saveState() {
-      try {
-        localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.warn("Failed to save hub state:", err);
-      }
-    }
-
-    // Merge base day info with user overrides
-    function getResolvedDay(dayNum) {
-      const base = BASE_CATALOG[dayNum - 1];
-      const ov = state.dayOverrides[dayNum] || {};
-      const isCompleted = state.completedDays.includes(dayNum);
-      return {
-        ...base,
-        title: ov.title || base.title,
-        focus: ov.focus || base.focus,
-        url: ov.url !== undefined ? ov.url : base.defaultUrl,
-        status: ov.status || base.defaultStatus,
-        completed: isCompleted
-      };
-    }
-
-    // Inspect localStorage for Day 1 app progress if hosted on same origin
-    function detectDay1ExternalProgress() {
-      const candidateKeys = [
-        "german_180_day_w1_d1_progress_v1",
-        "deutsch_w1d1_state_v1"
-      ];
-
-      for (const key of candidateKeys) {
-        try {
-          const raw = localStorage.getItem(key);
-          if (!raw) continue;
-          const data = JSON.parse(raw);
-          if (Array.isArray(data.masteredVocab)) {
-            return {
-              found: true,
-              summary: `Day 1 Progress Synced: ${data.masteredVocab.length}/25 vocabulary words mastered in browser storage.`
-            };
-          }
-          if (Array.isArray(data.learnedVocabIds)) {
-            return {
-              found: true,
-              summary: `Day 1 Progress Synced: ${data.learnedVocabIds.length}/25 vocabulary words learned in browser storage.`
-            };
-          }
-        } catch (e) {
-          // Ignore malformed external keys
-        }
-      }
-      return { found: false, summary: "" };
-    }
-
-    // Compute consecutive completion streak (counting from Day 1 or highest contiguous block)
-    function computeStreak(completedSet) {
-      if (completedSet.size === 0) return 0;
-      const sorted = Array.from(completedSet).sort((a, b) => a - b);
-      let maxRun = 1;
-      let currentRun = 1;
-      for (let i = 1; i < sorted.length; i++) {
-        if (sorted[i] === sorted[i - 1] + 1) {
-          currentRun++;
-          if (currentRun > maxRun) maxRun = currentRun;
-        } else {
-          currentRun = 1;
-        }
-      }
-      return maxRun;
-    }
-
-    // Inline status banner helper (no alert/confirm)
-    let pendingHubReset = false;
-    function showInlineBanner(message, { tone = "info", confirmReset = false } = {}) {
-      const banner = document.getElementById("inline-banner");
-      const textEl = document.getElementById("inline-banner-text");
-      const closeBtn = document.getElementById("inline-banner-close");
-
-      const tones = {
-        info: "bg-sky-50 border-sky-200 text-sky-900",
-        success: "bg-emerald-50 border-emerald-200 text-emerald-950",
-        warning: "bg-amber-50 border-amber-200 text-amber-950"
-      };
-
-      banner.className = `mb-6 rounded-xl border px-4 py-3 text-sm font-medium flex flex-wrap items-center justify-between gap-3 ${tones[tone] || tones.info}`;
-      textEl.textContent = message;
-
-      // Remove any existing confirm button
-      const oldConfirm = document.getElementById("confirm-hub-reset-action");
-      if (oldConfirm) oldConfirm.remove();
-
-      if (confirmReset) {
-        const confirmBtn = document.createElement("button");
-        confirmBtn.id = "confirm-hub-reset-action";
-        confirmBtn.type = "button";
-        confirmBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer mr-2";
-        confirmBtn.textContent = "Confirm Reset";
-        confirmBtn.addEventListener("click", () => {
-          state = getDefaultState();
-          saveState();
-          pendingHubReset = false;
-          renderAll();
-          showInlineBanner("Hub progress and custom overrides have been reset.", { tone: "success" });
-        });
-        closeBtn.parentNode.insertBefore(confirmBtn, closeBtn);
-        closeBtn.textContent = "Cancel";
-      } else {
-        closeBtn.textContent = "Dismiss";
-      }
-
-      banner.classList.remove("hidden");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    // Populate Week dropdown options once
-    function populateWeekSelector() {
-      const select = document.getElementById("week-filter-select");
-      WEEK_SYLLABUS.forEach((w) => {
-        const opt = document.createElement("option");
-        opt.value = String(w.week);
-        opt.textContent = `Week ${w.week}: ${w.title}`;
-        select.appendChild(opt);
-      });
-    }
-
-    // Render Top Stats, Phase Progress Bars, and Active Milestone
-    function renderGlobalStats() {
-      const completedSet = new Set(state.completedDays);
-      const totalCompleted = completedSet.size;
-      const percent = Math.round((totalCompleted / 180) * 100);
-      const streak = computeStreak(completedSet);
-
-      let p1 = 0, p2 = 0, p3 = 0, readyCount = 0;
-      for (let d = 1; d <= 180; d++) {
-        const item = getResolvedDay(d);
-        if (item.completed) {
-          if (d <= 60) p1++;
-          else if (d <= 120) p2++;
-          else p3++;
-        }
-        if (item.status === "ready") readyCount++;
-      }
-
-      document.getElementById("stat-completed-days").textContent = String(totalCompleted);
-      document.getElementById("stat-ready-count").textContent =
-        `${readyCount} ${readyCount === 1 ? "lesson" : "lessons"} marked Ready`;
-      document.getElementById("stat-percent").textContent = `${percent}%`;
-      document.getElementById("stat-streak").textContent = String(streak);
-
-      // Determine active milestone based on highest uncompleted or active focus day
-      const activeDayObj = getResolvedDay(state.activeFocusDay || 1);
-      const milestoneBadge = document.getElementById("current-cefr-badge");
-      const milestoneTitle = document.getElementById("stat-milestone-title");
-      const milestoneSub = document.getElementById("stat-milestone-sub");
-
-      if (activeDayObj.phase === 1) {
-        milestoneBadge.textContent = "Phase 1 · A2+ Foundation & Structure";
-        milestoneTitle.textContent = "A2+ Foundation";
-        milestoneSub.textContent = "Days 1–60 · Core Grammar & Routine";
-      } else if (activeDayObj.phase === 2) {
-        milestoneBadge.textContent = "Phase 2 · B1 Fluency & Complex Clauses";
-        milestoneTitle.textContent = "B1 Fluency";
-        milestoneSub.textContent = "Days 61–120 · Clauses & Nuance";
-      } else {
-        milestoneBadge.textContent = "Phase 3 · B2 Precision & Exam Readiness";
-        milestoneTitle.textContent = "B2 Exam Readiness";
-        milestoneSub.textContent = "Days 121–180 · Rhetoric & Precision";
-      }
-
-      // Segmented bar widths (each phase represents up to 33.33% of total bar)
-      document.getElementById("bar-phase-1").style.width = `${(p1 / 180) * 100}%`;
-      document.getElementById("bar-phase-2").style.width = `${(p2 / 180) * 100}%`;
-      document.getElementById("bar-phase-3").style.width = `${(p3 / 180) * 100}%`;
-      document.getElementById("phase-breakdown-text").textContent =
-        `Phase 1: ${p1}/60 · Phase 2: ${p2}/60 · Phase 3: ${p3}/60`;
-
-      // Group panel visibility & share URL input
-      const groupPanel = document.getElementById("group-study-panel");
-      const groupBtn = document.getElementById("toggle-group-banner-btn");
-      groupPanel.classList.toggle("hidden", !state.showGroupPanel);
-      groupBtn.setAttribute("aria-pressed", String(state.showGroupPanel));
-      if (state.showGroupPanel) {
-        document.getElementById("hub-share-url-input").value = window.location.href;
-      }
-    }
-
-    // Render Today's Focus Hero Card
-    function renderHeroCard() {
-      const focusDay = getResolvedDay(state.activeFocusDay || 1);
-      const phaseNames = {
-        1: "Phase 1 (A2+ Foundation)",
-        2: "Phase 2 (B1 Fluency)",
-        3: "Phase 3 (B2 Precision)"
-      };
-
-      document.getElementById("hero-week-phase").textContent =
-        `Week ${focusDay.week} · ${phaseNames[focusDay.phase]}`;
-      document.getElementById("hero-lesson-title").textContent =
-        `Day ${focusDay.day}: ${focusDay.title}`;
-      document.getElementById("hero-lesson-subtitle").textContent = focusDay.focus;
-
-      const launchLink = document.getElementById("hero-launch-link");
-      launchLink.href = focusDay.url || `day-${padDay(focusDay.day)}.html`;
-
-      const completeBtn = document.getElementById("hero-complete-btn");
-      const completeIcon = document.getElementById("hero-complete-icon");
-      const completeLabel = document.getElementById("hero-complete-label");
-
-      if (focusDay.completed) {
-        completeBtn.className = "inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold border border-emerald-500 bg-emerald-600 text-white hover:bg-emerald-500 transition cursor-pointer";
-        completeIcon.textContent = "✓";
-        completeLabel.textContent = "Completed";
-      } else {
-        completeBtn.className = "inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold border border-slate-600 bg-slate-800/90 text-white hover:bg-slate-700 transition cursor-pointer";
-        completeIcon.textContent = "○";
-        completeLabel.textContent = "Mark Day Complete";
-      }
-
-      // Day 1 automatic browser progress detection
-      const syncInfo = detectDay1ExternalProgress();
-      const syncBadge = document.getElementById("day1-sync-badge");
-      const syncDetails = document.getElementById("day1-sync-details");
-      if (syncInfo.found && focusDay.day === 1) {
-        syncBadge.classList.remove("hidden");
-        syncDetails.textContent = syncInfo.summary;
-        syncDetails.classList.remove("hidden");
-      } else {
-        syncBadge.classList.add("hidden");
-        syncDetails.classList.add("hidden");
-      }
-    }
-
-    // Render Filter Controls & 180-Day Weekly Grid
-    function renderCurriculumGrid() {
-      // Sync filter UI controls
-      document.querySelectorAll(".phase-tab").forEach((btn) => {
-        const active = btn.dataset.phaseFilter === state.phaseFilter;
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === f;
         btn.className = active
-          ? "phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white cursor-pointer"
-          : "phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+          ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white'
+          : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
       });
-
-      document.getElementById("week-filter-select").value = state.weekFilter;
-      document.getElementById("status-filter-select").value = state.statusFilter;
-      const searchInput = document.getElementById("search-days-input");
-      if (searchInput.value !== state.searchQuery) {
-        searchInput.value = state.searchQuery;
-      }
-
-      const query = state.searchQuery.trim().toLowerCase();
-      const container = document.getElementById("curriculum-weeks-container");
-      const emptyState = document.getElementById("empty-filter-state");
-      container.innerHTML = "";
-
-      let totalMatchedDays = 0;
-
-      WEEK_SYLLABUS.forEach((weekMeta) => {
-        if (state.phaseFilter !== "all" && String(weekMeta.phase) !== state.phaseFilter) {
-          return;
-        }
-        if (state.weekFilter !== "all" && String(weekMeta.week) !== state.weekFilter) {
-          return;
-        }
-
-        const startDay = (weekMeta.week - 1) * 7 + 1;
-        const endDay = Math.min(180, weekMeta.week * 7);
-        const weekDays = [];
-
-        for (let d = startDay; d <= endDay; d++) {
-          const dayObj = getResolvedDay(d);
-
-          // Status filter check
-          if (state.statusFilter === "completed" && !dayObj.completed) continue;
-          if (state.statusFilter === "ready" && dayObj.status !== "ready") continue;
-          if (state.statusFilter === "upcoming" && (dayObj.status !== "upcoming" || dayObj.completed)) continue;
-
-          // Search query check
-          if (query) {
-            const haystack = `day ${dayObj.day} tag ${dayObj.day} ${dayObj.title} ${dayObj.focus} ${weekMeta.title}`.toLowerCase();
-            if (!haystack.includes(query)) continue;
-          }
-
-          weekDays.push(dayObj);
-        }
-
-        if (weekDays.length === 0) return;
-        totalMatchedDays += weekDays.length;
-
-        // Calculate completed days within this full week
-        let weekDoneCount = 0;
-        const weekTotalCount = endDay - startDay + 1;
-        for (let d = startDay; d <= endDay; d++) {
-          if (state.completedDays.includes(d)) weekDoneCount++;
-        }
-
-        const phasePillColors = {
-          1: "bg-amber-100 text-amber-900 border-amber-200",
-          2: "bg-indigo-100 text-indigo-900 border-indigo-200",
-          3: "bg-emerald-100 text-emerald-900 border-emerald-200"
-        };
-
-        const weekSection = document.createElement("section");
-        weekSection.className = "bg-white border border-slate-200/90 rounded-2xl shadow-xs p-5 sm:p-6";
-
-        const cardsHtml = weekDays
-          .map((dObj) => {
-            const isFocus = state.activeFocusDay === dObj.day;
-            const isReady = dObj.status === "ready";
-            const statusBadge = dObj.completed
-              ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Completed</span>`
-              : isReady
-              ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">Ready</span>`
-              : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Upcoming</span>`;
-
-            const cardBorder = dObj.completed
-              ? "border-emerald-200 bg-emerald-50/30"
-              : isFocus
-              ? "border-amber-400 bg-amber-50/35 ring-1 ring-amber-300"
-              : isReady
-              ? "border-slate-300 bg-white"
-              : "border-slate-200/90 bg-slate-50/40";
-
-            const launchButtonHtml = isReady
-              ? `<a href="${escapeHtml(dObj.url)}" class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition">Open →</a>`
-              : `<button type="button" data-open-config="${dObj.day}" class="config-day-btn inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer">Attach Link</button>`;
-
-            return `
-              <article class="card-hover rounded-xl border p-4 flex flex-col justify-between ${cardBorder}">
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-                        <input
-                          type="checkbox"
-                          data-toggle-day="${dObj.day}"
-                          ${dObj.completed ? "checked" : ""}
-                          aria-label="Mark Day ${dObj.day} complete"
-                          class="day-complete-checkbox w-4 h-4 rounded accent-emerald-600 cursor-pointer"
-                        />
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Day ${dObj.day}</span>
-                      </label>
-                      ${isFocus ? `<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-900 text-amber-300">Focus</span>` : ""}
-                    </div>
-                    ${statusBadge}
-                  </div>
-
-                  <h4 class="mt-2 text-sm sm:text-base font-bold text-slate-900 leading-snug">
-                    ${escapeHtml(dObj.title)}
-                  </h4>
-                  <p class="mt-1 text-xs text-slate-600 leading-relaxed">
-                    ${escapeHtml(dObj.focus)}
-                  </p>
-                </div>
-
-                <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    data-open-config="${dObj.day}"
-                    class="config-day-btn text-xs font-medium text-slate-500 hover:text-slate-900 underline decoration-slate-300 underline-offset-2 cursor-pointer"
-                  >
-                    Edit / Link
-                  </button>
-                  ${launchButtonHtml}
-                </div>
-              </article>
-            `;
-          })
-          .join("");
-
-        weekSection.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${phasePillColors[weekMeta.phase]}">
-                  Phase ${weekMeta.phase} · Week ${weekMeta.week}
-                </span>
-                <span class="text-xs font-semibold text-slate-500">
-                  Days ${startDay}–${endDay}
-                </span>
-              </div>
-              <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">${escapeHtml(weekMeta.title)}</h3>
-              <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(weekMeta.subtitle)}</p>
-            </div>
-            <div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 self-start sm:self-auto tabular-nums">
-              ${weekDoneCount} / ${weekTotalCount} Days Done
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
-            ${cardsHtml}
-          </div>
-        `;
-
-        container.appendChild(weekSection);
-      });
-
-      document.getElementById("visible-days-count").textContent =
-        `Showing ${totalMatchedDays} of 180 days`;
-      emptyState.classList.toggle("hidden", totalMatchedDays > 0);
-
-      // Bind day completion checkboxes
-      container.querySelectorAll(".day-complete-checkbox").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const dayNum = Number(cb.dataset.toggleDay);
-          toggleDayCompletion(dayNum, cb.checked);
-        });
-      });
-
-      // Bind Edit / Attach Link buttons
-      container.querySelectorAll(".config-day-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const dayNum = Number(btn.dataset.openConfig);
-          openConfigModal(dayNum);
-        });
-      });
+      renderDays();
     }
 
-    function toggleDayCompletion(dayNum, forceState) {
-      const idx = state.completedDays.indexOf(dayNum);
-      const shouldComplete = typeof forceState === "boolean" ? forceState : idx === -1;
-
-      if (shouldComplete && idx === -1) {
-        state.completedDays.push(dayNum);
-      } else if (!shouldComplete && idx >= 0) {
-        state.completedDays.splice(idx, 1);
-      }
-      saveState();
-      renderAll();
+    function toggleDone(dayNum) {
+      const d = getDayData(dayNum);
+      hubState.days[dayNum] = { ...d, done: !d.done };
+      localStorage.setItem(HUB_KEY, JSON.stringify(hubState));
+      renderDays();
     }
 
-    // Open Lesson Configuration Modal
-    function openConfigModal(dayNum) {
-      const dObj = getResolvedDay(dayNum);
-      document.getElementById("modal-day-number").value = String(dayNum);
-      document.getElementById("modal-day-badge").textContent = `Day ${dayNum} · Week ${dObj.week} · Phase ${dObj.phase}`;
-      document.getElementById("modal-title").textContent = `Configure Day ${dayNum}`;
-      document.getElementById("modal-lesson-title").value = dObj.title;
-      document.getElementById("modal-lesson-focus").value = dObj.focus;
-      document.getElementById("modal-lesson-url").value = dObj.url;
-      document.getElementById("modal-lesson-status").value = dObj.status;
-      document.getElementById("modal-lesson-completed").checked = dObj.completed;
-
-      document.getElementById("config-modal").classList.remove("hidden");
+    function openEdit(dayNum) {
+      editingDay = dayNum;
+      const d = getDayData(dayNum);
+      document.getElementById('modalTitle').textContent = `Tag ${dayNum} konfigurieren`;
+      document.getElementById('editTitle').value = d.title;
+      document.getElementById('editFile').value = d.file;
+      document.getElementById('editDone').checked = d.done;
+      const modal = document.getElementById('editModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    function closeConfigModal() {
-      document.getElementById("config-modal").classList.add("hidden");
+    function closeModal() {
+      const modal = document.getElementById('editModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      editingDay = null;
     }
 
-    function renderAll() {
-      renderGlobalStats();
-      renderHeroCard();
-      renderCurriculumGrid();
-    }
-
-    function bindStaticEvents() {
-      // Group Study Panel Toggle
-      document.getElementById("toggle-group-banner-btn").addEventListener("click", () => {
-        state.showGroupPanel = !state.showGroupPanel;
-        saveState();
-        renderGlobalStats();
-      });
-
-      // Copy Shareable Hub URL using execCommand fallback for iframe compatibility
-      document.getElementById("copy-hub-url-btn").addEventListener("click", () => {
-        const input = document.getElementById("hub-share-url-input");
-        input.value = window.location.href;
-        input.select();
-        input.setSelectionRange(0, 99999);
-        try {
-          document.execCommand("copy");
-          showInlineBanner("Hub link copied to clipboard! Share it with your study group.", { tone: "success" });
-        } catch (err) {
-          showInlineBanner("Select the link in the box and copy it to share with friends.", { tone: "info" });
-        }
-      });
-
-      // Export JSON Backup
-      document.getElementById("export-json-btn").addEventListener("click", () => {
-        const payload = {
-          exportedAt: new Date().toISOString(),
-          program: "180-Day German Study Hub",
-          state
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "german-180-day-hub-backup.json";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showInlineBanner("Progress backup downloaded as german-180-day-hub-backup.json.", { tone: "success" });
-      });
-
-      // Import JSON Backup
-      document.getElementById("import-json-input").addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(String(ev.target.result));
-            const importedState = parsed.state ? parsed.state : parsed;
-            if (!Array.isArray(importedState.completedDays)) {
-              throw new Error("Invalid backup format");
-            }
-            state = {
-              ...getDefaultState(),
-              ...importedState
-            };
-            saveState();
-            renderAll();
-            showInlineBanner("Backup restored! Your 180-day progress and lesson links are updated.", { tone: "success" });
-          } catch (err) {
-            showInlineBanner("Could not import that JSON file. Please choose a valid hub backup file.", { tone: "warning" });
-          }
-          e.target.value = "";
-        };
-        reader.readAsText(file);
-      });
-
-      // Hero Card Actions
-      document.getElementById("hero-complete-btn").addEventListener("click", () => {
-        toggleDayCompletion(state.activeFocusDay || 1);
-      });
-
-      document.getElementById("hero-edit-btn").addEventListener("click", () => {
-        openConfigModal(state.activeFocusDay || 1);
-      });
-
-      // Filter Controls
-      document.querySelectorAll(".phase-tab").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          state.phaseFilter = tab.dataset.phaseFilter;
-          saveState();
-          renderCurriculumGrid();
-        });
-      });
-
-      document.getElementById("week-filter-select").addEventListener("change", (e) => {
-        state.weekFilter = e.target.value;
-        saveState();
-        renderCurriculumGrid();
-      });
-
-      document.getElementById("status-filter-select").addEventListener("change", (e) => {
-        state.statusFilter = e.target.value;
-        saveState();
-        renderCurriculumGrid();
-      });
-
-      document.getElementById("search-days-input").addEventListener("input", (e) => {
-        state.searchQuery = e.target.value;
-        saveState();
-        renderCurriculumGrid();
-      });
-
-      const resetFilters = () => {
-        state.phaseFilter = "all";
-        state.weekFilter = "all";
-        state.statusFilter = "all";
-        state.searchQuery = "";
-        saveState();
-        renderCurriculumGrid();
+    function saveDayEdit() {
+      if (!editingDay) return;
+      hubState.days[editingDay] = {
+        title: document.getElementById('editTitle').value.trim() || `Tag ${editingDay}`,
+        file: document.getElementById('editFile').value.trim(),
+        done: document.getElementById('editDone').checked
       };
-
-      document.getElementById("reset-filters-btn").addEventListener("click", resetFilters);
-      document.getElementById("empty-reset-btn").addEventListener("click", resetFilters);
-
-      // Modal Events
-      document.getElementById("close-modal-btn").addEventListener("click", closeConfigModal);
-      document.getElementById("modal-cancel-btn").addEventListener("click", closeConfigModal);
-
-      document.getElementById("modal-set-active-btn").addEventListener("click", () => {
-        const dayNum = Number(document.getElementById("modal-day-number").value);
-        state.activeFocusDay = dayNum;
-        saveState();
-        renderHeroCard();
-        renderCurriculumGrid();
-        showInlineBanner(`Day ${dayNum} is now set as Today’s Focus.`, { tone: "info" });
-      });
-
-      document.getElementById("config-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const dayNum = Number(document.getElementById("modal-day-number").value);
-        const title = document.getElementById("modal-lesson-title").value.trim();
-        const focus = document.getElementById("modal-lesson-focus").value.trim();
-        const url = document.getElementById("modal-lesson-url").value.trim();
-        const status = document.getElementById("modal-lesson-status").value;
-        const completed = document.getElementById("modal-lesson-completed").checked;
-
-        state.dayOverrides[dayNum] = { title, focus, url, status };
-        toggleDayCompletion(dayNum, completed);
-        saveState();
-        closeConfigModal();
-        renderAll();
-        showInlineBanner(`Saved settings for Day ${dayNum}.`, { tone: "success" });
-      });
-
-      // Inline Banner Dismiss
-      document.getElementById("inline-banner-close").addEventListener("click", () => {
-        pendingHubReset = false;
-        document.getElementById("inline-banner").classList.add("hidden");
-      });
-
-      // Reset Hub Progress
-      document.getElementById("reset-hub-progress-btn").addEventListener("click", () => {
-        if (pendingHubReset) {
-          pendingHubReset = false;
-          document.getElementById("inline-banner").classList.add("hidden");
-          return;
-        }
-        pendingHubReset = true;
-        showInlineBanner("Reset all 180-day completion checkmarks and custom lesson links?", {
-          tone: "warning",
-          confirmReset: true
-        });
-      });
+      localStorage.setItem(HUB_KEY, JSON.stringify(hubState));
+      closeModal();
+      renderDays();
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      populateWeekSelector();
-      bindStaticEvents();
-      renderAll();
-    });
+    function renderDays() {
+      const grid = document.getElementById('daysGrid');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const day1Pct = getDay1LivePct();
+      document.getElementById('day1Badge').textContent = `Tag 1: ${day1Pct}%`;
+
+      let completed = 0;
+      const cards = [];
+
+      for (let i = 1; i <= 180; i++) {
+        const d = getDayData(i);
+        if (i === 1 && day1Pct >= 80 && !d.done) d.done = true;
+        if (d.done) completed++;
+
+        if (currentFilter === 'READY' && !d.file) continue;
+        if (currentFilter === 'DONE' && !d.done) continue;
+        if (currentFilter === 'P1' && i > 60) continue;
+        if (currentFilter === 'P2' && (i < 61 || i > 120)) continue;
+        if (currentFilter === 'P3' && i < 121) continue;
+
+        if (query && !`tag ${i}`.includes(query) && !d.title.toLowerCase().includes(query)) continue;
+
+        const week = Math.ceil(i / 7);
+        const phase = i <= 60 ? 'A2→B1' : i <= 120 ? 'B1' : 'B2';
+        const statusBadge = d.done
+          ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Fertig</span>`
+          : d.file
+            ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Bereit</span>`
+            : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Geplant</span>`;
+
+        const actionBtn = d.file
+          ? `<a href="${d.file}" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Öffnen →</a>`
+          : `<button onclick="openEdit(${i})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Link setzen</button>`;
+
+        cards.push(`
+          <div class="bg-white rounded-2xl border ${d.done ? 'border-emerald-200' : 'border-slate-200'} p-4 shadow-sm flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-500">TAG ${i} · WOCHE ${week} (${phase})</span>
+                ${statusBadge}
+              </div>
+              <h3 class="font-bold text-slate-900 mt-1.5 text-sm">${d.title}</h3>
+              ${i === 1 ? `<div class="mt-2 text-xs text-emerald-700 font-medium">Lernfortschritt: ${day1Pct}%</div>` : ''}
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <div class="flex items-center gap-2">
+                <button onclick="toggleDone(${i})" class="text-xs font-medium text-slate-500 hover:text-slate-900">
+                  ${d.done ? '☑ Erledigt' : '☐ Abhaken'}
+                </button>
+                <button onclick="openEdit(${i})" class="text-xs text-slate-400 hover:text-slate-700">Bearbeiten</button>
+              </div>
+              ${actionBtn}
+            </div>
+          </div>
+        `);
+      }
+
+      document.getElementById('completedCount').textContent = `${completed} / 180`;
+      document.getElementById('globalBar').style.width = `${Math.round((completed / 180) * 100)}%`;
+      grid.innerHTML = cards.join('') || `<div class="col-span-full text-center py-10 text-sm text-slate-500">Keine passenden Tage gefunden.</div>`;
+    }
+
+    function exportProgress() {
+      const payload = {
+        hub: JSON.parse(localStorage.getItem(HUB_KEY) || '{}'),
+        day1: JSON.parse(localStorage.getItem(DAY1_KEY) || '{}')
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'deutsch-180-fortschritt.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importProgress(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.hub) localStorage.setItem(HUB_KEY, JSON.stringify(data.hub));
+          if (data.day1) localStorage.setItem(DAY1_KEY, JSON.stringify(data.day1));
+          hubState = JSON.parse(localStorage.getItem(HUB_KEY) || '{"days":{}}');
+          renderDays();
+          alert('Fortschritt erfolgreich geladen!');
+        } catch {
+          alert('Ungültige Backup-Datei.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    renderDays();
   </script>
 </body>
 </html>
