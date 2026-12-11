@@ -3,779 +3,1670 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tag 2 · Arbeit, Studium &amp; Tagesablauf · 180-Tage Deutsch</title>
+  <title>Deutsch B2 Roadmap — Woche 1, Tag 2: Arbeit, Studium &amp; Tagesablauf</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    .word-chip { cursor: pointer; border-radius: 6px; padding: 1px 4px; transition: background-color 0.15s ease; }
-    .word-chip:hover { background-color: #fef3c7; }
-    .word-chip-active { background-color: #fde68a; outline: 1px solid #f59e0b; font-weight: 600; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .de-word {
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 0 3px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .de-word:hover {
+      background-color: #fef3c7;
+      color: #78350f;
+    }
+    .de-word-selected {
+      background-color: #fde68a;
+      color: #451a03;
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 #d97706;
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen pb-16">
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <div id="root"></div>
 
-  <!-- TOP BAR -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <a href="index.html" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-          ← Hub
-        </a>
-        <a href="a1-helper.html" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">
-          📘 A1 Helper
-        </a>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold text-slate-900">Tag 2: Arbeit, Studium &amp; Tagesablauf</h1>
-          <p class="text-xs text-slate-500">Woche 1 · A2→B1 · Klicke auf jedes Wort für Bedeutung, Fall &amp; Zeitform</p>
-        </div>
-      </div>
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
 
-      <div class="flex items-center gap-3">
-        <button id="toggleEnBtn" onclick="toggleEnglish()"
-                class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800 transition">
-          Englisch: AN
-        </button>
-        <div class="text-right">
-          <div id="dayProgressLabel" class="text-sm font-extrabold text-emerald-700">0%</div>
-          <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
-            <div id="dayProgressBar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    const Icon = ({ name, className = "w-4 h-4" }) => {
+      const icons = {
+        volume: <><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" /></>,
+        book: <><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></>,
+        brain: <><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z" /><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z" /></>,
+        headphones: <><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></>,
+        mic: <><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" x2="12" y1="19" y2="22" /></>,
+        checkCircle: <><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></>,
+        check: <polyline points="20 6 9 17 4 12" />,
+        rotate: <><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></>,
+        sparkles: <><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" /></>,
+        clock: <><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></>,
+        play: <polygon points="5 3 19 12 5 21 5 3" />,
+        pause: <><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></>,
+        search: <><circle cx="11" cy="11" r="8" /><line x1="21" x2="16.65" y1="21" y2="16.65" /></>,
+        eye: <><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></>,
+        eyeOff: <><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" /><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" /><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" /><line x1="2" x2="22" y1="2" y2="22" /></>,
+        pen: <><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></>,
+        award: <><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></>,
+        chevronLeft: <polyline points="15 18 9 12 15 6" />,
+        chevronRight: <polyline points="9 18 15 12 9 6" />,
+      };
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          {icons[name]}
+        </svg>
+      );
+    };
 
-    <!-- SECTION TABS -->
-    <div class="max-w-6xl mx-auto px-4 pb-2.5 flex flex-wrap gap-1.5">
-      <button onclick="setTab('vocab')" data-tab="vocab" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white">1. Wortschatz (30)</button>
-      <button onclick="setTab('grammar')" data-tab="grammar" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">2. Grammatik (24)</button>
-      <button onclick="setTab('reading')" data-tab="reading" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">3. Lesen &amp; Shadowing</button>
-      <button onclick="setTab('output')" data-tab="output" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">4. Sprechen &amp; Schreiben</button>
-      <button onclick="setTab('routine')" data-tab="routine" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">5. Tagesplan</button>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-    <!-- LEFT / MAIN CONTENT AREA (2 COLUMNS ON DESKTOP) -->
-    <div class="lg:col-span-2 space-y-6">
-
-      <!-- TAB 1: VOCABULARY -->
-      <section id="tab-vocab" class="space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div class="flex gap-1.5">
-            <button onclick="setVocabMode('list')" id="vm-list" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white">Liste</button>
-            <button onclick="setVocabMode('flashcard')" id="vm-flashcard" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Karteikarten</button>
-            <button onclick="setVocabMode('quiz')" id="vm-quiz" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">Schreib-Quiz</button>
-          </div>
-          <input id="vocabSearch" type="text" oninput="renderVocab()" placeholder="Wort suchen..."
-                 class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs sm:text-sm w-full sm:w-56" />
-        </div>
-
-        <div id="vocabContainer" class="space-y-3"></div>
-      </section>
-
-      <!-- TAB 2: GRAMMAR DRILLS -->
-      <section id="tab-grammar" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
-          <h2 class="font-bold text-base">Grammatik-Fokus Tag 2: Vergangenheitsformen, Nebensätze &amp; Fälle</h2>
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            In der Alltagssprache stehen <strong>sein, haben</strong> und <strong>Modalverben</strong> (<em>müssen, können, wollen, dürfen, sollen</em>) oft im <strong>Präteritum</strong>, während normale Handlungsverben im <strong>Perfekt</strong> stehen (<em>haben/sein + Partizip II</em>). Nach <strong>weil, dass, wenn, obwohl, damit</strong> wandert das konjugierte Verb ans Satzende.
-          </p>
-          <div class="flex flex-wrap gap-1.5 pt-1">
-            <button onclick="setGrammarFilter('ALL')" data-gfilter="ALL" class="gf-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white">Alle (24)</button>
-            <button onclick="setGrammarFilter('A')" data-gfilter="A" class="gf-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">A · Präteritum vs. Perfekt</button>
-            <button onclick="setGrammarFilter('B')" data-gfilter="B" class="gf-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">B · Nebensätze</button>
-            <button onclick="setGrammarFilter('C')" data-gfilter="C" class="gf-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">C · Fälle &amp; Präpositionen</button>
-          </div>
-        </div>
-        <div id="grammarContainer" class="space-y-3"></div>
-      </section>
-
-      <!-- TAB 3: READING & SHADOWING -->
-      <section id="tab-reading" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Lesen &amp; Shadowing</span>
-              <h2 class="text-lg font-bold mt-1">Ein langer Tag zwischen Klinik, Studium und Feierabend</h2>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="speakStory(0.8)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold">🐢 0.8x Hören</button>
-              <button onclick="speakStory(1.0)" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">▶ 1.0x Hören</button>
-              <button onclick="stopSpeech()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold">■ Stopp</button>
-            </div>
-          </div>
-          <div id="storyParagraphs" class="space-y-4"></div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-          <h3 class="font-bold text-base">Textverständnis (5 Fragen)</h3>
-          <div id="storyQuizContainer" class="space-y-4"></div>
-          <button onclick="submitStoryQuiz()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-            Antworten prüfen
-          </button>
-          <div id="storyQuizResult" class="text-sm font-semibold"></div>
-        </div>
-      </section>
-
-      <!-- TAB 4: SPEAKING & WRITING -->
-      <section id="tab-output" class="hidden space-y-4">
-        <div id="speakingContainer" class="space-y-3"></div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-base">Schreibaufgabe (90–140 Wörter)</h3>
-            <span id="wordCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">0 Wörter</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600">
-            Beschreibe deinen typischen Arbeits- oder Lerntag: Wann stehst du auf, welche Aufgaben musst du erledigen, was ist gestern passiert und wie entspannst du nach Feierabend? Nutze mindestens zwei Nebensätze (<em>weil, dass, wenn, obwohl</em>).
-          </p>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="insertChar('ä')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">ä</button>
-            <button type="button" onclick="insertChar('ö')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">ö</button>
-            <button type="button" onclick="insertChar('ü')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">ü</button>
-            <button type="button" onclick="insertChar('Ä')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Ä</button>
-            <button type="button" onclick="insertChar('Ö')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Ö</button>
-            <button type="button" onclick="insertChar('Ü')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Ü</button>
-            <button type="button" onclick="insertChar('ß')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">ß</button>
-          </div>
-          <textarea id="writingTextarea" rows="6" oninput="updateWriting(this.value)"
-                    placeholder="Schreibe hier deinen deutschen Text..."
-                    class="w-full p-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
-        </div>
-      </section>
-
-      <!-- TAB 5: ROUTINE CHECKLIST -->
-      <section id="tab-routine" class="hidden space-y-3">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
-          <h2 class="font-bold text-base">Empfohlener Tagesablauf für Tag 2</h2>
-          <div id="routineContainer" class="space-y-2.5"></div>
-        </div>
-      </section>
-
-    </div>
-
-    <!-- RIGHT SIDEBAR: LIVE CLICK-ANY-WORD GRAMMAR & MEANING INSPECTOR -->
-    <aside class="space-y-4">
-      <div class="bg-white rounded-2xl border border-amber-300 p-5 shadow-sm sticky top-24 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
-            Wort- &amp; Grammatik-Lupe
-          </span>
-          <button onclick="speakWord(inspectorState.de)" class="text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-white font-semibold">
-            🔊 Hören
-          </button>
-        </div>
-
-        <h2 id="inspWord" class="text-xl font-extrabold text-slate-900">übernehmen</h2>
-        <p id="inspEn" class="text-sm font-semibold text-emerald-700">to take over / assume (a task, shift, responsibility)</p>
-
-        <div class="grid grid-cols-2 gap-2 text-xs pt-1">
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-            <div class="text-[10px] uppercase font-bold text-slate-400">Grundform / Lemma</div>
-            <div id="inspLemma" class="font-semibold text-slate-800 mt-0.5">übernehmen (untrennbar)</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-            <div class="text-[10px] uppercase font-bold text-slate-400">Wortart</div>
-            <div id="inspPos" class="font-semibold text-slate-800 mt-0.5">Verb</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-            <div class="text-[10px] uppercase font-bold text-slate-400">Kasus / Genus</div>
-            <div id="inspCase" class="font-semibold text-slate-800 mt-0.5">regiert Akkusativobjekt (Wen/Was?)</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-            <div class="text-[10px] uppercase font-bold text-slate-400">Zeitform / Formen</div>
-            <div id="inspTense" class="font-semibold text-slate-800 mt-0.5">Präsens/Infinitiv · übernahm · hat übernommen</div>
-          </div>
-        </div>
-
-        <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1">
-          <div class="text-[10px] uppercase font-bold text-amber-900">Verwendung &amp; Erklärung</div>
-          <p id="inspUsage" class="text-xs text-slate-700 leading-relaxed">
-            „übernehmen“ hat hier kein „ge-“ im Partizip II („hat übernommen“), weil „über-“ in diesem Verb untrennbar betont ist. Typisch für Aufgaben, Schichten oder Verantwortung.
-          </p>
-        </div>
-
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-          <div class="text-[10px] uppercase font-bold text-slate-500">Beispielsatz</div>
-          <p id="inspExampleDe" class="text-xs font-semibold text-slate-900">Heute übernehme ich die Nachmittagsschicht für meinen Kollegen.</p>
-          <p id="inspExampleEn" class="en-gloss text-xs text-slate-500">Today I am taking over the afternoon shift for my colleague.</p>
-        </div>
-      </div>
-    </aside>
-
-  </main>
-
-  <script>
-    const STORAGE_KEY = 'deutsch_w1d2_state_v1';
-    const GLOBAL_EN_KEY = 'deutsch_180_show_en_v1';
-
-    const DAY2_VOCAB = [
-      { id: 'w1d2_01', german: 'übernehmen', article: '', pos: 'Verb (untrennbar)', lemma: 'übernehmen', caseGender: 'Akkusativobjekt (etwas übernehmen)', tenseInfo: 'Präsens: übernimmt · Präteritum: übernahm · Perfekt: hat übernommen', english: 'to take over / assume (a task, shift, role)', usage: 'Untrennbares Verb mit „über-“: im Partizip II entfällt „ge-“ (hat übernommen). Oft mit Aufgaben, Verantwortung oder Schichten.', exampleDe: 'Heute übernehme ich die Nachmittagsschicht für meine Kollegin.', exampleEn: 'Today I am taking over the afternoon shift for my colleague.' },
-      { id: 'w1d2_02', german: 'Schicht', article: 'die', pos: 'Nomen', lemma: 'die Schicht, -en', caseGender: 'Feminin (die Schicht) · im Akkusativ: die Schicht', tenseInfo: 'Nomen (keine Zeitform; oft mit Präposition „in der Schicht“ = Dativ)', english: 'shift (work shift)', usage: 'Wichtig für Schichtarbeit, Klinik, Produktion oder Dienstplan. Mit „in der“ steht es im Dativ.', exampleDe: 'Meine Frühschicht begann gestern schon um sechs Uhr.', exampleEn: 'My early shift started at six o’clock yesterday.' },
-      { id: 'w1d2_03', german: 'Frist', article: 'die', pos: 'Nomen', lemma: 'die Frist, -en', caseGender: 'Feminin (die Frist) · eine Frist einhalten', tenseInfo: 'Nomen (keine Zeitform)', english: 'deadline / time limit', usage: 'Bezeichnet eine offizielle oder verbindliche Frist (z. B. für Bewerbungen, Berichte oder Prüfungen).', exampleDe: 'Wir müssen den Bericht bis Freitag abgeben, weil die Frist sonst abläuft.', exampleEn: 'We have to submit the report by Friday because the deadline expires otherwise.' },
-      { id: 'w1d2_04', german: 'abgeben', pos: 'Verb (trennbar)', lemma: 'abgeben', caseGender: 'Akkusativobjekt (eine Arbeit / einen Bericht abgeben)', tenseInfo: 'Präsens: gibt ab · Präteritum: gab ab · Perfekt: hat abgegeben', english: 'to hand in / submit / turn in', usage: 'Trennbares Verb: Im Hauptsatz wandert „ab“ ans Ende („Ich gebe den Bericht ab“); im Partizip II steht „abgegeben“.', exampleDe: 'Ich habe meine Hausarbeit pünktlich im Sekretariat abgegeben.', exampleEn: 'I handed in my term paper on time at the department office.' },
-      { id: 'w1d2_05', german: 'sich vorbereiten', pos: 'Verb (reflexiv + trennbar)', lemma: 'sich vorbereiten (auf + Akk.)', caseGender: 'Reflexivpronomen (mich/dich/sich) + „auf“ + Akkusativ', tenseInfo: 'Präsens: bereitet sich vor · Präteritum: bereitete sich vor · Perfekt: hat sich vorbereitet', english: 'to prepare oneself (for)', usage: 'Steht fast immer mit der Präposition „auf“ + Akkusativ (z. B. auf eine Prüfung, auf ein Gespräch).', exampleDe: 'Abends bereite ich mich zwei Stunden auf die Prüfung vor.', exampleEn: 'In the evening I prepare for the exam for two hours.' },
-      { id: 'w1d2_06', german: 'Vorlesung', article: 'die', pos: 'Nomen', lemma: 'die Vorlesung, -en', caseGender: 'Feminin (die Vorlesung) · in der Vorlesung (Dativ)', tenseInfo: 'Nomen (keine Zeitform)', english: 'university lecture', usage: 'Typisches Wort für das Studium an der Universität oder Hochschule.', exampleDe: 'Die morgendliche Vorlesung ist wegen einer Konferenz ausgefallen.', exampleEn: 'The morning lecture was canceled because of a conference.' },
-      { id: 'w1d2_07', german: 'Seminar', article: 'das', pos: 'Nomen', lemma: 'das Seminar, -e', caseGender: 'Neutral (das Seminar) · im Seminar (Dativ)', tenseInfo: 'Nomen (keine Zeitform)', english: 'seminar / workshop', usage: 'Kleinerer Universitätskurs mit aktiver Diskussion oder Präsentation.', exampleDe: 'Im Seminar mussten wir gestern ein kurzes Referat halten.', exampleEn: 'In the seminar yesterday we had to give a short presentation.' },
-      { id: 'w1d2_08', german: 'Referat', article: 'das', pos: 'Nomen', lemma: 'das Referat, -e', caseGender: 'Neutral (das Referat) · ein Referat halten', tenseInfo: 'Nomen (keine Zeitform)', english: 'presentation / oral report', usage: 'Im Studium und in der Schule sagt man „ein Referat halten“ oder „ein Referat vorbereiten“.', exampleDe: 'Ich war nervös, weil ich heute mein erstes Referat gehalten habe.', exampleEn: 'I was nervous because I gave my first presentation today.' },
-      { id: 'w1d2_09', german: 'Teilnahme', article: 'die', pos: 'Nomen', lemma: 'die Teilnahme (an + Dat.)', caseGender: 'Feminin (die Teilnahme) + „an“ + Dativ', tenseInfo: 'Nomen (keine Zeitform)', english: 'participation / attendance (at)', usage: 'Kombiniert sich mit „an“ + Dativ: „an dem Kurs / an der Besprechung teilnehmen“.', exampleDe: 'Vielen Dank für deine schnelle Teilnahme an der Umfrage.', exampleEn: 'Many thanks for your quick participation in the survey.' },
-      { id: 'w1d2_10', german: 'teilnehmen', pos: 'Verb (trennbar)', lemma: 'teilnehmen (an + Dat.)', caseGender: 'Präposition „an“ + Dativ („an einem Meeting teilnehmen“)', tenseInfo: 'Präsens: nimmt teil · Präteritum: nahm teil · Perfekt: hat teilgenommen', english: 'to participate / take part (in)', usage: 'Trennbares Verb mit „an“ + Dativ. Partizip II lautet „teilgenommen“ (ohne „ge“ am Anfang, da „teil-“ vorn steht).', exampleDe: 'Alle Teammitglieder haben online an der Besprechung teilgenommen.', exampleEn: 'All team members participated in the meeting online.' },
-      { id: 'w1d2_11', german: 'Besprechung', article: 'die', pos: 'Nomen', lemma: 'die Besprechung, -en', caseGender: 'Feminin (die Besprechung)', tenseInfo: 'Nomen (keine Zeitform)', english: 'meeting / discussion', usage: 'Häufig im Arbeitsalltag für Team- oder Projektbesprechungen.', exampleDe: 'Nach der Besprechung haben wir alle Aufgaben klar verteilt.', exampleEn: 'After the meeting we distributed all tasks clearly.' },
-      { id: 'w1d2_12', german: 'verteilen', pos: 'Verb (untrennbar)', lemma: 'verteilen', caseGender: 'Akkusativobjekt (Aufgaben/Rollen verteilen)', tenseInfo: 'Präsens: verteilt · Präteritum: verteilte · Perfekt: hat verteilt', english: 'to distribute / divide up / assign', usage: 'Untrennbares Verb mit „ver-“: Partizip II ist „verteilt“ (ohne „ge-“).', exampleDe: 'Der Projektleiter hat die neuen Aufgaben gleichmäßig verteilt.', exampleEn: 'The project manager distributed the new tasks evenly.' },
-      { id: 'w1d2_13', german: 'Überstunden', article: 'die (Plural)', pos: 'Nomen (Plural)', lemma: 'die Überstunde, -n', caseGender: 'Plural (die Überstunden) · Überstunden machen', tenseInfo: 'Nomen im Plural (keine Zeitform)', english: 'overtime hours', usage: 'Meist im Plural gebraucht: „Überstunden machen“ oder „Überstunden abbauen“.', exampleDe: 'Diese Woche musste ich leider drei Überstunden machen.', exampleEn: 'This week I unfortunately had to work three hours of overtime.' },
-      { id: 'w1d2_14', german: 'Pause', article: 'die', pos: 'Nomen', lemma: 'die Pause, -n', caseGender: 'Feminin (die Pause) · eine Pause machen', tenseInfo: 'Nomen (keine Zeitform)', english: 'break / pause', usage: 'Steht oft mit „machen“: „eine kurze Pause machen“ oder „in der Pause“ (Dativ).', exampleDe: 'Nach zwei Stunden Lernen mache ich immer eine zehnminütige Pause.', exampleEn: 'After two hours of studying I always take a ten-minute break.' },
-      { id: 'w1d2_15', german: 'konzentriert', pos: 'Adjektiv / Partizip', lemma: 'konzentriert', caseGender: 'prädikativ unveränderlich; attributiv mit Endung', tenseInfo: 'Adjektiv/Adverb (keine Verbzeitform)', english: 'focused / concentrated', usage: 'Beschreibt geistige Konzentration beim Arbeiten oder Lernen.', exampleDe: 'Wenn es ruhig ist, kann ich viel konzentrierter arbeiten.', exampleEn: 'When it is quiet, I can work much more concentratedly.' },
-      { id: 'w1d2_16', german: 'abgelenkt', pos: 'Adjektiv / Partizip', lemma: 'abgelenkt', caseGender: 'prädikativ unveränderlich („ich bin abgelenkt“)', tenseInfo: 'Adjektiv (keine Verbzeitform)', english: 'distracted', usage: 'Gegenteil von „konzentriert“; oft im Zusammenhang mit Handy oder Lärm.', exampleDe: 'Ich war heute Vormittag durch Nachrichten stark abgelenkt.', exampleEn: 'I was strongly distracted by messages this morning.' },
-      { id: 'w1d2_17', german: 'lösen', pos: 'Verb', lemma: 'lösen', caseGender: 'Akkusativobjekt (ein Problem / eine Aufgabe lösen)', tenseInfo: 'Präsens: löst · Präteritum: löste · Perfekt: hat gelöst', english: 'to solve / resolve (a problem, task)', usage: 'Sehr vielseitig für Aufgaben, Konflikte oder Probleme.', exampleDe: 'Gemeinsam haben wir das technische Problem schnell gelöst.', exampleEn: 'Together we solved the technical problem quickly.' },
-      { id: 'w1d2_18', german: 'besprechen', pos: 'Verb (untrennbar)', lemma: 'besprechen', caseGender: 'Akkusativobjekt (ein Thema / Ergebnisse besprechen)', tenseInfo: 'Präsens: bespricht · Präteritum: besprach · Perfekt: hat besprochen', english: 'to discuss / talk through', usage: 'Untrennbares Verb mit „be-“: Partizip II ist „besprochen“ (ohne „ge-“).', exampleDe: 'Morgen früh besprechen wir die nächsten Schritte im Team.', exampleEn: 'Tomorrow morning we will discuss the next steps in the team.' },
-      { id: 'w1d2_19', german: 'vereinbaren', pos: 'Verb (untrennbar)', lemma: 'vereinbaren', caseGender: 'Akkusativobjekt (einen Termin / eine Zeit vereinbaren)', tenseInfo: 'Präsens: vereinbart · Präteritum: vereinbarte · Perfekt: hat vereinbart', english: 'to arrange / agree upon (an appointment, rule)', usage: 'Typisch für Termine, Treffen oder gemeinsame Regeln.', exampleDe: 'Wir haben für Donnerstag um 14 Uhr einen neuen Termin vereinbart.', exampleEn: 'We arranged a new appointment for Thursday at 2 p.m.' },
-      { id: 'w1d2_20', german: 'absagen', pos: 'Verb (trennbar)', lemma: 'absagen', caseGender: 'Akkusativobjekt (einen Termin / ein Treffen absagen)', tenseInfo: 'Präsens: sagt ab · Präteritum: sagte ab · Perfekt: hat abgesagt', english: 'to cancel (an appointment, invitation)', usage: 'Trennbares Verb: „Ich sage den Termin ab.“ Partizip II: „abgesagt“.', exampleDe: 'Er musste das Treffen kurzfristig absagen, weil er krank geworden ist.', exampleEn: 'He had to cancel the meeting at short notice because he got sick.' },
-      { id: 'w1d2_21', german: 'kurzfristig', pos: 'Adjektiv / Adverb', lemma: 'kurzfristig', caseGender: 'unveränderlich als Adverb', tenseInfo: 'Adverb/Adjektiv (keine Verbzeitform)', english: 'at short notice / short-term', usage: 'Bedeutet „kurz vorher“ oder „auf kurze Sicht“.', exampleDe: 'Leider hat sich der Plan gestern noch kurzfristig geändert.', exampleEn: 'Unfortunately the plan changed at short notice yesterday.' },
-      { id: 'w1d2_22', german: 'ändern', pos: 'Verb', lemma: 'ändern / sich ändern', caseGender: 'Akkusativobjekt oder reflexiv („sich ändern“)', tenseInfo: 'Präsens: ändert · Präteritum: änderte · Perfekt: hat geändert / ist geändert', english: 'to change / alter', usage: 'Kann transitiv („etwas ändern“) oder reflexiv („etwas ändert sich“) verwendet werden.', exampleDe: 'Wenn sich die Uhrzeit ändert, sag mir bitte sofort Bescheid.', exampleEn: 'If the time changes, please let me know right away.' },
-      { id: 'w1d2_23', german: 'vorankommen', pos: 'Verb (trennbar)', lemma: 'vorankommen', caseGender: 'intransitiv (mit „mit + Dativ“ oder „bei + Dativ“)', tenseInfo: 'Präsens: kommt voran · Präteritum: kam voran · Perfekt: ist vorangekommen', english: 'to make progress / move forward', usage: 'Bildet das Perfekt mit „sein“ („ist vorangekommen“). Sehr nützlich für Lernen und Projekte.', exampleDe: 'Heute bin ich mit meinem Deutschplan richtig gut vorangekommen.', exampleEn: 'Today I made really good progress with my German plan.' },
-      { id: 'w1d2_24', german: 'wiederholen', pos: 'Verb (untrennbar oder trennbar)', lemma: 'wiederholen', caseGender: 'Akkusativobjekt (Vokabeln / Regeln wiederholen)', tenseInfo: 'untrennbar (review): wiederholt · wiederholte · hat wiederholt', english: 'to review / repeat (study material)', usage: 'Beim Lernen („Vokabeln wiederholen“) ist es untrennbar: „Ich habe die Wörter wiederholt“.', exampleDe: 'Bevor ich schlafen gehe, wiederhole ich kurz die neuen Verben.', exampleEn: 'Before I go to sleep, I briefly review the new verbs.' },
-      { id: 'w1d2_25', german: 'merken', pos: 'Verb / sich merken', lemma: 'sich merken', caseGender: 'Dativ-Reflexivpronomen (mir/dir/sich) + Akkusativobjekt', tenseInfo: 'Präsens: merkt sich · Präteritum: merkte sich · Perfekt: hat sich gemerkt', english: 'to memorize / keep in mind / remember', usage: 'Steht mit Dativ-Reflexiv: „Ich merke mir die Regel“ (mir = Dativ, die Regel = Akkusativ).', exampleDe: 'Diese Ausnahme muss ich mir unbedingt gut merken.', exampleEn: 'I definitely have to remember this exception well.' },
-      { id: 'w1d2_26', german: 'verstehen', pos: 'Verb (untrennbar)', lemma: 'verstehen', caseGender: 'Akkusativobjekt (etwas / jemanden verstehen)', tenseInfo: 'Präsens: versteht · Präteritum: verstand · Perfekt: hat verstanden', english: 'to understand', usage: 'Untrennbares Verb mit „ver-“: Partizip II ist „verstanden“ (ohne „ge-“).', exampleDe: 'Beim zweiten Hören habe ich den Text viel besser verstanden.', exampleEn: 'On the second listen I understood the text much better.' },
-      { id: 'w1d2_27', german: 'erklären', pos: 'Verb (untrennbar)', lemma: 'erklären', caseGender: 'Dativperson + Akkusativsache (jemandem etwas erklären)', tenseInfo: 'Präsens: erklärt · Präteritum: erklärte · Perfekt: hat erklärt', english: 'to explain', usage: 'Typisches 2-Objekt-Verb: „Ich erkläre dir (Dativ) die Grammatik (Akkusativ).“', exampleDe: 'Kannst du mir bitte erklären, warum hier „den“ steht?', exampleEn: 'Can you please explain to me why „den“ is used here?' },
-      { id: 'w1d2_28', german: 'obwohl', pos: 'Konjunktion (Nebensatz)', lemma: 'obwohl', caseGender: 'leitet einen Nebensatz ein (kein eigener Fall)', tenseInfo: 'Konjunktion (konjugiertes Verb steht am Ende des Nebensatzes)', english: 'although / even though', usage: 'Drückt einen Gegensatz (Konzession) aus; das Verb steht am Ende des „obwohl“-Satzes.', exampleDe: 'Obwohl ich müde war, habe ich noch zwanzig Minuten gelernt.', exampleEn: 'Although I was tired, I still studied for twenty minutes.' },
-      { id: 'w1d2_29', german: 'damit', pos: 'Konjunktion (Nebensatz)', lemma: 'damit', caseGender: 'leitet einen Finalsatz (Zweck) ein', tenseInfo: 'Konjunktion (konjugiertes Verb steht am Ende des Nebensatzes)', english: 'so that / in order that', usage: 'Gibt einen Zweck an („Wozu?“); Verb am Ende des „damit“-Satzes.', exampleDe: 'Ich schreibe neue Wörter auf, damit ich sie nicht vergesse.', exampleEn: 'I write down new words so that I don’t forget them.' },
-      { id: 'w1d2_30', german: 'zufrieden', pos: 'Adjektiv', lemma: 'zufrieden (mit + Dat.)', caseGender: 'mit + Dativ („zufrieden sein mit etwas“)', tenseInfo: 'Adjektiv (keine Verbzeitform)', english: 'satisfied / content (with)', usage: 'Steht oft mit „mit“ + Dativ: „Ich bin mit meiner Leistung zufrieden.“', exampleDe: 'Heute Abend bin ich mit meinem Tagesziel sehr zufrieden.', exampleEn: 'Tonight I am very satisfied with my daily goal.' }
+    const VOCAB_DAY_2 = [
+      {
+        id: 1, article: "", word: "übernehmen", meta: "übernimmt · übernahm · hat übernommen",
+        en: "to take over / assume (a task, shift, responsibility)", cat: "Arbeit & Schichten",
+        pos: "Verb (untrennbar)", caseInfo: "Akkusativobjekt (Wen/Was? — eine Schicht / Verantwortung)",
+        tenseInfo: "Präsens (übernimmt), Präteritum (übernahm), Perfekt (hat übernommen — kein ge-)",
+        usage: "Wird für Aufgaben, Schichten, Projekte oder Verantwortung genutzt. Untrennbar: im Partizip II steht kein 'ge-'.",
+        deEx: "Heute übernehme ich die Nachmittagsschicht für meinen Kollegen.",
+        enEx: "Today I am taking over the afternoon shift for my colleague."
+      },
+      {
+        id: 2, article: "die", word: "Schicht", meta: "Pl: die Schichten",
+        en: "work shift", cat: "Arbeit & Schichten",
+        pos: "Nomen (feminin)", caseInfo: "Nominativ: die Schicht · Akkusativ: die Schicht · Dativ: der Schicht",
+        tenseInfo: "Nomen (keine Zeitform); oft mit Präposition 'in' (in einer Schicht = Dativ)",
+        usage: "Häufig in Klinik, Schichtdienst, Betrieb oder Dienstplan: Frühschicht, Spätschicht, Nachtschicht.",
+        deEx: "Meine Frühschicht begann gestern schon um sechs Uhr.",
+        enEx: "My early shift started at six o'clock yesterday."
+      },
+      {
+        id: 3, article: "die", word: "Frist", meta: "Pl: die Fristen",
+        en: "deadline / time limit", cat: "Arbeit & Schichten",
+        pos: "Nomen (feminin)", caseInfo: "Nominativ: die Frist · Akkusativ: die Frist · Dativ: der Frist",
+        tenseInfo: "Nomen (keine Zeitform); typisch: eine Frist einhalten / verpassen",
+        usage: "Bezeichnet einen festen Termin oder Zeitraum, bis zu dem etwas erledigt oder abgegeben werden muss.",
+        deEx: "Wir müssen den Bericht bis Freitag abgeben, weil die Frist sonst abläuft.",
+        enEx: "We have to submit the report by Friday because the deadline expires otherwise."
+      },
+      {
+        id: 4, article: "", word: "abgeben", meta: "gibt ab · gab ab · hat abgegeben",
+        en: "to hand in / submit / turn in", cat: "Studium & Prüfungen",
+        pos: "Verb (trennbar)", caseInfo: "Akkusativobjekt (eine Arbeit / einen Antrag / einen Bericht)",
+        tenseInfo: "Präsens: gibt ab · Präteritum: gab ab · Perfekt: hat abgegeben",
+        usage: "Trennbares Verb: im Hauptsatz steht 'ab' am Ende ('Ich gebe ab'), im Nebensatz zusammen ('... abgibt').",
+        deEx: "Ich habe meine Hausarbeit pünktlich im Sekretariat abgegeben.",
+        enEx: "I handed in my term paper on time at the department office."
+      },
+      {
+        id: 5, article: "", word: "sich vorbereiten", meta: "bereitet sich vor · bereitete sich vor · hat sich vorbereitet",
+        en: "to prepare oneself (for)", cat: "Studium & Prüfungen",
+        pos: "Verb (reflexiv + trennbar)", caseInfo: "Reflexivpronomen (mich/dich/sich) + Präposition 'auf' + Akkusativ",
+        tenseInfo: "Präsens: bereitet sich vor · Präteritum: bereitete sich vor · Perfekt: hat sich vorbereitet",
+        usage: "Steht fast immer mit 'auf + Akkusativ' (z. B. sich auf eine Prüfung oder ein Gespräch vorbereiten).",
+        deEx: "Abends bereite ich mich zwei Stunden konzentriert auf die Prüfung vor.",
+        enEx: "In the evening I prepare in a focused way for the exam for two hours."
+      },
+      {
+        id: 6, article: "die", word: "Vorlesung", meta: "Pl: die Vorlesungen",
+        en: "university lecture", cat: "Studium & Prüfungen",
+        pos: "Nomen (feminin)", caseInfo: "Nominativ: die Vorlesung · Akkusativ: die Vorlesung · Dativ: der Vorlesung",
+        tenseInfo: "Nomen (keine Zeitform); oft 'in der Vorlesung' (Dativ) oder 'eine Vorlesung besuchen' (Akkusativ)",
+        usage: "Typischer Begriff aus dem Hochschulalltag, wenn ein Professor oder Dozent vor Studierenden spricht.",
+        deEx: "Die morgendliche Vorlesung ist wegen einer Konferenz ausgefallen.",
+        enEx: "The morning lecture was canceled because of a conference."
+      },
+      {
+        id: 7, article: "das", word: "Seminar", meta: "Pl: die Seminare",
+        en: "seminar / interactive course", cat: "Studium & Prüfungen",
+        pos: "Nomen (neutral)", caseInfo: "Nominativ: das Seminar · Akkusativ: das Seminar · Dativ: dem Seminar",
+        tenseInfo: "Nomen (keine Zeitform); oft 'im Seminar' (Dativ)",
+        usage: "Kleinerer Universitätskurs als eine Vorlesung, oft mit Diskussion, Aufgaben oder Referaten.",
+        deEx: "Im Seminar mussten wir gestern ein kurzes Referat halten.",
+        enEx: "In the seminar yesterday we had to give a short presentation."
+      },
+      {
+        id: 8, article: "das", word: "Referat", meta: "Pl: die Referate",
+        en: "presentation / oral report", cat: "Studium & Prüfungen",
+        pos: "Nomen (neutral)", caseInfo: "Nominativ: das Referat · Akkusativ: ein Referat halten (Wen/Was?)",
+        tenseInfo: "Nomen (keine Zeitform); typische Kollokation: 'ein Referat halten'",
+        usage: "Mündlicher Fachvortrag im Studium oder in der Schule über ein bestimmtes Thema.",
+        deEx: "Ich war ziemlich nervös, weil ich heute mein erstes Referat gehalten habe.",
+        enEx: "I was quite nervous because I gave my first presentation today."
+      },
+      {
+        id: 9, article: "die", word: "Teilnahme", meta: "Pl: die Teilnahmen",
+        en: "participation / attendance", cat: "Besprechungen & Team",
+        pos: "Nomen (feminin)", caseInfo: "Nominativ: die Teilnahme + 'an' + Dativ ('an dem Kurs / an der Besprechung')",
+        tenseInfo: "Nomen (keine Zeitform)",
+        usage: "Formelleres Nomen zu 'teilnehmen'; steht mit 'an + Dativ'.",
+        deEx: "Vielen Dank für deine schnelle Teilnahme an der Umfrage.",
+        enEx: "Many thanks for your quick participation in the survey."
+      },
+      {
+        id: 10, article: "", word: "teilnehmen", meta: "nimmt teil · nahm teil · hat teilgenommen",
+        en: "to participate / take part (in)", cat: "Besprechungen & Team",
+        pos: "Verb (trennbar)", caseInfo: "Präposition 'an' + Dativ ('an einer Besprechung / an einem Seminar teilnehmen')",
+        tenseInfo: "Präsens: nimmt teil · Präteritum: nahm teil · Perfekt: hat teilgenommen",
+        usage: "Regiert zwingend 'an + Dativ'. Das Partizip II lautet 'teilgenommen' (kein 'ge-' am Anfang).",
+        deEx: "Alle Teammitglieder haben online an der Besprechung teilgenommen.",
+        enEx: "All team members participated in the meeting online."
+      },
+      {
+        id: 11, article: "die", word: "Besprechung", meta: "Pl: die Besprechungen",
+        en: "meeting / team discussion", cat: "Besprechungen & Team",
+        pos: "Nomen (feminin)", caseInfo: "Nominativ: die Besprechung · Akkusativ: die Besprechung · Dativ: der Besprechung",
+        tenseInfo: "Nomen (keine Zeitform)",
+        usage: "Alltägliches Arbeitswort für ein Meeting oder eine gemeinsame Absprache.",
+        deEx: "Nach der Besprechung haben wir alle Aufgaben klar verteilt.",
+        enEx: "After the meeting we distributed all tasks clearly."
+      },
+      {
+        id: 12, article: "", word: "verteilen", meta: "verteilt · verteilte · hat verteilt",
+        en: "to distribute / assign / divide up", cat: "Besprechungen & Team",
+        pos: "Verb (untrennbar)", caseInfo: "Akkusativobjekt (Aufgaben / Unterlagen / Rollen)",
+        tenseInfo: "Präsens: verteilt · Präteritum: verteilte · Perfekt: hat verteilt (kein ge-)",
+        usage: "Untrennbares Verb mit 'ver-': wird für Aufgaben, Rollen, Zeit oder Informationen verwendet.",
+        deEx: "Die Teamleitung hat die neuen Aufgaben gerecht verteilt.",
+        enEx: "The team lead distributed the new tasks fairly."
+      },
+      {
+        id: 13, article: "die (Pl.)", word: "Überstunden", meta: "Sg: die Überstunde, -n",
+        en: "overtime hours", cat: "Arbeit & Schichten",
+        pos: "Nomen (Plural)", caseInfo: "Plural: die Überstunden · Akkusativ: Überstunden machen",
+        tenseInfo: "Nomen (keine Zeitform); typisch: 'Überstunden machen' oder 'Überstunden abbauen'",
+        usage: "Arbeitszeit, die über die normale tägliche oder wöchentliche Arbeitszeit hinausgeht.",
+        deEx: "Diese Woche musste ich leider vier Überstunden machen.",
+        enEx: "This week I unfortunately had to work four hours of overtime."
+      },
+      {
+        id: 14, article: "die", word: "Pause", meta: "Pl: die Pausen",
+        en: "break / pause", cat: "Tagesablauf & Fokus",
+        pos: "Nomen (feminin)", caseInfo: "Nominativ: die Pause · Akkusativ: eine Pause machen · Dativ: in der Pause",
+        tenseInfo: "Nomen (keine Zeitform)",
+        usage: "Kurze oder längere Unterbrechung von Arbeit, Unterricht oder Lernen.",
+        deEx: "Nach zwei Stunden Lernen mache ich immer eine kurze Pause.",
+        enEx: "After two hours of studying I always take a short break."
+      },
+      {
+        id: 15, article: "", word: "konzentriert", meta: "Adjektiv / Adverb",
+        en: "focused / concentrated", cat: "Tagesablauf & Fokus",
+        pos: "Adjektiv / Adverb", caseInfo: "Prädikativ/adverbial unverändert; attributiv mit Endung ('ein konzentrierter Blick')",
+        tenseInfo: "Kein Verb (keine Zeitform); Komparativ: konzentrierter",
+        usage: "Beschreibt geistige Aufmerksamkeit beim Arbeiten, Lesen oder Lernen.",
+        deEx: "Wenn es ruhig ist, kann ich viel konzentrierter arbeiten.",
+        enEx: "When it is quiet, I can work much more concentratedly."
+      },
+      {
+        id: 16, article: "", word: "abgelenkt", meta: "Adjektiv / Partizip",
+        en: "distracted", cat: "Tagesablauf & Fokus",
+        pos: "Adjektiv", caseInfo: "Oft mit 'durch + Akkusativ' ('durch das Handy abgelenkt')",
+        tenseInfo: "Kein Verb (keine Zeitform)",
+        usage: "Drückt aus, dass die Aufmerksamkeit von der eigentlichen Aufgabe weglenkt wird.",
+        deEx: "Ich war heute Vormittag durch Nachrichten ziemlich abgelenkt.",
+        enEx: "I was quite distracted by messages this morning."
+      },
+      {
+        id: 17, article: "", word: "lösen", meta: "löst · löste · hat gelöst",
+        en: "to solve / resolve (a problem, task)", cat: "Probleme & Planung",
+        pos: "Verb", caseInfo: "Akkusativobjekt (ein Problem / eine Aufgabe / ein Rätsel)",
+        tenseInfo: "Präsens: löst · Präteritum: löste · Perfekt: hat gelöst",
+        usage: "Steht für das Finden einer Lösung bei Problemen, Aufgaben oder Konflikten.",
+        deEx: "Gemeinsam haben wir das Problem in zehn Minuten gelöst.",
+        enEx: "Together we solved the problem in ten minutes."
+      },
+      {
+        id: 18, article: "", word: "besprechen", meta: "bespricht · besprach · hat besprochen",
+        en: "to discuss / talk through", cat: "Besprechungen & Team",
+        pos: "Verb (untrennbar)", caseInfo: "Akkusativobjekt (ein Thema / Ergebnisse / einen Plan)",
+        tenseInfo: "Präsens: bespricht · Präteritum: besprach · Perfekt: hat besprochen (kein ge-)",
+        usage: "Untrennbares Verb mit 'be-': wird genutzt, wenn man etwas gemeinsam durchgeht oder klärt.",
+        deEx: "Morgen früh besprechen wir die nächsten Schritte im Team.",
+        enEx: "Tomorrow morning we will discuss the next steps in the team."
+      },
+      {
+        id: 19, article: "", word: "vereinbaren", meta: "vereinbart · vereinbarte · hat vereinbart",
+        en: "to arrange / agree upon (an appointment, rule)", cat: "Probleme & Planung",
+        pos: "Verb (untrennbar)", caseInfo: "Akkusativobjekt (einen Termin / eine Uhrzeit / eine Regel)",
+        tenseInfo: "Präsens: vereinbart · Präteritum: vereinbarte · Perfekt: hat vereinbart (kein ge-)",
+        usage: "Typisch für das Festlegen von Terminen, Treffen oder gemeinsamen Vereinbarungen.",
+        deEx: "Wir haben für Donnerstag um 14 Uhr einen Termin vereinbart.",
+        enEx: "We arranged an appointment for Thursday at 2 p.m."
+      },
+      {
+        id: 20, article: "", word: "absagen", meta: "sagt ab · sagte ab · hat abgesagt",
+        en: "to cancel (an appointment, meeting)", cat: "Probleme & Planung",
+        pos: "Verb (trennbar)", caseInfo: "Akkusativobjekt (einen Termin / ein Treffen / eine Teilnahme)",
+        tenseInfo: "Präsens: sagt ab · Präteritum: sagte ab · Perfekt: hat abgesagt",
+        usage: "Gegenteil von zusagen/vereinbaren; trennbar im Präsens und Präteritum.",
+        deEx: "Er musste das Treffen kurzfristig absagen, weil er krank war.",
+        enEx: "He had to cancel the meeting at short notice because he was sick."
+      },
+      {
+        id: 21, article: "", word: "kurzfristig", meta: "Adjektiv / Adverb",
+        en: "at short notice / short-term", cat: "Probleme & Planung",
+        pos: "Adjektiv / Adverb", caseInfo: "Unveränderlich als Adverb; attributiv mit Endung ('eine kurzfristige Änderung')",
+        tenseInfo: "Kein Verb (keine Zeitform)",
+        usage: "Bedeutet, dass etwas kurz vor dem Termin oder auf kurze Zeit geplant/geändert wird.",
+        deEx: "Leider hat sich der Plan gestern noch kurzfristig geändert.",
+        enEx: "Unfortunately the plan changed at short notice yesterday."
+      },
+      {
+        id: 22, article: "", word: "vorankommen", meta: "kommt voran · kam voran · ist vorangekommen",
+        en: "to make progress / move forward", cat: "Tagesablauf & Fokus",
+        pos: "Verb (trennbar)", caseInfo: "Oft mit 'mit + Dativ' oder 'bei + Dativ' ('mit dem Lernen vorankommen')",
+        tenseInfo: "Präsens: kommt voran · Präteritum: kam voran · Perfekt: ist vorangekommen (mit sein!)",
+        usage: "Bildet das Perfekt mit 'sein' ('ist vorangekommen'). Ideal für Lern- und Projektfortschritt.",
+        deEx: "Heute bin ich mit meinem Deutschplan richtig gut vorangekommen.",
+        enEx: "Today I made really good progress with my German plan."
+      },
+      {
+        id: 23, article: "", word: "wiederholen", meta: "wiederholt · wiederholte · hat wiederholt",
+        en: "to review / repeat (study material)", cat: "Studium & Prüfungen",
+        pos: "Verb (untrennbar beim Lernen)", caseInfo: "Akkusativobjekt (Vokabeln / Regeln / den Stoff)",
+        tenseInfo: "Untrennbar (review): wiederholt · wiederholte · hat wiederholt (kein ge-)",
+        usage: "Beim Lernen ('Vokabeln wiederholen') liegt die Betonung auf '-hol-', daher untrennbar ohne 'ge-'.",
+        deEx: "Vor dem Schlafen wiederhole ich kurz die neuen Verben.",
+        enEx: "Before sleeping I briefly review the new verbs."
+      },
+      {
+        id: 24, article: "", word: "sich merken", meta: "merkt sich · merkte sich · hat sich gemerkt",
+        en: "to memorize / keep in mind / remember", cat: "Studium & Prüfungen",
+        pos: "Verb (reflexiv mit Dativ)", caseInfo: "Dativ-Reflexivpronomen (mir/dir/sich) + Akkusativobjekt ('eine Regel')",
+        tenseInfo: "Präsens: merkt sich · Präteritum: merkte sich · Perfekt: hat sich gemerkt",
+        usage: "Wichtiger Kasus-Hinweis: Das Reflexivpronomen steht im Dativ ('Ich merke mir...'), das Gelernte im Akkusativ.",
+        deEx: "Diese Ausnahme muss ich mir unbedingt gut merken.",
+        enEx: "I definitely have to remember this exception well."
+      },
+      {
+        id: 25, article: "", word: "verstehen", meta: "versteht · verstand · hat verstanden",
+        en: "to understand", cat: "Studium & Prüfungen",
+        pos: "Verb (untrennbar)", caseInfo: "Akkusativobjekt (etwas / eine Regel / jemanden)",
+        tenseInfo: "Präsens: versteht · Präteritum: verstand · Perfekt: hat verstanden (kein ge-)",
+        usage: "Untrennbares Verb mit 'ver-': Partizip II lautet immer 'verstanden'.",
+        deEx: "Beim zweiten Hören habe ich den Text viel besser verstanden.",
+        enEx: "On the second listen I understood the text much better."
+      },
+      {
+        id: 26, article: "", word: "erklären", meta: "erklärt · erklärte · hat erklärt",
+        en: "to explain", cat: "Besprechungen & Team",
+        pos: "Verb (untrennbar)", caseInfo: "Dativperson + Akkusativsache ('jemandem etwas erklären')",
+        tenseInfo: "Präsens: erklärt · Präteritum: erklärte · Perfekt: hat erklärt (kein ge-)",
+        usage: "Klassisches Verb mit zwei Objekten: Person im Dativ ('mir/ihm'), Sache im Akkusativ ('die Regel').",
+        deEx: "Kannst du mir bitte erklären, warum hier 'den' steht?",
+        enEx: "Can you please explain to me why 'den' is used here?"
+      },
+      {
+        id: 27, article: "", word: "obwohl", meta: "Subjunktion (Nebensatz)",
+        en: "although / even though", cat: "Satzbau & Konnektoren",
+        pos: "Konjunktion (Nebensatz)", caseInfo: "Kein Kasus; leitet einen Konzessivsatz (Gegensatz) ein",
+        tenseInfo: "Konjugiertes Verb steht am Ende des 'obwohl'-Satzes",
+        usage: "Zeigt an, dass etwas trotz eines Hindernisses oder Gegengrunds passiert.",
+        deEx: "Obwohl ich müde war, habe ich noch zwanzig Minuten gelernt.",
+        enEx: "Although I was tired, I still studied for twenty minutes."
+      },
+      {
+        id: 28, article: "", word: "damit", meta: "Subjunktion (Nebensatz)",
+        en: "so that / in order that", cat: "Satzbau & Konnektoren",
+        pos: "Konjunktion (Nebensatz)", caseInfo: "Kein Kasus; leitet einen Finalsatz (Zweck/Ziel) ein",
+        tenseInfo: "Konjugiertes Verb steht am Ende des 'damit'-Satzes",
+        usage: "Antwortet auf 'Wozu / Zu welchem Zweck?' und schickt das Verb ans Satzende.",
+        deEx: "Ich schreibe neue Wörter auf, damit ich sie nicht vergesse.",
+        enEx: "I write down new words so that I don't forget them."
+      },
+      {
+        id: 29, article: "", word: "deshalb", meta: "Konjunktionaladverb (Hauptsatz)",
+        en: "therefore / for that reason", cat: "Satzbau & Konnektoren",
+        pos: "Adverb (Hauptsatz)", caseInfo: "Kein Kasus; steht meist auf Position 1 oder im Mittelfeld",
+        tenseInfo: "Steht 'deshalb' auf Position 1, folgt direkt das konjugierte Verb (Position 2)",
+        usage: "Leitet eine Folge im Hauptsatz ein: 'Es regnet, deshalb bleibe ich zu Hause.'",
+        deEx: "Mein Handy war leer, deshalb habe ich den Wecker nicht gehört.",
+        enEx: "My phone was dead, therefore I didn't hear the alarm."
+      },
+      {
+        id: 30, article: "", word: "zufrieden", meta: "Adjektiv",
+        en: "satisfied / content (with)", cat: "Tagesablauf & Fokus",
+        pos: "Adjektiv", caseInfo: "Oft mit 'mit + Dativ' ('mit dem Ergebnis zufrieden sein')",
+        tenseInfo: "Kein Verb (keine Zeitform)",
+        usage: "Beschreibt Zufriedenheit mit einer Leistung, einem Ergebnis oder dem Tagesablauf.",
+        deEx: "Heute Abend bin ich mit meinem Tagesziel sehr zufrieden.",
+        enEx: "Tonight I am very satisfied with my daily goal."
+      }
     ];
 
-    const GRAMMAR_EXERCISES = [
-      { id: 'g2_01', part: 'A · Präteritum vs. Perfekt', type: 'choice', prompt: 'Gestern ___ ich sehr viel zu tun, aber am Abend war ich fertig.', hintEn: 'haben in everyday past often uses Präteritum (ich ...).', options: ['hatte', 'habe gehabt', 'war'], answer: 'hatte', explanation: '„haben“ steht im Alltag oft im Präteritum: „ich hatte“.' },
-      { id: 'g2_02', part: 'A · Präteritum vs. Perfekt', type: 'choice', prompt: 'Am Dienstag ___ wir um 18 Uhr mit der Besprechung fertig.', hintEn: 'sein in past uses Präteritum (wir ...).', options: ['waren', 'sind gewesen', 'hatten'], answer: 'waren', explanation: '„sein“ steht in der Vergangenheit meist im Präteritum: „wir waren“.' },
-      { id: 'g2_03', part: 'A · Präteritum vs. Perfekt', type: 'input', prompt: 'Ich ___ gestern bis 21 Uhr arbeiten, weil das Projekt dringend war. (müssen – Präteritum)', hintEn: 'Modal verb müssen in Präteritum (ich ...)', answer: 'musste', explanation: 'Modalverb „müssen“ im Präteritum: „ich musste“ (ohne Umlaut).' },
-      { id: 'g2_04', part: 'A · Präteritum vs. Perfekt', type: 'input', prompt: 'Sie ___ das Seminar nicht besuchen, weil sie krank war. (können – Präteritum)', hintEn: 'Modal verb können in Präteritum (sie = singular)', answer: 'konnte', explanation: 'Modalverb „können“ im Präteritum: „sie konnte“.' },
-      { id: 'g2_05', part: 'A · Präteritum vs. Perfekt', type: 'choice', prompt: 'Was ___ du heute Morgen im Seminar ___? (besprechen – Perfekt)', hintEn: 'besprechen is inseparable (be-), so Partizip II has no ge-: besprochen.', options: ['hast ... besprochen', 'hast ... gebesprochen', 'bist ... besprochen'], answer: 'hast ... besprochen', explanation: 'Untrennbares Verb „besprechen“ bildet das Perfekt mit „haben“ + „besprochen“ (ohne „ge-“).' },
-      { id: 'g2_06', part: 'A · Präteritum vs. Perfekt', type: 'input', prompt: 'Wir ___ heute gut mit dem Stoff ___. (vorankommen – Perfekt)', hintEn: 'vorankommen takes sein + vorangekommen.', answer: 'sind vorangekommen', explanation: '„vorankommen“ bildet das Perfekt mit „sein“: „wir sind vorangekommen“.' },
-      { id: 'g2_07', part: 'A · Präteritum vs. Perfekt', type: 'choice', prompt: 'Er ___ seine Hausarbeit schon gestern ___. (abgeben – Perfekt)', hintEn: 'abgeben is separable -> abgegeben.', options: ['hat ... abgegeben', 'ist ... abgegeben', 'hat ... abgeben'], answer: 'hat ... abgegeben', explanation: 'Trennbares Verb „abgeben“ bildet das Partizip II als „abgegeben“ mit „haben“.' },
-      { id: 'g2_08', part: 'A · Präteritum vs. Perfekt', type: 'choice', prompt: 'Sie ___ an dem Online-Kurs ___ . (teilnehmen – Perfekt)', hintEn: 'teilnehmen -> teilgenommen with haben.', options: ['hat ... teilgenommen', 'ist ... teilgenommen', 'hat ... geteilgenommen'], answer: 'hat ... teilgenommen', explanation: 'Partizip II von „teilnehmen“ lautet „teilgenommen“ + „hat“.' },
-      { id: 'g2_09', part: 'B · Nebensätze', type: 'choice', prompt: 'Ich mache heute eine Pause, ___ ich zwei Stunden konzentriert gelernt habe.', hintEn: 'Gives a reason (because).', options: ['weil', 'obwohl', 'damit'], answer: 'weil', explanation: '„weil“ nennt den Grund und stellt das Verb „habe“ ans Satzende.' },
-      { id: 'g2_10', part: 'B · Nebensätze', type: 'choice', prompt: '___ ich sehr müde war, habe ich die Vokabeln noch wiederholt.', hintEn: 'Expresses contrast (although).', options: ['Obwohl', 'Damit', 'Dass'], answer: 'Obwohl', explanation: '„Obwohl“ drückt einen Gegensatz aus („obwohl ich müde war“).' },
-      { id: 'g2_11', part: 'B · Nebensätze', type: 'choice', prompt: 'Ich notiere die Regeln, ___ ich sie nicht vergesse.', hintEn: 'Expresses purpose/goal (so that).', options: ['damit', 'obwohl', 'weil'], answer: 'damit', explanation: '„damit“ gibt das Ziel/den Zweck an („so that I don’t forget them“).' },
-      { id: 'g2_12', part: 'B · Nebensätze', type: 'choice', prompt: 'Der Dozent sagt, ___ die Prüfung am Montag stattfindet.', hintEn: 'Introduces a statement/fact (that).', options: ['dass', 'damit', 'obwohl'], answer: 'dass', explanation: '„dass“ leitet den Inhaltssatz ein und schickt „stattfindet“ ans Ende.' },
-      { id: 'g2_13', part: 'B · Nebensätze', type: 'input', prompt: 'Ergänze am Ende: „Ich glaube, dass er die Schicht heute ___.“ (übernehmen – Präsens)', hintEn: 'Conjugated verb goes to the very end: übernimmt.', answer: 'übernimmt', explanation: 'Im Nebensatz steht das konjugierte Verb „übernimmt“ ganz am Ende.' },
-      { id: 'g2_14', part: 'B · Nebensätze', type: 'choice', prompt: 'Welche Satzstellung stimmt, wenn „Obwohl...“ am Anfang steht?', hintEn: 'Verb-Comma-Verb rule after the subordinate clause.', options: [ 'Obwohl es spät war, arbeitete er weiter.', 'Obwohl es spät war, er arbeitete weiter.', 'Obwohl war es spät, arbeitete er weiter.' ], answer: 'Obwohl es spät war, arbeitete er weiter.', explanation: 'Nach dem Komma folgt direkt das konjugierte Verb des Hauptsatzes: „... war, arbeitete er...“.' },
-      { id: 'g2_15', part: 'B · Nebensätze', type: 'choice', prompt: 'Welche Perfekt-Wortstellung im „weil“-Satz ist richtig?', hintEn: 'Participle II comes before conjugated auxiliary at the end.', options: [ '..., weil sie den Termin abgesagt hat.', '..., weil sie hat den Termin abgesagt.', '..., weil den Termin sie abgesagt hat.' ], answer: '..., weil sie den Termin abgesagt hat.', explanation: 'Im Perfekt-Nebensatz steht „abgesagt“ vor dem Hilfsverb „hat“ am Ende.' },
-      { id: 'g2_16', part: 'B · Nebensätze', type: 'choice', prompt: '___ wir das Thema besprochen haben, können wir eine Lösung finden.', hintEn: 'Condition / repeated situation (when/if).', options: ['Wenn', 'Damit', 'Obwohl'], answer: 'Wenn', explanation: '„Wenn“ leitet hier die Bedingung ein.' },
-      { id: 'g2_17', part: 'C · Fälle & Präpositionen', type: 'choice', prompt: 'Ich bereite mich intensiv ___ die Prüfung vor.', hintEn: 'sich vorbereiten auf + Akkusativ (die Prüfung).', options: ['auf', 'an', 'mit'], answer: 'auf', explanation: 'Die feste Wendung lautet „sich vorbereiten auf + Akkusativ“.' },
-      { id: 'g2_18', part: 'C · Fälle & Präpositionen', type: 'choice', prompt: 'Er nimmt heute an ___ Besprechung teil.', hintEn: 'teilnehmen an + Dativ (feminin: die -> der).', options: ['der', 'die', 'den'], answer: 'der', explanation: '„teilnehmen an + Dativ“: feminin „die Besprechung“ wird im Dativ zu „der Besprechung“.' },
-      { id: 'g2_19', part: 'C · Fälle & Präpositionen', type: 'input', prompt: 'Ich erkläre ___ Kollegen die neue Aufgabe. (der Kollege – Dativ)', hintEn: 'Dative masculine article for der Kollege -> dem.', answer: 'dem', explanation: 'Person im Dativ („wem erkläre ich?“): „dem Kollegen“.' },
-      { id: 'g2_20', part: 'C · Fälle & Präpositionen', type: 'choice', prompt: 'Hast du ___ Bericht schon pünktlich abgegeben? (der Bericht – Akkusativ)', hintEn: 'Direct object of abgeben -> Akkusativ maskulin (der -> den).', options: ['den', 'dem', 'der'], answer: 'den', explanation: '„den Bericht“ ist Akkusativobjekt („was gebe ich ab?“).' },
-      { id: 'g2_21', part: 'C · Fälle & Präpositionen', type: 'choice', prompt: 'Ich bin mit meinem Arbeitstag heute sehr ___.', hintEn: 'zufrieden mit + Dativ.', options: ['zufrieden', 'abgelenkt', 'verschlafen'], answer: 'zufrieden', explanation: '„zufrieden sein mit + Dativ“ passt inhaltlich und grammatisch.' },
-      { id: 'g2_22', part: 'C · Fälle & Präpositionen', type: 'choice', prompt: 'Wir haben ___ neuen Termin für Donnerstag vereinbart.', hintEn: 'Akkusativ maskulin (der Termin -> den).', options: ['einen', 'einem', 'ein'], answer: 'einen', explanation: 'Maskulines Nomen im Akkusativ („was vereinbaren wir?“): „einen neuen Termin“.' },
-      { id: 'g2_23', part: 'C · Fälle & Präpositionen', type: 'input', prompt: 'Ich merke ___ diese Regel sofort. (ich – Dativ-Reflexivpronomen)', hintEn: 'sich merken uses dative reflexive pronoun for ich -> mir.', answer: 'mir', explanation: '„sich merken“ verlangt im Dativ für „ich“ das Pronomen „mir“.' },
-      { id: 'g2_24', part: 'C · Fälle & Präpositionen', type: 'choice', prompt: 'Nach ___ Feierabend gehe ich gern laufen.', hintEn: 'nach + Dativ (der Feierabend -> dem).', options: ['dem', 'den', 'das'], answer: 'dem', explanation: '„nach“ ist immer eine Dativ-Präposition: „nach dem Feierabend“.' }
+    const GRAMMAR_DRILLS_DAY_2 = [
+      { id: "g2_1", topic: "Präteritum vs. Perfekt", type: "choice", prompt: "In everyday spoken German, which form fits best for: 'Yesterday I had a lot to do'?", options: ["Gestern hatte ich viel zu tun.", "Gestern habe ich viel gehabt zu tun.", "Gestern war ich viel zu tun."], answer: "Gestern hatte ich viel zu tun.", hint: "'Haben' in everyday past typically uses Präteritum ('hatte').", explain: "'Haben' and 'sein' are normally used in the Präteritum ('ich hatte', 'ich war') even in spoken everyday German." },
+      { id: "g2_2", topic: "Präteritum vs. Perfekt", type: "choice", prompt: "Choose the natural spoken form: 'Yesterday we were finished at 6 p.m.'", options: ["Gestern waren wir um 18 Uhr fertig.", "Gestern sind wir um 18 Uhr gewesen fertig.", "Gestern hatten wir um 18 Uhr fertig."], answer: "Gestern waren wir um 18 Uhr fertig.", hint: "'Sein' -> 'wir waren' in the past.", explain: "In the past, 'sein' uses 'waren' for 'wir'." },
+      { id: "g2_3", topic: "Präteritum vs. Perfekt", type: "fill", prompt: "Fill in the Präteritum of 'müssen': Gestern ___ (müssen) ich noch zwei Überstunden machen.", answer: "musste", hint: "Modal verbs in the past drop the umlaut: 'ich musste'.", explain: "Präteritum of 'müssen' for 'ich' is 'musste'." },
+      { id: "g2_4", topic: "Präteritum vs. Perfekt", type: "fill", prompt: "Fill in the Präteritum of 'können': Sie ___ (können) heute nicht am Seminar teilnehmen.", answer: "konnte", hint: "Modal verb 'können' in Präteritum (3rd person singular): 'konnte'.", explain: "Präteritum of 'können' for 'er/sie/es' is 'konnte'." },
+      { id: "g2_5", topic: "Präteritum vs. Perfekt", type: "choice", prompt: "What is the Perfekt of 'besprechen' (inseparable prefix 'be-')?", options: ["Wir haben das Thema besprochen.", "Wir haben das Thema gebesprochen.", "Wir sind das Thema besprochen."], answer: "Wir haben das Thema besprochen.", hint: "Inseparable verbs with 'be-' do NOT take 'ge-' in the Partizip II.", explain: "'Besprechen' has no 'ge-' in the participle: 'hat/haben besprochen'." },
+      { id: "g2_6", topic: "Präteritum vs. Perfekt", type: "fill", prompt: "Fill in the Perfekt auxiliary: Heute ___ (sein) ich gut mit dem Stoff vorangekommen.", answer: "bin", hint: "'Vorankommen' indicates progress/movement and uses 'sein' in the Perfekt.", explain: "'Ich bin vorangekommen' uses 'sein' + 'vorangekommen'." },
+      { id: "g2_7", topic: "Präteritum vs. Perfekt", type: "choice", prompt: "Choose the correct Perfekt sentence with 'abgeben':", options: ["Er hat den Bericht rechtzeitig abgegeben.", "Er hat den Bericht abgegeben gehabt.", "Er ist den Bericht abgegeben."], answer: "Er hat den Bericht rechtzeitig abgegeben.", hint: "'Abgeben' takes an accusative object ('den Bericht') and uses 'haben'.", explain: "Partizip II of 'abgeben' is 'abgegeben' with auxiliary 'haben'." },
+      { id: "g2_8", topic: "Präteritum vs. Perfekt", type: "fill", prompt: "Fill in the Partizip II of 'verteilen': Die Aufgaben wurden klar ___.", answer: "verteilt", hint: "Inseparable 'ver-' verbs form the participle without 'ge-'.", explain: "'Verteilen' -> 'verteilt'." },
+      { id: "g2_9", topic: "Nebensätze: weil / obwohl / damit / dass", type: "choice", prompt: "Express contrast ('although'): '___ ich müde war, habe ich die Vokabeln wiederholt.'", options: ["Obwohl", "Damit", "Dass"], answer: "Obwohl", hint: "'Obwohl' means 'although' and introduces a contrasting reason.", explain: "'Obwohl' introduces a concessive subordinate clause; the verb ('war') goes to the end." },
+      { id: "g2_10", topic: "Nebensätze: weil / obwohl / damit / dass", type: "choice", prompt: "Express purpose ('so that'): 'Ich mache Notizen, ___ ich alles gut behalte.'", options: ["damit", "obwohl", "weil"], answer: "damit", hint: "'Damit' means 'so that / in order that' and states a goal or purpose.", explain: "'Damit' introduces a purpose clause and pushes the conjugated verb ('behalte') to the end." },
+      { id: "g2_11", topic: "Nebensätze: weil / obwohl / damit / dass", type: "choice", prompt: "Introduce a fact/statement ('that'): 'Der Dozent sagt, ___ die Frist am Freitag endet.'", options: ["dass", "damit", "obwohl"], answer: "dass", hint: "'Dass' ('that') introduces a content clause after 'sagen', 'glauben', 'wissen'.", explain: "'Dass' sends the conjugated verb ('endet') to the end of the clause." },
+      { id: "g2_12", topic: "Nebensätze: weil / obwohl / damit / dass", type: "order", prompt: "Put the 'obwohl'-clause in the right word order:", tokens: ["Obwohl", "es", "spät", "war,"], answer: "Obwohl es spät war,", hint: "Conjunction -> Subject -> Adjective/Predicate -> Conjugated verb ('war') at the end.", explain: "Correct subordinate word order: 'Obwohl es spät war,'." },
+      { id: "g2_13", topic: "Nebensätze: weil / obwohl / damit / dass", type: "order", prompt: "Order the main clause after 'Obwohl es spät war,' (Verb-Comma-Verb!):", tokens: ["lernte", "er", "noch", "weiter"], answer: "lernte er noch weiter", hint: "The subordinate clause takes Position 1, so the main clause starts with its verb ('lernte').", explain: "After the comma comes the conjugated verb of the main clause: '... war, lernte er noch weiter'." },
+      { id: "g2_14", topic: "Nebensätze: weil / obwohl / damit / dass", type: "order", prompt: "Order this 'damit'-clause correctly:", tokens: ["damit", "ich", "keine", "Frist", "verpasse"], answer: "damit ich keine Frist verpasse", hint: "Conjugated verb ('verpasse') goes to the very end of the subordinate clause.", explain: "Correct order: 'damit ich keine Frist verpasse'." },
+      { id: "g2_15", topic: "Nebensätze: weil / obwohl / damit / dass", type: "fill", prompt: "Complete with 'weil', 'obwohl', or 'damit': Ich habe den Termin abgesagt, ___ ich krank geworden bin.", answer: "weil", hint: "States the reason why the appointment was canceled ('because').", explain: "'Weil' gives the reason and places 'bin' at the end." },
+      { id: "g2_16", topic: "Nebensätze: weil / obwohl / damit / dass", type: "choice", prompt: "Which verb placement is correct in a subordinate clause with a modal verb?", options: ["...weil sie heute eine Schicht übernehmen muss.", "...weil sie heute muss eine Schicht übernehmen.", "...weil muss sie heute eine Schicht übernehmen."], answer: "...weil sie heute eine Schicht übernehmen muss.", hint: "The conjugated modal verb ('muss') stands at the very end after the infinitive.", explain: "In subordinate clauses, the conjugated modal verb ('muss') goes last: '... übernehmen muss'." },
+      { id: "g2_17", topic: "Kasus & Präpositionen", type: "choice", prompt: "Complete the case: 'Ich bereite mich intensiv ___ die Prüfung vor.'", options: ["auf", "an", "zu"], answer: "auf", hint: "'Sich vorbereiten' pairs with 'auf + Akkusativ' ('auf die Prüfung').", explain: "Fixed preposition: 'sich vorbereiten auf + Akkusativ'." },
+      { id: "g2_18", topic: "Kasus & Präpositionen", type: "choice", prompt: "Choose the right dative article: 'Er nimmt heute an ___ Besprechung teil.'", options: ["der", "die", "den"], answer: "der", hint: "'Teilnehmen an + Dativ': feminine 'die Besprechung' becomes 'der Besprechung' in dative.", explain: "Dative feminine article is 'der': 'an der Besprechung'." },
+      { id: "g2_19", topic: "Kasus & Präpositionen", type: "fill", prompt: "Dative masculine article: Ich erkläre ___ Kollegen (der Kollege) die neue Aufgabe.", answer: "dem", hint: "The person receiving the explanation ('wem?') is in the dative case: 'dem Kollegen'.", explain: "Masculine dative definite article is 'dem'." },
+      { id: "g2_20", topic: "Kasus & Präpositionen", type: "choice", prompt: "Accusative masculine object: 'Hast du ___ Bericht schon abgegeben?' (der Bericht)", options: ["den", "dem", "der"], answer: "den", hint: "'Abgeben' takes an accusative object ('was?'); masculine 'der' becomes 'den'.", explain: "Direct object in masculine accusative takes 'den': 'den Bericht'." },
+      { id: "g2_21", topic: "Kasus & Präpositionen", type: "fill", prompt: "Dative reflexive pronoun for 'ich': Ich merke ___ (sich merken) diese Regel sofort.", answer: "mir", hint: "'Sich merken' uses a dative reflexive pronoun for the person ('mir').", explain: "For 'ich' with 'sich merken', the dative reflexive pronoun is 'mir'." },
+      { id: 22, id: "g2_22", topic: "Kasus & Präpositionen", type: "choice", prompt: "Preposition + dative: 'Nach ___ Feierabend gehe ich gern laufen.' (der Feierabend)", options: ["dem", "den", "das"], answer: "dem", hint: "'Nach' always takes the dative case ('dem Feierabend').", explain: "'Nach' is a dative preposition -> 'nach dem Feierabend'." },
+      { id: 23, id: "g2_23", topic: "Kasus & Präpositionen", type: "choice", prompt: "Preposition + dative: 'Ich bin mit meinem Arbeitstag heute sehr ___.'", options: ["zufrieden", "abgelenkt", "verschlafen"], answer: "zufrieden", hint: "'Zufrieden sein mit + Dativ' means to be satisfied with.", explain: "'Zufrieden' fits grammatically and contextually with 'mit meinem Arbeitstag'." },
+      { id: 24, id: "g2_24", topic: "Kasus & Präpositionen", type: "fill", prompt: "Indefinite accusative masculine: Wir haben ___ neuen Termin (der Termin) vereinbart.", answer: "einen", hint: "Masculine singular in the accusative case takes '-en': 'einen neuen Termin'.", explain: "Accusative masculine indefinite article is 'einen'." }
     ];
 
-    const DAY2_STORY = {
+    const READING_STORY_DAY_2 = {
+      title: "Ein langer Tag zwischen Klinik, Seminar und Feierabend",
+      subtitle: "Alltagsgeschichte · Niveau A2/B1 · Fokus: Schichten, Fristen, Nebensätze & Fälle",
       paragraphs: [
         {
-          de: 'Um halb sieben klingelte mein Wecker, obwohl ich gestern spät ins Bett gegangen bin. Ich musste mich beeilen, weil ich heute Morgen zuerst eine Vorlesung hatte und danach eine Schicht übernehmen wollte.',
-          en: 'At 6:30 my alarm rang, although I went to bed late yesterday. I had to hurry up because I had a lecture first this morning and wanted to take over a shift afterward.'
+          id: "p1",
+          de: "Um halb sieben klingelte mein Wecker, obwohl ich gestern spät ins Bett gegangen bin. Ich musste mich beeilen, weil ich heute Morgen zuerst eine Vorlesung hatte und danach eine Schicht übernehmen wollte. In der Vorlesung habe ich mir wichtige Notizen gemacht, damit ich mich gut auf das Seminar vorbereiten kann.",
+          en: "At 6:30 my alarm rang, although I went to bed late yesterday. I had to hurry up because I had a lecture first this morning and wanted to take over a shift afterward. In the lecture I took important notes so that I can prepare well for the seminar."
         },
         {
-          de: 'In der Vorlesung habe ich mir wichtige Notizen gemacht, damit ich mich gut auf das Seminar vorbereiten kann. Danach habe ich den Bericht abgegeben, weil die Frist heute endete.',
-          en: 'In the lecture I took important notes so that I can prepare well for the seminar. Afterward I handed in the report because the deadline ended today.'
+          id: "p2",
+          de: "Vor dem Seminar habe ich den Bericht im Büro abgegeben, weil die Frist heute Nachmittag endete. Danach habe ich an einer Besprechung teilgenommen, in der wir die neuen Aufgaben verteilt haben. Obwohl ich zwischendurch durch Nachrichten kurz abgelenkt war, bin ich mit dem Ergebnis zufrieden.",
+          en: "Before the seminar I handed in the report at the office because the deadline ended this afternoon. Afterward I participated in a meeting in which we distributed the new tasks. Although I was briefly distracted by messages in between, I am satisfied with the result."
         },
         {
-          de: 'Am Nachmittag hatten wir eine lange Besprechung und haben die Aufgaben verteilt. Obwohl ich zwischendurch kurz abgelenkt war, bin ich mit meinem Tag zufrieden.',
-          en: 'In the afternoon we had a long meeting and distributed the tasks. Although I was briefly distracted in between, I am satisfied with my day.'
+          id: "p3",
+          de: "Am Abend habe ich noch kurz die neuen Wörter wiederholt, damit ich sie mir gut merke. Wenn ich mir jeden Tag eine feste Routine nehme, komme ich mit dem Lernen viel besser voran. Nach Feierabend konnte ich mich endlich entspannen.",
+          en: "In the evening I briefly reviewed the new words again so that I remember them well. When I set a fixed routine for myself every day, I make much better progress with learning. After finishing work I was finally able to relax."
         }
       ],
+      wordGlossary: {
+        obwohl: { lemma: "obwohl", en: "although / even though", pos: "Konjunktion", caseInfo: "Nebensatz (Verb am Ende)", tenseInfo: "Konjunktion", note: "Drückt einen Gegensatz aus." },
+        beeilen: { lemma: "sich beeilen", en: "to hurry up", pos: "Verb (reflexiv)", caseInfo: "mich/dich/sich", tenseInfo: "Präteritum: musste ... beeilen", note: "Reflexives Verb für Eile." },
+        weil: { lemma: "weil", en: "because", pos: "Konjunktion", caseInfo: "Nebensatz (Verb am Ende)", tenseInfo: "Konjunktion", note: "Gibt den Grund an." },
+        vorlesung: { lemma: "die Vorlesung", en: "university lecture", pos: "Nomen (feminin)", caseInfo: "Akkusativ: eine Vorlesung", tenseInfo: "Nomen", note: "Pl: die Vorlesungen." },
+        schicht: { lemma: "die Schicht", en: "work shift", pos: "Nomen (feminin)", caseInfo: "Akkusativ: eine Schicht", tenseInfo: "Nomen", note: "Pl: die Schichten." },
+        übernehmen: { lemma: "übernehmen", en: "to take over", pos: "Verb (untrennbar)", caseInfo: "Akkusativobjekt", tenseInfo: "Präteritum: wollte ... übernehmen", note: "Untrennbar (kein ge-)." },
+        damit: { lemma: "damit", en: "so that / in order that", pos: "Konjunktion", caseInfo: "Nebensatz (Verb am Ende)", tenseInfo: "Konjunktion", note: "Drückt ein Ziel/einen Zweck aus." },
+        seminar: { lemma: "das Seminar", en: "seminar", pos: "Nomen (neutral)", caseInfo: "Akkusativ: das Seminar", tenseInfo: "Nomen", note: "Pl: die Seminare." },
+        vorbereiten: { lemma: "sich vorbereiten", en: "to prepare", pos: "Verb (reflexiv + trennbar)", caseInfo: "auf + Akkusativ", tenseInfo: "Präsens: bereite ... vor", note: "Oft mit 'auf + Akkusativ'." },
+        bericht: { lemma: "der Bericht", en: "report", pos: "Nomen (maskulin)", caseInfo: "Akkusativ: den Bericht", tenseInfo: "Nomen", note: "Pl: die Berichte." },
+        abgegeben: { lemma: "abgeben", en: "handed in / submitted", pos: "Verb (trennbar)", caseInfo: "Akkusativobjekt", tenseInfo: "Perfekt: habe ... abgegeben", note: "Partizip II von abgeben." },
+        frist: { lemma: "die Frist", en: "deadline", pos: "Nomen (feminin)", caseInfo: "Nominativ: die Frist", tenseInfo: "Nomen", note: "Pl: die Fristen." },
+        teilgenommen: { lemma: "teilnehmen", en: "participated", pos: "Verb (trennbar)", caseInfo: "an + Dativ", tenseInfo: "Perfekt: habe ... teilgenommen", note: "Partizip II von teilnehmen." },
+        besprechung: { lemma: "die Besprechung", en: "meeting / discussion", pos: "Nomen (feminin)", caseInfo: "Dativ: einer Besprechung", tenseInfo: "Nomen", note: "Pl: die Besprechungen." },
+        verteilt: { lemma: "verteilen", en: "distributed / assigned", pos: "Verb (untrennbar)", caseInfo: "Akkusativobjekt", tenseInfo: "Perfekt: verteilt haben", note: "Partizip II ohne ge-." },
+        abgelenkt: { lemma: "abgelenkt", en: "distracted", pos: "Adjektiv", caseInfo: "durch + Akkusativ", tenseInfo: "Prädikativ: war abgelenkt", note: "Gegenteil von konzentriert." },
+        zufrieden: { lemma: "zufrieden", en: "satisfied / content", pos: "Adjektiv", caseInfo: "mit + Dativ", tenseInfo: "Prädikativ: bin zufrieden", note: "Oft mit 'mit + Dativ'." },
+        wiederholt: { lemma: "wiederholen", en: "reviewed / repeated", pos: "Verb (untrennbar)", caseInfo: "Akkusativobjekt", tenseInfo: "Perfekt: habe ... wiederholt", note: "Beim Lernen untrennbar." },
+        merke: { lemma: "sich merken", en: "remember / memorize", pos: "Verb (reflexiv + Dativ)", caseInfo: "Dativ: mir + Akkusativ", tenseInfo: "Präsens: merke", note: "Dativ-Reflexivpronomen." },
+        voran: { lemma: "vorankommen", en: "ahead / forward", pos: "Verbzusatz (trennbar)", caseInfo: "mit + Dativ", tenseInfo: "Präsens: komme ... voran", note: "Perfekt mit 'sein'." },
+        feierabend: { lemma: "der Feierabend", en: "end of workday", pos: "Nomen (maskulin)", caseInfo: "Dativ nach 'nach': nach Feierabend", tenseInfo: "Nomen", note: "Typisch für Tagesabschluss." }
+      },
       questions: [
-        { q: 'Warum musste der Sprecher sich am Morgen beeilen?', opts: ['Weil erst eine Vorlesung und dann eine Schicht anstand.', 'Weil der Zug ausgefallen ist.', 'Weil es keinen Kaffee gab.'], ans: 0 },
-        { q: 'Warum hat der Sprecher Notizen gemacht?', opts: ['Um sich gut auf das Seminar vorzubereiten.', 'Für den Urlaub.', 'Weil das Internet ausfiel.'], ans: 0 },
-        { q: 'Warum wurde der Bericht abgegeben?', opts: ['Weil die Frist heute endete.', 'Weil der Chef es vergessen hatte.', 'Weil morgen Feiertag ist.'], ans: 0 },
-        { q: 'Was ist am Nachmittag passiert?', opts: ['Es gab eine Besprechung und Aufgaben wurden verteilt.', 'Alle sind früher gegangen.', 'Das Seminar wurde abgesagt.'], ans: 0 },
-        { q: 'Wie fühlt sich der Sprecher am Ende des Tages?', opts: ['Zufrieden, obwohl er kurz abgelenkt war.', 'Gestresst und unzufrieden.', 'Mittelmäßig und gelangweilt.'], ans: 0 }
+        { id: "q2_1", q: "Warum musste der Sprecher sich am Morgen beeilen?", options: ["Weil zuerst eine Vorlesung und danach eine Schicht anstand.", "Weil der Zug ausgefallen ist.", "Weil es keinen Kaffee gab."], answer: "Weil zuerst eine Vorlesung und danach eine Schicht anstand." },
+        { id: "q2_2", q: "Warum hat der Sprecher Notizen in der Vorlesung gemacht?", options: ["Damit er sich gut auf das Seminar vorbereiten kann.", "Für eine Reise.", "Weil das Seminar abgesagt wurde."], answer: "Damit er sich gut auf das Seminar vorbereiten kann." },
+        { id: "q2_3", q: "Wann wurde der Bericht abgegeben?", options: ["Vor dem Seminar, weil die Frist am Nachmittag endete.", "Erst am nächsten Morgen.", "Nach dem Feierabend."], answer: "Vor dem Seminar, weil die Frist am Nachmittag endete." },
+        { id: "q2_4", q: "Wie fühlt sich der Sprecher trotz kurzer Ablenkung?", options: ["Mit dem Ergebnis zufrieden.", "Sehr gestresst und unzufrieden.", "Mittelmäßig."], answer: "Mit dem Ergebnis zufrieden." }
       ]
     };
 
-    const SPEAKING_PROMPTS = [
+    const SPEAKING_PROMPTS_DAY_2 = [
       {
-        id: 'sp2_1',
-        title: '1. Aufgaben, Fristen & Schichten (2–3 Min.)',
-        promptDe: 'Welche Aufgaben musst du diese Woche erledigen? Gibt es eine Frist oder eine Schicht, auf die du dich vorbereiten musst?',
-        promptEn: 'Which tasks do you have to get done this week? Is there a deadline or shift you need to prepare for?',
-        modelDe: 'Diese Woche muss ich zwei Berichte fertigstellen und mich auf ein Seminar vorbereiten, weil am Donnerstag die Frist endet. Außerdem übernehme ich am Freitag eine Schicht, damit meine Kollegin frei hat.'
+        id: "sp2_1",
+        level: "A2 → B1",
+        title: "Schichten, Fristen & Vorbereitung im Alltag",
+        promptDe: "Welche Aufgaben oder Fristen haben Sie diese Woche? Wie bereiten Sie sich darauf vor, damit Sie gut vorankommen?",
+        promptEn: "Which tasks or deadlines do you have this week? How do you prepare for them so that you make good progress?",
+        redemittel: [
+          { de: "Diese Woche muss ich..., weil...", en: "This week I have to..., because..." },
+          { de: "Ich bereite mich darauf vor, indem / damit...", en: "I prepare for it so that..." },
+          { de: "Wenn ich eine Frist früh plane, bin ich...", en: "When I plan a deadline early, I am..." }
+        ],
+        modelAnswer: "Diese Woche muss ich einen Bericht fertigstellen und mich auf ein Seminar vorbereiten, weil die Frist am Freitag endet. Ich mache mir jeden Tag einen klaren Plan, damit ich konzentriert bleibe und gut vorankomme. Wenn ich rechtzeitig anfange, bin ich am Ende viel entspannter."
       },
       {
-        id: 'sp2_2',
-        title: '2. Konzentration & Ablenkung beim Lernen (2 Min.)',
-        promptDe: 'Wann arbeitest oder lernst du am konzentriertesten? Was lenkt dich manchmal ab und wie löst du das?',
-        promptEn: 'When do you work or study most focused? What sometimes distracts you and how do you solve that?',
-        modelDe: 'Am konzentriertesten lerne ich morgens, wenn es ruhig ist. Manchmal werde ich durch mein Handy abgelenkt, deshalb lege ich es in ein anderes Zimmer, damit ich gut vorankomme.'
+        id: "sp2_2",
+        level: "B1",
+        title: "Besprechungen, Teamarbeit & kurzfristige Änderungen",
+        promptDe: "Wie läuft bei Ihnen eine Besprechung oder Lernsession ab? Was tun Sie, wenn sich ein Termin kurzfristig ändert?",
+        promptEn: "How does a meeting or study session go for you? What do you do when an appointment changes at short notice?",
+        redemittel: [
+          { de: "In unseren Besprechungen verteilen wir zuerst...", en: "In our meetings we first distribute..." },
+          { de: "Wenn sich etwas kurzfristig ändert, gebe ich...", en: "When something changes at short notice, I let..." },
+          { de: "Obwohl das manchmal stört, bleiben wir...", en: "Although that sometimes disturbs, we stay..." }
+        ],
+        modelAnswer: "In unseren Besprechungen klären wir zuerst die Ziele und verteilen die Aufgaben. Wenn sich ein Termin kurzfristig ändert, passe ich meinen Tagesplan an und gebe den anderen Bescheid. Obwohl das manchmal etwas stressig ist, lösen wir das Problem meistens schnell."
       },
       {
-        id: 'sp2_3',
-        title: '3. Tagesrückblick mit „obwohl“, „damit“ & „weil“ (2 Min.)',
-        promptDe: 'Erzähle kurz, was gestern gut geklappt hat und was du dir für heute vorgenommen hast.',
-        promptEn: 'Briefly tell what went well yesterday and what you set out to do today.',
-        modelDe: 'Obwohl ich gestern wenig Zeit hatte, habe ich meine wichtigsten Aufgaben erledigt. Heute wiederhole ich die neuen Wörter, damit ich sie sicher im Gespräch benutzen kann.'
+        id: "sp2_3",
+        level: "B1 → B2",
+        title: "Lernroutine, Wiederholen & Feierabend",
+        promptDe: "Wie wiederholen Sie neue Wörter und Regeln, damit Sie sie behalten? Was hilft Ihnen nach Feierabend beim Abschalten?",
+        promptEn: "How do you review new words and rules so that you retain them? What helps you unwind after work?",
+        redemittel: [
+          { de: "Ich wiederhole neue Wörter abends, damit ich sie mir merke.", en: "I review new words in the evening so that I remember them." },
+          { de: "Obwohl ich manchmal müde bin, lerne ich...", en: "Although I am sometimes tired, I study..." },
+          { de: "Nach Feierabend bin ich zufrieden, wenn...", en: "After finishing work I am satisfied when..." }
+        ],
+        modelAnswer: "Ich wiederhole neue Wörter und Grammatikregeln abends noch einmal kurz, damit ich sie mir langfristig merke. Obwohl ich nach einem langen Tag manchmal müde bin, hilft mir eine feste Routine. Nach Feierabend bin ich zufrieden, wenn ich mein Tagesziel erreicht habe."
       }
     ];
 
-    const ROUTINE_BLOCKS = [
-      { id: 'r2_1', title: 'Block 1: 30 neue Wörter & Wort-Lupe', min: 45, desc: 'Alle 30 Wörter anhören, auf jedes Wort klicken und Kasus/Zeitform prüfen.' },
-      { id: 'r2_2', title: 'Block 2: 24 Grammatik-Übungen', min: 40, desc: 'Präteritum vs. Perfekt, Nebensätze und Fälle/Präpositionen trainieren.' },
-      { id: 'r2_3', title: 'Block 3: Lesen, Shadowing & Quiz', min: 35, desc: 'Text bei 0.8x und 1.0x laut mitsprechen und alle 5 Fragen beantworten.' },
-      { id: 'r2_4', title: 'Block 4: Sprechen & Schreiben', min: 40, desc: 'Alle 3 Sprech-Aufgaben laut beantworten und einen 90–140 Wörter Text schreiben.' }
-    ];
-
-    // BUILD WORD LOOKUP DICTIONARY FROM VOCAB
-    const WORD_INDEX = {};
-    DAY2_VOCAB.forEach(item => {
-      const cleanKey = item.german.replace(/^sich\s+/i, '').toLowerCase();
-      WORD_INDEX[cleanKey] = item;
-      WORD_INDEX[item.german.toLowerCase()] = item;
-      const baseVerb = item.lemma.split('(')[0].replace(/^sich\s+/i, '').replace(/^(der|die|das)\s+/i, '').trim().toLowerCase();
-      if (baseVerb) WORD_INDEX[baseVerb] = item;
-    });
-
-    function loadState() {
-      try {
-        const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        return {
-          learnedIds: Array.isArray(s.learnedIds) ? s.learnedIds : [],
-          grammarAnswers: s.grammarAnswers || {},
-          storyAnswers: s.storyAnswers || {},
-          storySubmitted: Boolean(s.storySubmitted),
-          spokenIds: Array.isArray(s.spokenIds) ? s.spokenIds : [],
-          writingText: s.writingText || '',
-          routineIds: Array.isArray(s.routineIds) ? s.routineIds : []
-        };
-      } catch {
-        return { learnedIds: [], grammarAnswers: {}, storyAnswers: {}, storySubmitted: false, spokenIds: [], writingText: '', routineIds: [] };
-      }
-    }
-
-    let state = loadState();
-    let showEnglish = localStorage.getItem(GLOBAL_EN_KEY) !== 'false';
-    let currentTab = 'vocab';
-    let vocabMode = 'list';
-    let fcIndex = 0;
-    let fcFlipped = false;
-    let quizIndex = 0;
-    let grammarFilter = 'ALL';
-    let inspectorState = { ...DAY2_VOCAB[0], de: DAY2_VOCAB[0].german };
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateProgressUI();
-    }
-
-    function toggleEnglish() {
-      showEnglish = !showEnglish;
-      localStorage.setItem(GLOBAL_EN_KEY, String(showEnglish));
-      applyEnglishVisibility();
-    }
-
-    function applyEnglishVisibility() {
-      document.getElementById('toggleEnBtn').textContent = showEnglish ? 'Englisch: AN' : 'Englisch: AUS';
-      document.querySelectorAll('.en-gloss').forEach(el => {
-        el.classList.toggle('hidden', !showEnglish);
+    function App() {
+      const [activeTab, setActiveTab] = useState("vocab");
+      const [showEnglish, setShowEnglish] = useState(() => {
+        try {
+          const saved = localStorage.getItem("deutsch_180_show_en_v1");
+          return saved === null ? true : saved === "true";
+        } catch {
+          return true;
+        }
       });
-    }
-
-    function speakWord(text, rate = 0.92) {
-      if (!text || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'de-DE';
-      u.rate = rate;
-      window.speechSynthesis.speak(u);
-    }
-
-    function stopSpeech() {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    }
-
-    function inspectToken(rawWord, contextSentenceDe = '') {
-      const cleaned = rawWord.replace(/[„“".,!?;:()–—]/g, '').trim();
-      const lower = cleaned.toLowerCase();
-      const matched = WORD_INDEX[lower] || Object.values(WORD_INDEX).find(v => lower.startsWith(v.german.slice(0, 5).toLowerCase()));
-
-      if (matched) {
-        inspectorState = { ...matched, de: cleaned || matched.german };
-      } else {
-        const isCapNoun = /^[A-ZÄÖÜ]/.test(cleaned);
-        inspectorState = {
-          de: cleaned || 'Wort',
-          english: 'Context word in sentence (click vocabulary items for full lemma details)',
-          lemma: cleaned.toLowerCase(),
-          pos: isCapNoun ? 'Nomen / Satzanfang' : 'Verb / Artikel / Partikel / Adverb',
-          caseGender: isCapNoun ? 'Kasus abhängig von Verb oder Präposition im Satz' : 'Grammatische Funktion aus Satzstellung ableitbar',
-          tenseInfo: 'Zeitform / Form richtet sich nach dem Verb im Satz (Präsens, Präteritum oder Perfekt)',
-          usage: 'Klicke auf ein markiertes Vokabelwort oder einen Begriff in der Liste, um die vollständige Erklärung zu sehen.',
-          exampleDe: contextSentenceDe || 'Ich lerne jeden Tag aktiv Deutsch.',
-          exampleEn: 'I actively learn German every day.'
-        };
-      }
-      renderInspector();
-    }
-
-    function renderInspector() {
-      document.getElementById('inspWord').textContent = inspectorState.de;
-      document.getElementById('inspEn').textContent = inspectorState.english;
-      document.getElementById('inspLemma').textContent = inspectorState.lemma;
-      document.getElementById('inspPos').textContent = inspectorState.pos;
-      document.getElementById('inspCase').textContent = inspectorState.caseGender;
-      document.getElementById('inspTense').textContent = inspectorState.tenseInfo;
-      document.getElementById('inspUsage').textContent = inspectorState.usage;
-      document.getElementById('inspExampleDe').textContent = inspectorState.exampleDe;
-      document.getElementById('inspExampleEn').textContent = inspectorState.exampleEn;
-      applyEnglishVisibility();
-    }
-
-    function makeClickableSentence(sentence, contextSentence = '') {
-      return sentence.split(/(\s+)/).map(part => {
-        if (/^\s+$/.test(part)) return part;
-        const safeWord = part.replace(/'/g, "\\'");
-        const safeCtx = (contextSentence || sentence).replace(/'/g, "\\'");
-        return `<span class="word-chip" onclick="inspectToken('${safeWord}', '${safeCtx}')">${part}</span>`;
-      }).join('');
-    }
-
-    function updateProgressUI() {
-      const vPct = (state.learnedIds.length / DAY2_VOCAB.length) * 30;
-      const gCorrect = Object.values(state.grammarAnswers).filter(x => x.correct).length;
-      const gPct = (gCorrect / GRAMMAR_EXERCISES.length) * 30;
-      const rPct = state.storySubmitted ? 15 : 0;
-      const wc = state.writingText.trim() ? state.writingText.trim().split(/\s+/).length : 0;
-      const wPct = Math.min(15, (wc / 90) * 15);
-      const sPct = (Math.min(3, state.spokenIds.length) / 3) * 10;
-      const total = Math.min(100, Math.round(vPct + gPct + rPct + wPct + sPct));
-
-      document.getElementById('dayProgressLabel').textContent = `${total}%`;
-      document.getElementById('dayProgressBar').style.width = `${total}%`;
-    }
-
-    function setTab(tab) {
-      currentTab = tab;
-      ['vocab', 'grammar', 'reading', 'output', 'routine'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      const [vocabFilter, setVocabFilter] = useState("Alle");
+      const [vocabSearch, setVocabSearch] = useState("");
+      const [vocabMode, setVocabMode] = useState("list");
+      const [knownIds, setKnownIds] = useState(() => {
+        try { return JSON.parse(localStorage.getItem("deutsch_w1d2_known") || "[]"); } catch { return []; }
       });
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.className = active
-          ? 'nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white'
-          : 'nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+
+      // Hover & Click Word Inspector state
+      const [hoveredWord, setHoveredWord] = useState(null);
+      const [selectedWordInfo, setSelectedWordInfo] = useState({
+        word: VOCAB_DAY_2[0].word,
+        lemma: VOCAB_DAY_2[0].word,
+        en: VOCAB_DAY_2[0].en,
+        pos: VOCAB_DAY_2[0].pos,
+        caseInfo: VOCAB_DAY_2[0].caseInfo,
+        tenseInfo: VOCAB_DAY_2[0].tenseInfo,
+        usage: VOCAB_DAY_2[0].usage,
+        exampleDe: VOCAB_DAY_2[0].deEx,
+        exampleEn: VOCAB_DAY_2[0].enEx
       });
-      applyEnglishVisibility();
-    }
 
-    function setVocabMode(mode) {
-      vocabMode = mode;
-      ['list', 'flashcard', 'quiz'].forEach(m => {
-        document.getElementById(`vm-${m}`).className = m === mode
-          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white'
-          : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700';
+      // Flashcard state
+      const [cardIdx, setCardIdx] = useState(0);
+      const [cardFlipped, setCardFlipped] = useState(false);
+      const [cardDirection, setCardDirection] = useState("DE_EN");
+
+      // Typing quiz state
+      const [quizIdx, setQuizIdx] = useState(0);
+      const [quizInput, setQuizInput] = useState("");
+      const [quizFeedback, setQuizFeedback] = useState(null);
+      const [quizScore, setQuizScore] = useState({ correct: 0, total: 0 });
+
+      // Grammar state
+      const [grammarFilter, setGrammarFilter] = useState("Alle");
+      const [drillIdx, setDrillIdx] = useState(0);
+      const [drillInput, setDrillInput] = useState("");
+      const [selectedTokens, setSelectedTokens] = useState([]);
+      const [drillResult, setDrillResult] = useState(null);
+      const [drillStats, setDrillStats] = useState({ correct: 0, answered: 0 });
+
+      // Reading state
+      const [showStoryTranslation, setShowStoryTranslation] = useState(false);
+      const [readingAnswers, setReadingAnswers] = useState({});
+
+      // Speaking & Writing state
+      const [activePromptIdx, setActivePromptIdx] = useState(0);
+      const [isRecording, setIsRecording] = useState(false);
+      const [transcript, setTranscript] = useState("");
+      const [showModelAnswer, setShowModelAnswer] = useState(false);
+      const [writingText, setWritingText] = useState(() => {
+        try { return localStorage.getItem("deutsch_w1d2_writing") || ""; } catch { return ""; }
       });
-      renderVocab();
-    }
+      const [writingAnalysis, setWritingAnalysis] = useState(null);
+      const recognitionRef = useRef(null);
 
-    function toggleLearned(id) {
-      const idx = state.learnedIds.indexOf(id);
-      if (idx >= 0) state.learnedIds.splice(idx, 1);
-      else state.learnedIds.push(id);
-      saveState();
-      renderVocab();
-    }
-
-    function renderVocab() {
-      const container = document.getElementById('vocabContainer');
-      const q = (document.getElementById('vocabSearch')?.value || '').trim().toLowerCase();
-      const list = DAY2_VOCAB.filter(w => !q || w.german.toLowerCase().includes(q) || w.english.toLowerCase().includes(q));
-
-      if (vocabMode === 'list') {
-        container.innerHTML = list.map(w => {
-          const done = state.learnedIds.includes(w.id);
-          const displayWord = w.article ? `${w.article} ${w.german}` : w.german;
-          return `
-            <div class="bg-white rounded-2xl border ${done ? 'border-emerald-300' : 'border-slate-200'} p-4 shadow-sm space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <button onclick="inspectToken('${w.german.replace(/'/g, "\\'")}', '${w.exampleDe.replace(/'/g, "\\'")}')"
-                          class="text-base font-extrabold text-slate-900 hover:text-amber-700 text-left">
-                    ${displayWord}
-                  </button>
-                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">${w.pos}</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="speakWord('${displayWord.replace(/'/g, "\\'")}', 0.92)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold">🔊</button>
-                  <button onclick="toggleLearned('${w.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${done ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">
-                    ${done ? '✓ Gelernt' : 'Markieren'}
-                  </button>
-                </div>
-              </div>
-              <p class="en-gloss text-xs font-bold text-emerald-700">${w.english}</p>
-              <div class="text-xs text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
-                <span><strong>Kasus/Genus:</strong> ${w.caseGender}</span>
-                <span><strong>Zeitform:</strong> ${w.tenseInfo}</span>
-              </div>
-              <p class="text-xs text-slate-700 bg-slate-50 p-2.5 rounded-xl leading-relaxed">
-                ${makeClickableSentence(w.exampleDe, w.exampleDe)}
-              </p>
-              <p class="en-gloss text-xs text-slate-500">${w.exampleEn}</p>
-            </div>
-          `;
-        }).join('');
-      } else if (vocabMode === 'flashcard') {
-        const card = DAY2_VOCAB[fcIndex % DAY2_VOCAB.length];
-        const title = card.article ? `${card.article} ${card.german}` : card.german;
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm text-center space-y-4">
-            <div class="text-xs font-bold text-slate-400">KARTE ${fcIndex + 1} / ${DAY2_VOCAB.length}</div>
-            <div class="text-2xl font-extrabold text-slate-900">${title}</div>
-            <div class="text-xs text-slate-500">${card.pos} · ${card.caseGender}</div>
-            ${fcFlipped ? `
-              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-left space-y-1.5 text-xs">
-                <div class="en-gloss font-bold text-emerald-800 text-sm">${card.english}</div>
-                <div><strong>Zeitform:</strong> ${card.tenseInfo}</div>
-                <div><strong>Regel:</strong> ${card.usage}</div>
-                <div class="pt-1 font-semibold text-slate-900">${card.exampleDe}</div>
-              </div>
-            ` : ''}
-            <div class="flex flex-wrap justify-center gap-2 pt-2">
-              <button onclick="speakWord('${title.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl bg-slate-100 text-xs font-semibold">🔊 Anhören</button>
-              <button onclick="fcFlipped = !fcFlipped; renderVocab();" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">
-                ${fcFlipped ? 'Details verbergen' : 'Bedeutung & Zeitform zeigen'}
-              </button>
-              <button onclick="fcIndex = (fcIndex + 1) % DAY2_VOCAB.length; fcFlipped = false; renderVocab();" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">
-                Nächste Karte →
-              </button>
-            </div>
-          </div>
-        `;
-      } else {
-        const item = DAY2_VOCAB[quizIndex % DAY2_VOCAB.length];
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-            <div class="text-xs font-bold text-slate-400">SCHREIB-QUIZ · FRAGE ${quizIndex + 1}</div>
-            <div class="text-base font-bold text-slate-900">${item.english}</div>
-            <div class="text-xs text-slate-500">Hinweis: ${item.pos} · ${item.caseGender}</div>
-            <div class="flex gap-2">
-              <input id="vqInput" type="text" placeholder="Deutsches Wort eingeben..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-              <button onclick="checkVocabQuizItem('${item.german.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">Prüfen</button>
-            </div>
-            <div id="vqResult" class="text-xs font-semibold"></div>
-            <button onclick="quizIndex = (quizIndex + 1) % DAY2_VOCAB.length; renderVocab();" class="text-xs font-bold text-slate-600 hover:text-slate-900">
-              Nächstes Wort →
-            </button>
-          </div>
-        `;
-      }
-      applyEnglishVisibility();
-    }
-
-    function checkVocabQuizItem(expected) {
-      const val = (document.getElementById('vqInput')?.value || '').trim().toLowerCase();
-      const res = document.getElementById('vqResult');
-      if (!val) return;
-      if (val === expected.toLowerCase()) {
-        res.className = 'text-xs font-bold text-emerald-700';
-        res.textContent = `Richtig! Lösung: ${expected}`;
-        speakWord(expected);
-      } else {
-        res.className = 'text-xs font-bold text-rose-700';
-        res.textContent = `Nicht ganz. Gesucht: ${expected}`;
-      }
-    }
-
-    function setGrammarFilter(f) {
-      grammarFilter = f;
-      document.querySelectorAll('.gf-btn').forEach(b => {
-        b.className = b.dataset.gfilter === f
-          ? 'gf-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white'
-          : 'gf-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700';
+      // Daily checklist & timer state
+      const [tasksDone, setTasksDone] = useState(() => {
+        try { return JSON.parse(localStorage.getItem("deutsch_w1d2_tasks") || "{}"); } catch { return {}; }
       });
-      renderGrammar();
-    }
+      const [secondsLeft, setSecondsLeft] = useState(25 * 60);
+      const [timerRunning, setTimerRunning] = useState(false);
 
-    function renderGrammar() {
-      const list = GRAMMAR_EXERCISES.filter(ex => grammarFilter === 'ALL' || ex.part.startsWith(grammarFilter + ' '));
-      document.getElementById('grammarContainer').innerHTML = list.map(ex => {
-        const saved = state.grammarAnswers[ex.id];
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
-            <div class="text-[11px] font-bold text-slate-500">${ex.part}</div>
-            <p class="text-sm font-bold text-slate-900">${makeClickableSentence(ex.prompt)}</p>
-            <p class="en-gloss text-xs text-slate-500">${ex.hintEn}</p>
-            ${ex.type === 'choice' ? `
-              <div class="flex flex-wrap gap-2">
-                ${ex.options.map(opt => {
-                  const chosen = saved?.userAnswer === opt;
-                  return `<button onclick="answerGrammar('${ex.id}', '${opt.replace(/'/g, "\\'")}')"
-                    class="px-3 py-1.5 rounded-xl border text-xs font-semibold ${chosen ? (saved.correct ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600') : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-800'}">
-                    ${opt}
-                  </button>`;
-                }).join('')}
-              </div>
-            ` : `
-              <div class="flex gap-2">
-                <input id="gin_${ex.id}" type="text" value="${saved?.userAnswer || ''}" placeholder="Antwort eingeben..."
-                       class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs sm:text-sm flex-1" />
-                <button onclick="answerGrammar('${ex.id}', document.getElementById('gin_${ex.id}').value)"
-                        class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Prüfen</button>
-              </div>
-            `}
-            ${saved ? `
-              <div class="p-2.5 rounded-xl text-xs ${saved.correct ? 'bg-emerald-50 text-emerald-900' : 'bg-amber-50 text-amber-950'}">
-                <strong>${saved.correct ? '✓ Richtig!' : `Lösung: ${ex.answer}`}</strong> — ${ex.explanation}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-      applyEnglishVisibility();
-    }
+      useEffect(() => {
+        try { localStorage.setItem("deutsch_w1d2_known", JSON.stringify(knownIds)); } catch {}
+      }, [knownIds]);
 
-    function answerGrammar(id, ans) {
-      const ex = GRAMMAR_EXERCISES.find(x => x.id === id);
-      const clean = (ans || '').trim();
-      if (!ex || !clean) return;
-      state.grammarAnswers[id] = {
-        userAnswer: clean,
-        correct: clean.toLowerCase() === ex.answer.toLowerCase()
+      useEffect(() => {
+        try { localStorage.setItem("deutsch_w1d2_tasks", JSON.stringify(tasksDone)); } catch {}
+      }, [tasksDone]);
+
+      useEffect(() => {
+        try { localStorage.setItem("deutsch_w1d2_writing", writingText); } catch {}
+      }, [writingText]);
+
+      useEffect(() => {
+        try { localStorage.setItem("deutsch_180_show_en_v1", String(showEnglish)); } catch {}
+      }, [showEnglish]);
+
+      useEffect(() => {
+        if (!timerRunning) return;
+        const interval = setInterval(() => {
+          setSecondsLeft((s) => (s > 0 ? s - 1 : 0));
+        }, 1000);
+        return () => clearInterval(interval);
+      }, [timerRunning]);
+
+      const speakGerman = (text, rate = 1.0) => {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "de-DE";
+        utter.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const deVoice = voices.find((v) => v.lang.startsWith("de"));
+        if (deVoice) utter.voice = deVoice;
+        window.speechSynthesis.speak(utter);
       };
-      saveState();
-      renderGrammar();
-    }
 
-    function renderReading() {
-      document.getElementById('storyParagraphs').innerHTML = DAY2_STORY.paragraphs.map(p => `
-        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5">
-          <p class="text-sm text-slate-900 leading-relaxed">${makeClickableSentence(p.de, p.de)}</p>
-          <p class="en-gloss text-xs text-slate-500">${p.en}</p>
-        </div>
-      `).join('');
+      const buildWordDetail = (rawToken, contextDe = "", contextEn = "") => {
+        const clean = rawToken.replace(/[„“".,!?;:()–—]/g, "").trim();
+        const lower = clean.toLowerCase();
 
-      document.getElementById('storyQuizContainer').innerHTML = DAY2_STORY.questions.map((q, qi) => `
-        <div class="space-y-1.5">
-          <p class="text-xs sm:text-sm font-bold text-slate-900">${qi + 1}. ${q.q}</p>
-          <div class="space-y-1">
-            ${q.opts.map((o, oi) => `
-              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                <input type="radio" name="sq_${qi}" ${state.storyAnswers[qi] === oi ? 'checked' : ''}
-                       onchange="state.storyAnswers[${qi}] = ${oi}; saveState();" />
-                <span>${o}</span>
-              </label>
-            `).join('')}
-          </div>
-        </div>
-      `).join('');
-      applyEnglishVisibility();
-    }
+        const vocabMatch = VOCAB_DAY_2.find((v) => {
+          const base = v.word.replace(/^sich\s+/i, "").toLowerCase();
+          return lower === base || lower === v.word.toLowerCase() || (base.length >= 5 && lower.startsWith(base.slice(0, 5)));
+        });
+        if (vocabMatch) {
+          return {
+            word: clean || vocabMatch.word,
+            lemma: vocabMatch.article ? `${vocabMatch.article} ${vocabMatch.word}` : vocabMatch.word,
+            en: vocabMatch.en,
+            pos: vocabMatch.pos,
+            caseInfo: vocabMatch.caseInfo,
+            tenseInfo: vocabMatch.tenseInfo,
+            usage: vocabMatch.usage,
+            exampleDe: contextDe || vocabMatch.deEx,
+            exampleEn: contextEn || vocabMatch.enEx
+          };
+        }
 
-    function speakStory(rate) {
-      const fullText = DAY2_STORY.paragraphs.map(p => p.de).join(' ');
-      speakWord(fullText, rate);
-    }
+        const glossMatch = READING_STORY_DAY_2.wordGlossary[lower];
+        if (glossMatch) {
+          return {
+            word: clean,
+            lemma: glossMatch.lemma,
+            en: glossMatch.en,
+            pos: glossMatch.pos || "Wort im Text",
+            caseInfo: glossMatch.caseInfo || "Kontextabhängig (Kasus/Funktion im Satz)",
+            tenseInfo: glossMatch.tenseInfo || "Siehe Satzverb",
+            usage: glossMatch.note,
+            exampleDe: contextDe || "",
+            exampleEn: contextEn || ""
+          };
+        }
 
-    function submitStoryQuiz() {
-      let score = 0;
-      DAY2_STORY.questions.forEach((q, qi) => {
-        if (state.storyAnswers[qi] === q.ans) score++;
+        const dativePreps = ["mit", "nach", "aus", "bei", "seit", "von", "zu"];
+        const accPreps = ["für", "durch", "ohne", "gegen", "um"];
+        const connectors = ["weil", "obwohl", "damit", "dass", "wenn", "deshalb", "aber", "und", "oder", "denn"];
+
+        if (connectors.includes(lower)) {
+          const isSubj = ["weil", "obwohl", "damit", "dass", "wenn"].includes(lower);
+          return {
+            word: clean,
+            lemma: lower,
+            en: lower === "weil" ? "because" : lower === "obwohl" ? "although" : lower === "damit" ? "so that" : lower === "dass" ? "that" : lower === "wenn" ? "if / when" : lower === "deshalb" ? "therefore" : "connector",
+            pos: isSubj ? "Subjunktion (Nebensatz)" : "Konjunktion / Adverb",
+            caseInfo: "Kein Kasus",
+            tenseInfo: isSubj ? "Konjugiertes Verb steht am Ende des Nebensatzes" : lower === "deshalb" ? "Verb auf Position 2 (nach dem Komma/Satzanfang)" : "Position 0 / Satzverbindung",
+            usage: isSubj ? "Leitet einen Nebensatz ein und schickt das konjugierte Verb ans Ende." : "Verbindet Hauptsätze oder leitet eine Folge ein.",
+            exampleDe: contextDe || "",
+            exampleEn: contextEn || ""
+          };
+        }
+
+        if (dativePreps.includes(lower)) {
+          return {
+            word: clean,
+            lemma: lower,
+            en: lower === "mit" ? "with" : lower === "nach" ? "after / to" : lower === "aus" ? "from / out of" : lower === "bei" ? "at / with" : lower === "seit" ? "since / for" : lower === "von" ? "from / of" : "to",
+            pos: "Präposition (immer Dativ)",
+            caseInfo: "Regiert immer den DATIV (Wem? / Wo?)",
+            tenseInfo: "Präposition (keine Zeitform)",
+            usage: `Nach '${clean}' steht das Nomen/Pronomen im Dativ (maskulin/neutral: dem/einem, feminin: der/einer, Plural: den + -n).`,
+            exampleDe: contextDe || "",
+            exampleEn: contextEn || ""
+          };
+        }
+
+        if (accPreps.includes(lower)) {
+          return {
+            word: clean,
+            lemma: lower,
+            en: lower === "für" ? "for" : lower === "durch" ? "through / by" : lower === "ohne" ? "without" : lower === "gegen" ? "against / around" : "around / at (time)",
+            pos: "Präposition (immer Akkusativ)",
+            caseInfo: "Regiert immer den AKKUSATIV (Wen/Was?)",
+            tenseInfo: "Präposition (keine Zeitform)",
+            usage: `Nach '${clean}' steht das Nomen/Pronomen im Akkusativ (maskulin: den/einen).`,
+            exampleDe: contextDe || "",
+            exampleEn: contextEn || ""
+          };
+        }
+
+        const isNoun = /^[A-ZÄÖÜ]/.test(clean) && clean.length > 1;
+        return {
+          word: clean,
+          lemma: clean,
+          en: "Word in context (hover/click vocabulary items for full definition)",
+          pos: isNoun ? "Nomen (Substantiv)" : "Verb / Artikel / Pronomen / Partikel",
+          caseInfo: isNoun ? "Kasus (Nominativ, Akkusativ, Dativ oder Genitiv) richtet sich nach Verb/Präposition" : "Grammatische Begleit-/Funktionsform im Satz",
+          tenseInfo: !isNoun && /(te|ten|st|t|en|habe|hat|bin|ist|war|waren|musste|konnte|wollte)$/i.test(lower)
+            ? "Mögliche Verbform (Präsens, Präteritum oder Perfekt im Satzkontext)"
+            : "Kontextabhängige Wortform",
+          usage: isNoun
+            ? "Deutsche Nomen schreibt man groß. Bestimme den Kasus über das Verb ('Wer?' = Nom., 'Wen/Was?' = Akk., 'Wem?' = Dat.) oder die Präposition."
+            : "Achte auf die Verbposition (Position 2 im Hauptsatz, Satzende im Nebensatz) und die Zeitform des Satzes.",
+          exampleDe: contextDe || "",
+          exampleEn: contextEn || ""
+        };
+      };
+
+      const handleWordHover = (token, contextDe = "", contextEn = "") => {
+        const clean = token.replace(/[„“".,!?;:()–—]/g, "").trim();
+        if (!clean) return;
+        setHoveredWord(clean);
+        setSelectedWordInfo(buildWordDetail(clean, contextDe, contextEn));
+      };
+
+      const handleWordClick = (token, contextDe = "", contextEn = "") => {
+        const clean = token.replace(/[„“".,!?;:()–—]/g, "").trim();
+        if (!clean) return;
+        setSelectedWordInfo(buildWordDetail(clean, contextDe, contextEn));
+        speakGerman(clean, 0.95);
+      };
+
+      const renderHoverText = (text, contextEn = "") => {
+        if (!text) return null;
+        return text.split(/(\s+)/).map((part, idx) => {
+          if (/^\s+$/.test(part)) return <React.Fragment key={idx}>{part}</React.Fragment>;
+          const bare = part.replace(/[„“".,!?;:()–—]/g, "").trim();
+          const isSel = selectedWordInfo?.word && bare.toLowerCase() === selectedWordInfo.word.toLowerCase();
+          return (
+            <span
+              key={idx}
+              onMouseEnter={() => handleWordHover(part, text, contextEn)}
+              onClick={() => handleWordClick(part, text, contextEn)}
+              title="Hover or click for English meaning, case/gender, tense & usage"
+              className={`de-word ${isSel ? "de-word-selected" : ""}`}
+            >
+              {part}
+            </span>
+          );
+        });
+      };
+
+      const toggleKnown = (id) => {
+        setKnownIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+      };
+
+      const articleBadge = (art) => {
+        if (art === "der") return "bg-sky-100 text-sky-800 border-sky-300";
+        if (art === "die" || art === "die (Pl.)") return "bg-rose-100 text-rose-800 border-rose-300";
+        if (art === "das") return "bg-emerald-100 text-emerald-800 border-emerald-300";
+        return "bg-slate-100 text-slate-600 border-slate-200";
+      };
+
+      const categories = ["Alle", ...Array.from(new Set(VOCAB_DAY_2.map((v) => v.cat)))];
+      const filteredVocab = VOCAB_DAY_2.filter((v) => {
+        const matchCat = vocabFilter === "Alle" || v.cat === vocabFilter;
+        const q = vocabSearch.toLowerCase().trim();
+        const matchSearch = !q || v.word.toLowerCase().includes(q) || v.en.toLowerCase().includes(q) || v.deEx.toLowerCase().includes(q) || v.caseInfo.toLowerCase().includes(q);
+        return matchCat && matchSearch;
       });
-      state.storySubmitted = true;
-      saveState();
-      document.getElementById('storyQuizResult').textContent = `Ergebnis: ${score} / ${DAY2_STORY.questions.length} richtig.`;
-    }
 
-    function renderOutput() {
-      document.getElementById('speakingContainer').innerHTML = SPEAKING_PROMPTS.map(sp => {
-        const done = state.spokenIds.includes(sp.id);
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-bold text-sm text-slate-900">${sp.title}</h3>
-              <button onclick="toggleSpoken('${sp.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold ${done ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">
-                ${done ? '✓ Gesprochen' : 'Als gesprochen markieren'}
-              </button>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-800">${sp.promptDe}</p>
-            <p class="en-gloss text-xs text-slate-500">${sp.promptEn}</p>
-            <div class="p-3 rounded-xl bg-slate-50 text-xs text-slate-700 leading-relaxed">
-              <div class="flex justify-between items-center mb-1">
-                <span class="font-bold text-slate-500">Musterantwort:</span>
-                <button onclick="speakWord('${sp.modelDe.replace(/'/g, "\\'")}')" class="text-xs font-semibold text-slate-800">🔊 Hören</button>
+      const currentCard = VOCAB_DAY_2[cardIdx % VOCAB_DAY_2.length];
+      const currentQuizItem = VOCAB_DAY_2[quizIdx % VOCAB_DAY_2.length];
+
+      const checkQuizAnswer = (e) => {
+        e.preventDefault();
+        if (!quizInput.trim()) return;
+        const cleanedUser = quizInput.trim().toLowerCase().replace(/^(der|die|das)\s+/, "");
+        const cleanedTarget = currentQuizItem.word.replace(/^sich\s+/i, "").toLowerCase();
+        const isRight = cleanedUser === cleanedTarget || quizInput.trim().toLowerCase() === currentQuizItem.word.toLowerCase();
+        setQuizFeedback({
+          correct: isRight,
+          expected: currentQuizItem.article ? `${currentQuizItem.article} ${currentQuizItem.word}` : currentQuizItem.word
+        });
+        setQuizScore((prev) => ({
+          correct: prev.correct + (isRight ? 1 : 0),
+          total: prev.total + 1
+        }));
+        if (isRight && !knownIds.includes(currentQuizItem.id)) {
+          setKnownIds((prev) => [...prev, currentQuizItem.id]);
+        }
+      };
+
+      const nextQuizCard = () => {
+        setQuizIdx((i) => (i + 1) % VOCAB_DAY_2.length);
+        setQuizInput("");
+        setQuizFeedback(null);
+      };
+
+      const grammarTopics = ["Alle", "Präteritum vs. Perfekt", "Nebensätze: weil / obwohl / damit / dass", "Kasus & Präpositionen"];
+      const filteredDrills = GRAMMAR_DRILLS_DAY_2.filter((d) => grammarFilter === "Alle" || d.topic === grammarFilter);
+      const currentDrill = filteredDrills[drillIdx % filteredDrills.length] || GRAMMAR_DRILLS_DAY_2[0];
+
+      const evaluateDrill = (candidateAnswer) => {
+        const chosen = (candidateAnswer ?? (currentDrill.type === "order" ? selectedTokens.join(" ") : drillInput)).trim();
+        if (!chosen) return;
+        const isCorrect = chosen.toLowerCase() === currentDrill.answer.toLowerCase();
+        setDrillResult({ correct: isCorrect, expected: currentDrill.answer, chosen });
+        setDrillStats((prev) => ({
+          correct: prev.correct + (isCorrect ? 1 : 0),
+          answered: prev.answered + 1
+        }));
+      };
+
+      const nextDrill = () => {
+        setDrillIdx((i) => i + 1);
+        setDrillInput("");
+        setSelectedTokens([]);
+        setDrillResult(null);
+      };
+
+      const toggleToken = (tok) => {
+        if (drillResult) return;
+        setSelectedTokens((prev) => (prev.includes(tok) ? prev.filter((t) => t !== tok) : [...prev, tok]));
+      };
+
+      const toggleSpeechRecognition = () => {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          alert("Spracherkennung wird in diesem Browser nicht unterstützt. Nutze Chrome oder Edge oder sprich frei laut mit.");
+          return;
+        }
+        if (isRecording && recognitionRef.current) {
+          recognitionRef.current.stop();
+          setIsRecording(false);
+          return;
+        }
+        const recognition = new SpeechRecognition();
+        recognition.lang = "de-DE";
+        recognition.interimResults = true;
+        recognition.continuous = true;
+        recognition.onresult = (event) => {
+          let text = "";
+          for (let i = 0; i < event.results.length; i++) {
+            text += event.results[i][0].transcript + " ";
+          }
+          setTranscript(text.trim());
+        };
+        recognition.onerror = () => setIsRecording(false);
+        recognition.onend = () => setIsRecording(false);
+        recognitionRef.current = recognition;
+        recognition.start();
+        setIsRecording(true);
+      };
+
+      const analyzeWriting = () => {
+        const words = writingText.trim() ? writingText.trim().split(/\s+/) : [];
+        const wordCount = words.length;
+        const lower = writingText.toLowerCase();
+        const foundConnectors = ["weil", "obwohl", "damit", "dass", "wenn", "deshalb"].filter((c) => new RegExp(`\\b${c}\\b`).test(lower));
+        const foundVocab = VOCAB_DAY_2.filter((v) => lower.includes(v.word.replace(/^sich\s+/i, "").toLowerCase())).map((v) => v.word);
+        setWritingAnalysis({ wordCount, foundConnectors, foundVocab });
+      };
+
+      const routineTasks = [
+        { id: "t1", label: "30 Tages-2-Wörter durchlesen, anhören & mit Hover/Klick prüfen", mins: "25 Min" },
+        { id: "t2", label: "Karteikarten & Schreib-Quiz bis mindestens 15 bekannte Wörter trainieren", mins: "20 Min" },
+        { id: "t3", label: "24 Grammatik-Übungen (Präteritum vs. Perfekt, Nebensätze, Fälle) lösen", mins: "25 Min" },
+        { id: "t4", label: "Lesetext 'Ein langer Tag zwischen Klinik, Seminar und Feierabend' lesen & Quiz machen", mins: "15 Min" },
+        { id: "t5", label: "3 Sprech-Impulse laut beantworten & kurzen Text (80–120 Wörter) schreiben", mins: "20 Min" }
+      ];
+
+      const completedTasksCount = routineTasks.filter((t) => tasksDone[t.id]).length;
+      const overallDayPct = Math.min(
+        100,
+        Math.round(
+          (knownIds.length / VOCAB_DAY_2.length) * 35 +
+          (completedTasksCount / routineTasks.length) * 35 +
+          Math.min(30, drillStats.correct * 3)
+        )
+      );
+
+      const formatTimer = (sec) => {
+        const m = Math.floor(sec / 60).toString().padStart(2, "0");
+        const s = (sec % 60).toString().padStart(2, "0");
+        return `${m}:${s}`;
+      };
+
+      const currentPrompt = SPEAKING_PROMPTS_DAY_2[activePromptIdx];
+
+      return (
+        <div className="min-h-screen bg-slate-50 text-slate-900">
+          {/* HEADER */}
+          <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <a
+                  href="index.html"
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition"
+                >
+                  ← Hub
+                </a>
+                <a
+                  href="a1-helper.html"
+                  className="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-semibold transition"
+                >
+                  📘 A1 Helper
+                </a>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">
+                      Woche 1 · Tag 2
+                    </span>
+                    <span className="text-xs text-slate-500 font-medium">Arbeit, Studium &amp; Tagesablauf</span>
+                  </div>
+                  <h1 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                    Deutsch 180-Tage-Plan — Tag 2
+                  </h1>
+                </div>
               </div>
-              ${makeClickableSentence(sp.modelDe, sp.modelDe)}
+
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setShowEnglish((prev) => !prev)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                    showEnglish
+                      ? "bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100"
+                      : "bg-slate-100 text-slate-600 border-slate-300 hover:bg-slate-200"
+                  }`}
+                >
+                  <Icon name={showEnglish ? "eye" : "eyeOff"} className="w-3.5 h-3.5" />
+                  <span>{showEnglish ? "Englisch: AN" : "Englisch: AUS"}</span>
+                </button>
+
+                <div className="text-right hidden sm:block">
+                  <div className="text-xs font-semibold text-slate-500">Tagesfortschritt</div>
+                  <div className="text-sm font-extrabold text-indigo-700">{overallDayPct}%</div>
+                </div>
+                <div className="w-24 sm:w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-indigo-600 transition-all duration-300"
+                    style={{ width: `${overallDayPct}%` }}
+                  />
+                </div>
+              </div>
             </div>
+
+            {/* NAVIGATION TABS */}
+            <nav className="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto border-t border-slate-100">
+              {[
+                { id: "vocab", label: "1. Wortschatz (30)", icon: "book" },
+                { id: "grammar", label: "2. Grammatik (24)", icon: "brain" },
+                { id: "reading", label: "3. Lesen & Hören", icon: "headphones" },
+                { id: "speaking", label: "4. Sprechen & Schreiben", icon: "mic" },
+                { id: "checklist", label: "5. Tagesplan & Fokus", icon: "checkCircle" }
+              ].map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition ${
+                      active
+                        ? "border-indigo-600 text-indigo-700 bg-indigo-50/40"
+                        : "border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                    }`}
+                  >
+                    <Icon name={tab.icon} className="w-4 h-4" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          </header>
+
+          {/* MAIN WORKSPACE + HOVER/CLICK WORD INSPECTOR SIDEBAR */}
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <main className="lg:col-span-8 space-y-6">
+              {/* TAB 1: VOCABULARY */}
+              {activeTab === "vocab" && (
+                <section className="space-y-5">
+                  <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <h2 className="text-base sm:text-lg font-bold text-slate-900">
+                        Kernwortschatz Tag 2: Arbeit, Studium &amp; Tagesablauf
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-500">
+                        {knownIds.length} von {VOCAB_DAY_2.length} Wörtern markiert · Bewege den Mauszeiger über oder klicke auf Wörter für Details.
+                      </p>
+                    </div>
+                    <div className="flex rounded-xl bg-slate-100 p-1 gap-1">
+                      {[
+                        { id: "list", label: "Wortliste" },
+                        { id: "cards", label: "Karteikarten" },
+                        { id: "quiz", label: "Schreib-Quiz" }
+                      ].map((m) => (
+                        <button
+                          key={m.id}
+                          onClick={() => { setVocabMode(m.id); setQuizFeedback(null); setCardFlipped(false); }}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                            vocabMode === m.id ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                          }`}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {vocabMode === "list" && (
+                    <>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          {categories.map((cat) => (
+                            <button
+                              key={cat}
+                              onClick={() => setVocabFilter(cat)}
+                              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                                vocabFilter === cat
+                                  ? "bg-indigo-600 text-white"
+                                  : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+                              }`}
+                            >
+                              {cat}
+                            </button>
+                          ))}
+                        </div>
+                        <div className="relative w-full sm:w-64">
+                          <Icon name="search" className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                          <input
+                            type="text"
+                            value={vocabSearch}
+                            onChange={(e) => setVocabSearch(e.target.value)}
+                            placeholder="Wort, Kasus oder Englisch suchen..."
+                            className="w-full pl-9 pr-3 py-1.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {filteredVocab.map((item) => {
+                          const isKnown = knownIds.includes(item.id);
+                          return (
+                            <div
+                              key={item.id}
+                              onMouseEnter={() => handleWordHover(item.word, item.deEx, item.enEx)}
+                              className={`bg-white rounded-2xl border p-4 shadow-sm transition flex flex-col justify-between gap-3 ${
+                                isKnown ? "border-emerald-300 bg-emerald-50/20" : "border-slate-200 hover:border-indigo-300"
+                              }`}
+                            >
+                              <div className="space-y-2">
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    {item.article && (
+                                      <span className={`text-xs font-bold px-2 py-0.5 rounded border ${articleBadge(item.article)}`}>
+                                        {item.article}
+                                      </span>
+                                    )}
+                                    <button
+                                      onClick={() => handleWordClick(item.word, item.deEx, item.enEx)}
+                                      className="text-lg font-extrabold text-slate-900 hover:text-indigo-700 text-left"
+                                    >
+                                      {item.word}
+                                    </button>
+                                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+                                      {item.pos}
+                                    </span>
+                                  </div>
+                                  <div className="flex items-center gap-1">
+                                    <button
+                                      onClick={() => speakGerman(`${item.article} ${item.word} ${item.deEx}`, 0.95)}
+                                      title="Aussprache anhören"
+                                      className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition"
+                                    >
+                                      <Icon name="volume" className="w-4 h-4" />
+                                    </button>
+                                    <button
+                                      onClick={() => toggleKnown(item.id)}
+                                      title="Als gelernt markieren"
+                                      className={`p-1.5 rounded-lg border transition ${
+                                        isKnown
+                                          ? "bg-emerald-600 text-white border-emerald-600"
+                                          : "bg-white text-slate-400 border-slate-200 hover:text-emerald-600"
+                                      }`}
+                                    >
+                                      <Icon name="check" className="w-4 h-4" />
+                                    </button>
+                                  </div>
+                                </div>
+
+                                <div className="text-xs text-slate-500 font-medium">{item.meta}</div>
+                                <div className="text-xs text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5 space-y-0.5">
+                                  <div><strong className="text-slate-700">Kasus/Genus:</strong> {item.caseInfo}</div>
+                                  <div><strong className="text-slate-700">Zeitform:</strong> {item.tenseInfo}</div>
+                                </div>
+
+                                {showEnglish && (
+                                  <div className="text-sm font-semibold text-indigo-700">{item.en}</div>
+                                )}
+                              </div>
+
+                              <div className="pt-2.5 border-t border-slate-100 space-y-1">
+                                <p className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                  {renderHoverText(item.deEx, item.enEx)}
+                                </p>
+                                {showEnglish && (
+                                  <p className="text-xs text-slate-500 italic">{item.enEx}</p>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
+
+                  {vocabMode === "cards" && (
+                    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                        <span>Karte {(cardIdx % VOCAB_DAY_2.length) + 1} / {VOCAB_DAY_2.length}</span>
+                        <button
+                          onClick={() => { setCardDirection((d) => (d === "DE_EN" ? "EN_DE" : "DE_EN")); setCardFlipped(false); }}
+                          className="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700"
+                        >
+                          Richtung: {cardDirection === "DE_EN" ? "Deutsch → Englisch" : "Englisch → Deutsch"}
+                        </button>
+                      </div>
+
+                      <div
+                        onClick={() => setCardFlipped((f) => !f)}
+                        className="min-h-[240px] rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50/30 p-6 flex flex-col items-center justify-center text-center cursor-pointer select-none transition hover:border-indigo-400"
+                      >
+                        {!cardFlipped ? (
+                          <>
+                            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-2">
+                              {currentCard.cat} · {currentCard.pos}
+                            </span>
+                            <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                              {cardDirection === "DE_EN"
+                                ? `${currentCard.article ? currentCard.article + " " : ""}${currentCard.word}`
+                                : currentCard.en}
+                            </div>
+                            <p className="text-xs text-slate-400 mt-4">Klicken zum Umdrehen</p>
+                          </>
+                        ) : (
+                          <div className="space-y-2.5 max-w-lg">
+                            <div className="text-xl font-extrabold text-indigo-700">
+                              {cardDirection === "DE_EN"
+                                ? currentCard.en
+                                : `${currentCard.article ? currentCard.article + " " : ""}${currentCard.word}`}
+                            </div>
+                            <div className="text-xs font-semibold text-slate-700">{currentCard.caseInfo}</div>
+                            <div className="text-xs text-slate-600">{currentCard.tenseInfo}</div>
+                            <p className="text-sm text-slate-800 font-medium pt-1">„{currentCard.deEx}“</p>
+                            {showEnglish && <p className="text-xs text-slate-500 italic">„{currentCard.enEx}“</p>}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between gap-3">
+                        <button
+                          onClick={() => { setCardIdx((i) => (i - 1 + VOCAB_DAY_2.length) % VOCAB_DAY_2.length); setCardFlipped(false); }}
+                          className="flex items-center gap-1 px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold hover:bg-slate-50"
+                        >
+                          <Icon name="chevronLeft" className="w-4 h-4" /> Zurück
+                        </button>
+                        <button
+                          onClick={() => speakGerman(`${currentCard.article} ${currentCard.word} ${currentCard.deEx}`, 0.92)}
+                          className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-sm font-semibold hover:bg-indigo-100"
+                        >
+                          <Icon name="volume" className="w-4 h-4" /> Anhören
+                        </button>
+                        <button
+                          onClick={() => { setCardIdx((i) => (i + 1) % VOCAB_DAY_2.length); setCardFlipped(false); }}
+                          className="flex items-center gap-1 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
+                        >
+                          Weiter <Icon name="chevronRight" className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {vocabMode === "quiz" && (
+                    <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+                      <div className="flex items-center justify-between text-xs text-slate-500">
+                        <span>Schreib-Quiz · {currentQuizItem.cat}</span>
+                        <span className="font-bold text-slate-700">Punkte: {quizScore.correct} / {quizScore.total}</span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="text-xs font-semibold text-indigo-600 uppercase">Übersetze ins Deutsche:</div>
+                        <div className="text-xl sm:text-2xl font-extrabold text-slate-900">{currentQuizItem.en}</div>
+                        <div className="text-xs text-slate-500">{currentQuizItem.pos} · {currentQuizItem.caseInfo}</div>
+                      </div>
+
+                      <form onSubmit={checkQuizAnswer} className="flex flex-col sm:flex-row gap-2.5">
+                        <input
+                          type="text"
+                          value={quizInput}
+                          onChange={(e) => setQuizInput(e.target.value)}
+                          placeholder="Deutsches Wort eingeben..."
+                          className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        />
+                        <button
+                          type="submit"
+                          className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition"
+                        >
+                          Prüfen
+                        </button>
+                      </form>
+
+                      {quizFeedback && (
+                        <div className={`p-4 rounded-xl border text-sm ${
+                          quizFeedback.correct ? "bg-emerald-50 border-emerald-200 text-emerald-900" : "bg-rose-50 border-rose-200 text-rose-900"
+                        }`}>
+                          <div className="font-bold">
+                            {quizFeedback.correct ? "Richtig!" : `Lösung: ${quizFeedback.expected}`}
+                          </div>
+                          <p className="text-xs mt-1">{currentQuizItem.deEx}</p>
+                          <button
+                            onClick={nextQuizCard}
+                            className="mt-3 px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold"
+                          >
+                            Nächstes Wort →
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {/* TAB 2: GRAMMAR */}
+              {activeTab === "grammar" && (
+                <section className="space-y-5">
+                  <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2 className="text-lg font-bold text-slate-900">
+                        Grammatik-Training Tag 2 (24 Aufgaben)
+                      </h2>
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">
+                        Treffer: {drillStats.correct} / {drillStats.answered}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Vertiefe den Unterschied zwischen <strong>Präteritum</strong> (<em>war, hatte, musste, konnte</em>) und <strong>Perfekt</strong>, Nebensätze mit <strong>weil, obwohl, damit, dass</strong> sowie <strong>Kasus &amp; Präpositionen</strong>.
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {grammarTopics.map((t) => (
+                        <button
+                          key={t}
+                          onClick={() => { setGrammarFilter(t); setDrillIdx(0); setDrillResult(null); setSelectedTokens([]); setDrillInput(""); }}
+                          className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                            grammarFilter === t ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                          }`}
+                        >
+                          {t}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+                    <div className="flex items-center justify-between text-xs text-slate-500">
+                      <span className="font-bold text-indigo-600">{currentDrill.topic}</span>
+                      <span>Aufgabe {(drillIdx % filteredDrills.length) + 1} / {filteredDrills.length}</span>
+                    </div>
+
+                    <div className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                      {renderHoverText(currentDrill.prompt)}
+                    </div>
+
+                    {showEnglish && (
+                      <div className="text-xs text-slate-500 bg-slate-50 rounded-lg px-3 py-2">
+                        <strong>Hinweis:</strong> {currentDrill.hint}
+                      </div>
+                    )}
+
+                    {currentDrill.type === "choice" && (
+                      <div className="space-y-2">
+                        {currentDrill.options.map((opt) => {
+                          const isPicked = drillResult?.chosen === opt;
+                          return (
+                            <button
+                              key={opt}
+                              onClick={() => !drillResult && evaluateDrill(opt)}
+                              className={`w-full text-left px-4 py-3 rounded-xl border text-sm font-medium transition ${
+                                isPicked
+                                  ? drillResult.correct
+                                    ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-bold"
+                                    : "bg-rose-50 border-rose-400 text-rose-950"
+                                  : "bg-white border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30"
+                              }`}
+                            >
+                              {opt}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {currentDrill.type === "fill" && (
+                      <div className="flex flex-col sm:flex-row gap-2.5">
+                        <input
+                          type="text"
+                          value={drillInput}
+                          onChange={(e) => setDrillInput(e.target.value)}
+                          placeholder="Wort oder Form eingeben..."
+                          className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        />
+                        <button
+                          onClick={() => evaluateDrill()}
+                          className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700"
+                        >
+                          Antwort prüfen
+                        </button>
+                      </div>
+                    )}
+
+                    {currentDrill.type === "order" && (
+                      <div className="space-y-3">
+                        <div className="min-h-[48px] p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap gap-2 items-center">
+                          {selectedTokens.length === 0 ? (
+                            <span className="text-xs text-slate-400">Wörter unten in der richtigen Reihenfolge anklicken...</span>
+                          ) : (
+                            selectedTokens.map((tok, i) => (
+                              <button
+                                key={i}
+                                onClick={() => toggleToken(tok)}
+                                className="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold"
+                              >
+                                {tok}
+                              </button>
+                            ))
+                          )}
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          {currentDrill.tokens.map((tok, i) => {
+                            const used = selectedTokens.includes(tok);
+                            return (
+                              <button
+                                key={i}
+                                disabled={used || Boolean(drillResult)}
+                                onClick={() => toggleToken(tok)}
+                                className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${
+                                  used ? "bg-slate-100 text-slate-400 border-slate-200" : "bg-white text-slate-800 border-slate-300 hover:border-indigo-400"
+                                }`}
+                              >
+                                {tok}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => evaluateDrill()}
+                            className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700"
+                          >
+                            Satz prüfen
+                          </button>
+                          <button
+                            onClick={() => { setSelectedTokens([]); setDrillResult(null); }}
+                            className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600"
+                          >
+                            Zurücksetzen
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {drillResult && (
+                      <div className={`p-4 rounded-xl border space-y-1.5 ${
+                        drillResult.correct ? "bg-emerald-50 border-emerald-200 text-emerald-950" : "bg-amber-50 border-amber-200 text-amber-950"
+                      }`}>
+                        <div className="text-sm font-bold">
+                          {drillResult.correct ? "✓ Genau richtig!" : `Richtige Antwort: ${drillResult.expected}`}
+                        </div>
+                        <p className="text-xs leading-relaxed">{currentDrill.explain}</p>
+                        <button
+                          onClick={nextDrill}
+                          className="mt-2 px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold"
+                        >
+                          Nächste Aufgabe →
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {/* TAB 3: READING & LISTENING */}
+              {activeTab === "reading" && (
+                <section className="space-y-5">
+                  <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">{READING_STORY_DAY_2.title}</h2>
+                        <p className="text-xs text-slate-500 mt-0.5">{READING_STORY_DAY_2.subtitle}</p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          onClick={() => speakGerman(READING_STORY_DAY_2.paragraphs.map((p) => p.de).join(" "), 0.85)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold"
+                        >
+                          <Icon name="volume" className="w-3.5 h-3.5" /> 0.85x Langsam
+                        </button>
+                        <button
+                          onClick={() => speakGerman(READING_STORY_DAY_2.paragraphs.map((p) => p.de).join(" "), 1.0)}
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold"
+                        >
+                          <Icon name="play" className="w-3.5 h-3.5" /> 1.0x Normal
+                        </button>
+                        {showEnglish && (
+                          <button
+                            onClick={() => setShowStoryTranslation((s) => !s)}
+                            className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                          >
+                            {showStoryTranslation ? "Übersetzung ausblenden" : "Übersetzung anzeigen"}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4 pt-2">
+                      {READING_STORY_DAY_2.paragraphs.map((p) => (
+                        <div key={p.id} className="p-4 rounded-xl bg-slate-50/80 border border-slate-100 space-y-2">
+                          <p className="text-sm sm:text-[15px] text-slate-900 leading-8">
+                            {renderHoverText(p.de, p.en)}
+                          </p>
+                          {showEnglish && showStoryTranslation && (
+                            <p className="text-xs text-slate-500 italic border-t border-slate-200/70 pt-2">{p.en}</p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <h3 className="text-base font-bold text-slate-900">Leseverständnis-Fragen</h3>
+                    {READING_STORY_DAY_2.questions.map((q, idx) => {
+                      const chosen = readingAnswers[q.id];
+                      const isCorrect = chosen === q.answer;
+                      return (
+                        <div key={q.id} className="p-4 rounded-xl border border-slate-200 space-y-2">
+                          <div className="text-sm font-bold text-slate-900">{idx + 1}. {q.q}</div>
+                          <div className="space-y-1.5">
+                            {q.options.map((opt) => (
+                              <button
+                                key={opt}
+                                onClick={() => setReadingAnswers((prev) => ({ ...prev, [q.id]: opt }))}
+                                className={`w-full text-left px-3.5 py-2 rounded-lg border text-xs sm:text-sm transition ${
+                                  chosen === opt
+                                    ? isCorrect
+                                      ? "bg-emerald-50 border-emerald-400 text-emerald-950 font-semibold"
+                                      : "bg-rose-50 border-rose-400 text-rose-950"
+                                    : "bg-white border-slate-200 hover:bg-slate-50"
+                                }`}
+                              >
+                                {opt}
+                              </button>
+                            ))}
+                          </div>
+                          {chosen && (
+                            <div className={`text-xs font-semibold ${isCorrect ? "text-emerald-700" : "text-rose-700"}`}>
+                              {isCorrect ? "✓ Richtig!" : `Richtige Antwort: ${q.answer}`}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+              {/* TAB 4: SPEAKING & WRITING */}
+              {activeTab === "speaking" && (
+                <section className="space-y-5">
+                  <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div className="flex flex-wrap gap-2">
+                      {SPEAKING_PROMPTS_DAY_2.map((sp, i) => (
+                        <button
+                          key={sp.id}
+                          onClick={() => { setActivePromptIdx(i); setShowModelAnswer(false); setTranscript(""); }}
+                          className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                            activePromptIdx === i ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                          }`}
+                        >
+                          Impuls {i + 1} ({sp.level})
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <h2 className="text-lg font-extrabold text-slate-900">{currentPrompt.title}</h2>
+                      <p className="text-sm text-slate-800 leading-relaxed">{renderHoverText(currentPrompt.promptDe, currentPrompt.promptEn)}</p>
+                      {showEnglish && <p className="text-xs text-slate-500 italic">{currentPrompt.promptEn}</p>}
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-500">Hilfreiche Redemittel</div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {currentPrompt.redemittel.map((rm, idx) => (
+                          <div key={idx} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <div className="font-semibold text-slate-900">{renderHoverText(rm.de, rm.en)}</div>
+                            {showEnglish && <div className="text-slate-500 mt-0.5">{rm.en}</div>}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                      <button
+                        onClick={toggleSpeechRecognition}
+                        className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
+                          isRecording ? "bg-rose-600 text-white animate-pulse" : "bg-indigo-600 text-white hover:bg-indigo-700"
+                        }`}
+                      >
+                        <Icon name="mic" className="w-4 h-4" />
+                        <span>{isRecording ? "Aufnahme stoppen..." : "Laut sprechen (Mikrofon)"}</span>
+                      </button>
+                      <button
+                        onClick={() => speakGerman(currentPrompt.modelAnswer, 0.95)}
+                        className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold"
+                      >
+                        <Icon name="volume" className="w-4 h-4" /> Musterantwort hören
+                      </button>
+                      <button
+                        onClick={() => setShowModelAnswer((s) => !s)}
+                        className="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold hover:bg-slate-50"
+                      >
+                        {showModelAnswer ? "Musterantwort verbergen" : "Musterantwort zeigen"}
+                      </button>
+                    </div>
+
+                    {transcript && (
+                      <div className="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-200 text-xs sm:text-sm text-slate-900">
+                        <div className="text-[11px] font-bold text-indigo-700 mb-1">Erkannter Text:</div>
+                        {transcript}
+                      </div>
+                    )}
+
+                    {showModelAnswer && (
+                      <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-sm text-slate-900 leading-relaxed">
+                        <div className="text-xs font-bold text-emerald-800 mb-1">Musterantwort (Hover/Klick auf Wörter):</div>
+                        {renderHoverText(currentPrompt.modelAnswer)}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+                    <h3 className="text-base font-bold text-slate-900">Schreibaufgabe (80–120 Wörter)</h3>
+                    <p className="text-xs sm:text-sm text-slate-600">
+                      Schreibe über deinen typischen Tag mit Arbeit, Studium, Fristen oder Schichten. Nutze mindestens zwei Nebensätze (<em>weil, obwohl, damit, dass</em>).
+                    </p>
+                    <textarea
+                      rows={5}
+                      value={writingText}
+                      onChange={(e) => setWritingText(e.target.value)}
+                      placeholder="Heute Morgen musste ich mich beeilen, weil..."
+                      className="w-full p-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    />
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-slate-500">
+                        Wörter: <strong>{writingText.trim() ? writingText.trim().split(/\s+/).length : 0}</strong>
+                      </span>
+                      <button
+                        onClick={analyzeWriting}
+                        className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800"
+                      >
+                        Konnektoren &amp; Tageswörter prüfen
+                      </button>
+                    </div>
+
+                    {writingAnalysis && (
+                      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+                        <div><strong>Wortanzahl:</strong> {writingAnalysis.wordCount} Wörter</div>
+                        <div><strong>Verwendete Konnektoren:</strong> {writingAnalysis.foundConnectors.length ? writingAnalysis.foundConnectors.join(", ") : "Noch keine erkannt"}</div>
+                        <div><strong>Erkannte Tag-2-Wörter:</strong> {writingAnalysis.foundVocab.length ? writingAnalysis.foundVocab.join(", ") : "Noch keine erkannt"}</div>
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {/* TAB 5: CHECKLIST & POMODORO */}
+              {activeTab === "checklist" && (
+                <section className="space-y-5">
+                  <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                    <div className="flex items-center justify-between">
+                      <h2 className="text-lg font-bold text-slate-900">Tagesplan Tag 2</h2>
+                      <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">
+                        {completedTasksCount} / {routineTasks.length} erledigt
+                      </span>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      {routineTasks.map((t) => {
+                        const done = Boolean(tasksDone[t.id]);
+                        return (
+                          <label
+                            key={t.id}
+                            className={`flex items-center justify-between gap-3 p-3.5 rounded-xl border cursor-pointer transition ${
+                              done ? "bg-emerald-50/60 border-emerald-300" : "bg-white border-slate-200 hover:bg-slate-50"
+                            }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <input
+                                type="checkbox"
+                                checked={done}
+                                onChange={() => setTasksDone((prev) => ({ ...prev, [t.id]: !prev[t.id] }))}
+                                className="w-4 h-4 rounded text-indigo-600"
+                              />
+                              <span className={`text-sm font-medium ${done ? "line-through text-slate-500" : "text-slate-900"}`}>
+                                {t.label}
+                              </span>
+                            </div>
+                            <span className="text-xs font-semibold text-slate-500 whitespace-nowrap">{t.mins}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <h3 className="text-base font-bold text-slate-900">Fokus-Timer (25 Min.)</h3>
+                      <p className="text-xs text-slate-500">Konzentriert arbeiten ohne Ablenkung.</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="text-2xl font-extrabold font-mono text-indigo-700">{formatTimer(secondsLeft)}</span>
+                      <button
+                        onClick={() => setTimerRunning((r) => !r)}
+                        className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700"
+                      >
+                        {timerRunning ? "Pause" : "Start"}
+                      </button>
+                      <button
+                        onClick={() => { setTimerRunning(false); setSecondsLeft(25 * 60); }}
+                        className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                  </div>
+                </section>
+              )}
+            </main>
+
+            {/* RIGHT SIDEBAR: HOVER & CLICK WORD INSPECTOR */}
+            <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+              <div className="bg-white rounded-2xl border border-amber-300 p-5 shadow-sm space-y-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">
+                    Wort-Details (Hover &amp; Klick)
+                  </span>
+                  <button
+                    onClick={() => speakGerman(selectedWordInfo.word, 0.95)}
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800"
+                  >
+                    <Icon name="volume" className="w-3.5 h-3.5" /> Hören
+                  </button>
+                </div>
+
+                <div>
+                  <div className="text-2xl font-extrabold text-slate-900">{selectedWordInfo.word}</div>
+                  {showEnglish && (
+                    <div className="text-sm font-bold text-indigo-700 mt-0.5">{selectedWordInfo.en}</div>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 gap-2 text-xs">
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span className="font-bold text-slate-500 uppercase text-[10px] block">Grundform / Lemma</span>
+                    <span className="font-semibold text-slate-900">{selectedWordInfo.lemma}</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span className="font-bold text-slate-500 uppercase text-[10px] block">Wortart</span>
+                    <span className="font-semibold text-slate-900">{selectedWordInfo.pos}</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span className="font-bold text-slate-500 uppercase text-[10px] block">Kasus / Genus / Rektion</span>
+                    <span className="font-semibold text-slate-900">{selectedWordInfo.caseInfo}</span>
+                  </div>
+                  <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <span className="font-bold text-slate-500 uppercase text-[10px] block">Zeitform / Formen</span>
+                    <span className="font-semibold text-slate-900">{selectedWordInfo.tenseInfo}</span>
+                  </div>
+                </div>
+
+                <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-amber-900">Verwendung &amp; Regel</div>
+                  <p className="text-xs text-slate-800 leading-relaxed">{selectedWordInfo.usage}</p>
+                </div>
+
+                {selectedWordInfo.exampleDe && (
+                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Beispielsatz</div>
+                    <p className="text-xs font-semibold text-slate-900">{selectedWordInfo.exampleDe}</p>
+                    {showEnglish && selectedWordInfo.exampleEn && (
+                      <p className="text-xs text-slate-500 italic">{selectedWordInfo.exampleEn}</p>
+                    )}
+                  </div>
+                )}
+
+                <p className="text-[11px] text-slate-400">
+                  Tipp: Bewege den Mauszeiger über ein deutsches Wort oder klicke es an, um sofort Englisch, Kasus, Zeitform und Verwendung zu sehen.
+                </p>
+              </div>
+            </aside>
           </div>
-        `;
-      }).join('');
-
-      const ta = document.getElementById('writingTextarea');
-      ta.value = state.writingText;
-      updateWordCount(state.writingText);
-      applyEnglishVisibility();
+        </div>
+      );
     }
 
-    function toggleSpoken(id) {
-      const idx = state.spokenIds.indexOf(id);
-      if (idx >= 0) state.spokenIds.splice(idx, 1);
-      else state.spokenIds.push(id);
-      saveState();
-      renderOutput();
-    }
-
-    function updateWriting(val) {
-      state.writingText = val;
-      updateWordCount(val);
-      saveState();
-    }
-
-    function updateWordCount(val) {
-      const wc = val.trim() ? val.trim().split(/\s+/).length : 0;
-      document.getElementById('wordCountBadge').textContent = `${wc} Wörter`;
-    }
-
-    function insertChar(ch) {
-      const ta = document.getElementById('writingTextarea');
-      const start = ta.selectionStart ?? ta.value.length;
-      const end = ta.selectionEnd ?? ta.value.length;
-      ta.value = ta.value.slice(0, start) + ch + ta.value.slice(end);
-      ta.focus();
-      ta.selectionStart = ta.selectionEnd = start + ch.length;
-      updateWriting(ta.value);
-    }
-
-    function renderRoutine() {
-      document.getElementById('routineContainer').innerHTML = ROUTINE_BLOCKS.map(r => {
-        const done = state.routineIds.includes(r.id);
-        return `
-          <label class="flex items-start gap-3 p-3 rounded-xl border ${done ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-white'} cursor-pointer">
-            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleRoutine('${r.id}')" class="mt-1" />
-            <div>
-              <div class="text-xs sm:text-sm font-bold text-slate-900">${r.title} <span class="text-slate-500 font-normal">(${r.min} Min.)</span></div>
-              <div class="text-xs text-slate-600 mt-0.5">${r.desc}</div>
-            </div>
-          </label>
-        `;
-      }).join('');
-    }
-
-    function toggleRoutine(id) {
-      const idx = state.routineIds.indexOf(id);
-      if (idx >= 0) state.routineIds.splice(idx, 1);
-      else state.routineIds.push(id);
-      saveState();
-      renderRoutine();
-    }
-
-    // INITIAL RENDER
-    renderInspector();
-    renderVocab();
-    renderGrammar();
-    renderReading();
-    renderOutput();
-    renderRoutine();
-    updateProgressUI();
-    applyEnglishVisibility();
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
   </script>
 </body>
 </html>
