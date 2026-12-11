@@ -45,9 +45,7 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-200 selection:text-slate-900">
 
-  <!-- =====================================================================
-       TOP NAVIGATION BAR
-       ===================================================================== -->
+  <!-- TOP NAVIGATION BAR -->
   <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -63,15 +61,13 @@
               A2 → B2
             </span>
           </div>
-          <p class="text-xs text-slate-500" data-en="6-Month Intensive Program · Shared Study Hub">
+          <p class="text-xs text-slate-500">
             6-Monats-Intensivprogramm · Gemeinsamer Lern-Hub
           </p>
         </div>
       </div>
 
-      <!-- Navigation & Global Controls -->
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Prominent A1 Core Helper Link -->
         <a
           href="a1-helper.html"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-xs transition"
@@ -80,7 +76,6 @@
           <span>A1 Core Helper</span>
         </a>
 
-        <!-- Global English Translation ON/OFF Toggle -->
         <button
           id="toggle-english-btn"
           type="button"
@@ -91,7 +86,6 @@
           <span id="english-toggle-label">English: ON</span>
         </button>
 
-        <!-- Backup & Restore JSON -->
         <button
           id="export-progress-btn"
           type="button"
@@ -110,7 +104,7 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-    <!-- Status Banner (replaces browser alert/confirm) -->
+    <!-- Status Banner -->
     <div id="status-banner" class="hidden rounded-xl border px-4 py-3 text-sm font-medium flex flex-wrap items-center justify-between gap-3">
       <span id="status-banner-text"></span>
       <div class="flex items-center gap-2">
@@ -121,12 +115,9 @@
       </div>
     </div>
 
-    <!-- =====================================================================
-         GLOBAL PROGRESS DASHBOARD & TODAY'S FOCUS (DAY 1)
-         ===================================================================== -->
+    <!-- GLOBAL PROGRESS DASHBOARD & ACTIVE LESSONS -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-      <!-- Left 7 Columns: Progress & Metrics -->
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col justify-between">
         <div>
           <div class="flex flex-wrap items-start justify-between gap-3">
@@ -154,7 +145,6 @@
             </div>
           </div>
 
-          <!-- Mini Stat Pills -->
           <div class="mt-4 grid grid-cols-3 gap-2.5">
             <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3">
               <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -177,12 +167,11 @@
                 <span class="en-label">Ready Lessons</span>
                 <span class="de-only hidden">Bereite Tage</span>
               </div>
-              <div id="ready-kpi" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5 tabular-nums">1</div>
+              <div id="ready-kpi" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5 tabular-nums">2</div>
             </div>
           </div>
         </div>
 
-        <!-- Phase Breakdown Bar -->
         <div class="mt-5 pt-4 border-t border-slate-100">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-700 mb-2">
             <span>
@@ -204,13 +193,13 @@
         </div>
       </div>
 
-      <!-- Right 5 Columns: Active Day 1 Focus Card -->
+      <!-- Right 5 Columns: Active Lessons Launcher (Day 1 & Day 2) -->
       <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-400 text-slate-950">
-              <span class="en-label">Active Lesson · Day 1</span>
-              <span class="de-only hidden">Aktive Lektion · Tag 1</span>
+              <span class="en-label">Available Lessons · Days 1 &amp; 2</span>
+              <span class="de-only hidden">Verfügbare Lektionen · Tag 1 &amp; 2</span>
             </span>
             <span id="day1-live-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-300 border border-white/15 tabular-nums">
               Day 1: 0%
@@ -218,42 +207,37 @@
           </div>
 
           <h3 class="text-xl sm:text-2xl font-extrabold mt-3 tracking-tight">
-            Tag 1: Alltag und Vergangenheit
+            Tag 1 &amp; Tag 2 bereit
           </h3>
           <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
-            25 Vokabeln · Präteritum vs. Perfekt · Nebensätze (<em>weil, dass, wenn</em>) · Lesen &amp; Shadowing
+            Tag 1: Alltag &amp; Vergangenheit (<code>day-01.html</code>)<br/>
+            Tag 2: Arbeit, Studium &amp; Tagesablauf (<code>day-02.html</code>)
           </p>
           <p class="en-label text-xs text-amber-200/90 mt-1 italic">
-            Everyday life &amp; past tense: 25 words, Präteritum vs. Perfekt, subordinate clauses &amp; shadowing.
+            Both daily interactive HTML lessons are directly linked for everyone opening the hub.
           </p>
-
-          <div id="day1-live-detail" class="mt-3 text-xs text-slate-300 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
-            <span class="en-label">Reads live progress from <code>deutsch_w1d1_state_v1</code> when opened on the same origin.</span>
-            <span class="de-only hidden">Liest Live-Fortschritt aus <code>deutsch_w1d1_state_v1</code>.</span>
-          </div>
         </div>
 
         <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
           <a
-            href="day-01-alltag-und-vergangenheit.html"
+            href="day-01.html"
             class="flex-1 text-center py-2.5 px-4 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm transition"
           >
             <span class="en-label">Open Day 1 →</span>
             <span class="de-only hidden">Tag 1 öffnen →</span>
           </a>
           <a
-            href="a1-helper.html"
-            class="text-center py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-amber-300 font-semibold text-xs sm:text-sm border border-white/15 transition"
+            href="day-02.html"
+            class="flex-1 text-center py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition"
           >
-            📘 A1 Helper
+            <span class="en-label">Open Day 2 →</span>
+            <span class="de-only hidden">Tag 2 öffnen →</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         INTERACTIVE WORD-BY-WORD & GRAMMAR BREAKDOWN ANALYZER
-         ===================================================================== -->
+    <!-- INTERACTIVE WORD-BY-WORD & GRAMMAR BREAKDOWN ANALYZER -->
     <section aria-label="Word and Grammar Analyzer" class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <div>
@@ -273,11 +257,9 @@
           </h2>
         </div>
 
-        <!-- Sentence Selector Pills -->
         <div id="sentence-selector-pills" class="flex flex-wrap gap-1.5"></div>
       </div>
 
-      <!-- Interactive Clickable Sentence Tokens -->
       <div class="mt-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div id="sentence-tokens-row" class="flex flex-wrap items-center gap-2"></div>
@@ -294,7 +276,6 @@
 
         <p id="sentence-translation-line" class="en-label text-xs sm:text-sm text-slate-600 italic mb-4"></p>
 
-        <!-- Detailed Breakdown Grid for Selected Word -->
         <div id="word-inspector-card" class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/70">
             <div class="flex flex-wrap items-center gap-2.5">
@@ -343,9 +324,7 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         FILTER & SEARCH CONTROLS FOR 180-DAY CURRICULUM
-         ===================================================================== -->
+    <!-- FILTER & SEARCH CONTROLS FOR 180-DAY CURRICULUM -->
     <section aria-label="Curriculum Filters" class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-1.5">
@@ -373,7 +352,7 @@
           <input
             id="day-search-input"
             type="search"
-            placeholder="Search day or topic (e.g. Day 1, Alltag)..."
+            placeholder="Search day or topic (e.g. Day 1, Day 2)..."
             class="w-full sm:w-64 px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
           />
           <button
@@ -393,14 +372,11 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         180-DAY CURRICULUM GRID
-         ===================================================================== -->
+    <!-- 180-DAY CURRICULUM GRID -->
     <section id="days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
 
   </main>
 
-  <!-- Footer -->
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
     <span>180-Tage Deutsch-Programm (A2 → B2) · Study Hub</span>
     <button id="reset-hub-btn" type="button" class="text-rose-600 hover:underline font-medium cursor-pointer">
@@ -409,9 +385,7 @@
     </button>
   </footer>
 
-  <!-- =====================================================================
-       MODAL: EDIT DAY TITLE, LINK, STATUS & COMPLETION
-       ===================================================================== -->
+  <!-- MODAL: EDIT DAY TITLE, LINK, STATUS & COMPLETION -->
   <div id="edit-modal" class="fixed inset-0 bg-slate-900/55 hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true">
     <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-5 sm:p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -438,7 +412,7 @@
           <label for="modal-file-input" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
             HTML File Name or URL
           </label>
-          <input id="modal-file-input" type="text" placeholder="day-02.html" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono text-slate-900" />
+          <input id="modal-file-input" type="text" placeholder="day-03.html" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono text-slate-900" />
         </div>
 
         <label class="flex items-center gap-2.5 text-sm font-semibold text-slate-800 pt-1 cursor-pointer select-none">
@@ -459,9 +433,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // STORAGE KEYS & CURRICULUM DATA
-    // =========================================================================
     const HUB_STORAGE_KEY = 'deutsch_180_hub_v1';
     const DAY1_STORAGE_KEY = 'deutsch_w1d1_state_v1';
 
@@ -469,12 +440,12 @@
       1: {
         title: 'Alltag und Vergangenheit',
         en: 'Everyday life & past tense · 25 words, Präteritum vs. Perfekt & subordinate clauses',
-        file: 'day-01-alltag-und-vergangenheit.html'
+        file: 'day-01.html'
       },
       2: {
         title: 'Arbeit, Studium & Tagesablauf',
         en: 'Work, studies & daily routine · Modal verbs in past & purpose clauses',
-        file: ''
+        file: 'day-02.html'
       },
       3: {
         title: 'Wohnen, Stadt & Nachbarschaft',
@@ -530,7 +501,6 @@
       ]
     };
 
-    // Word-by-word grammatical breakdown sentences (every word explained with POS, lemma, case/gender, tense)
     const ANALYZER_SENTENCES = [
       {
         id: 's1',
@@ -615,882 +585,416 @@
             lemma: 'mein',
             posDe: 'Possessivartikel (1. Pers. Sg.)',
             posEn: 'Possessive determiner (my)',
-            caseDe: 'Nominativ Maskulin (kein Endungs-e)',
-            caseEn: 'Nominative Masculine (zero ending before masc./neut. nom.)',
-            tenseDe: 'Kein Tempus (Artikelwort)',
-            tenseEn: 'Determiner (no tense)',
-            noteDe: 'Bezieht sich auf „Wecker“ (maskulin, Nominativ).',
-            noteEn: 'Modifies „Wecker“ (masculine subject in Nominative).'
+            caseDe: 'Nominativ maskulin (Subjekt „der Wecker“)',
+            caseEn: 'Nominative masculine (subject „der Wecker“)',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: 'Maskulin im Nominativ hat keine Endung: „mein Wecker“.',
+            noteEn: 'Masculine nominative has no ending: „mein Wecker“.'
           },
           {
             word: 'Wecker',
             lemma: 'der Wecker',
-            posDe: 'Nomen (maskulin, Sg. = Pl.)',
-            posEn: 'Noun (masculine, alarm clock)',
-            caseDe: 'Nominativ (Subjekt des Nebensatzes)',
-            caseEn: 'Nominative (Subject of the „weil“ clause)',
+            posDe: 'Nomen (maskulin)',
+            posEn: 'Noun (masculine)',
+            caseDe: 'Nominativ maskulin (Subjekt des Nebensatzes)',
+            caseEn: 'Nominative masculine (subordinate clause subject)',
             tenseDe: 'Kein Tempus (Nomen)',
             tenseEn: 'Noun (no tense)',
-            noteDe: 'Wer oder was hat nicht geklingelt? -> „mein Wecker“ (Nominativ).',
-            noteEn: 'Answers „who/what didn’t ring?“ -> Nominative subject.'
+            noteDe: 'Plural: „die Wecker“.',
+            noteEn: 'Plural: „die Wecker“.'
           },
           {
             word: 'nicht',
             lemma: 'nicht',
-            posDe: 'Negationsadverb',
-            posEn: 'Negation adverb (not)',
-            caseDe: 'Unveränderlich (kein Kasus)',
-            caseEn: 'Invariable (no case)',
-            tenseDe: 'Negiert die Verbhandlung',
-            tenseEn: 'Negates the verb action',
-            noteDe: 'Steht im Nebensatz direkt vor dem finiten Verb bzw. der Verbgruppe.',
-            noteEn: 'Placed before the finite verb at the end of the subordinate clause.'
+            posDe: 'Negationspartikel',
+            posEn: 'Negation particle',
+            caseDe: 'Negiert das Verbgefüge („geklingelt hat“)',
+            caseEn: 'Negates the verb phrase („geklingelt hat“)',
+            tenseDe: 'Kein Tempus',
+            tenseEn: 'No tense',
+            noteDe: 'Steht vor dem Partizip II „geklingelt“.',
+            noteEn: 'Placed before the past participle „geklingelt“.'
           },
           {
             word: 'geklingelt',
             lemma: 'klingeln',
             posDe: 'Partizip II (schwaches Verb)',
-            posEn: 'Past participle (weak/regular verb)',
-            caseDe: 'Teil der Verbklammer am Nebensatzende',
-            caseEn: 'Participle inside clause-final verb cluster',
-            tenseDe: 'Perfekt (ge- + Stamm + -t)',
-            tenseEn: 'Perfekt participle (ge-klingel-t)',
-            noteDe: 'Regelmäßiges Verb: bildet das Partizip II mit „ge-...-t“.',
-            noteEn: 'Regular weak verb forming its participle with ge- and -t.'
+            posEn: 'Past participle (weak verb)',
+            caseDe: 'Vor dem finiten Hilfsverb am Satzende',
+            caseEn: 'Before the finite auxiliary at clause end',
+            tenseDe: 'Perfekt (ge- + klingel- + -t)',
+            tenseEn: 'Perfekt (ge- + klingel- + -t)',
+            noteDe: 'Regelmäßiges Verb: „klingelt · klingelte · hat geklingelt“.',
+            noteEn: 'Regular verb: „klingelt · klingelte · hat geklingelt“.'
           },
           {
             word: 'hat.',
             lemma: 'haben',
             posDe: 'Hilfsverb (3. Person Singular)',
             posEn: 'Auxiliary verb (3rd person singular)',
-            caseDe: 'Ganz am Ende des „weil“-Nebensatzes',
-            caseEn: 'Final word of the subordinate clause',
-            tenseDe: 'Präsens-Form im Perfekt',
-            tenseEn: 'Present-tense auxiliary in Perfekt',
-            noteDe: 'Im Nebensatz steht das konjugierte Verb („hat“) nach dem Partizip II.',
-            noteEn: 'In subordinate clauses, the finite auxiliary follows the past participle.'
-          }
-        ]
-      },
-      {
-        id: 's2',
-        labelDe: 'Satz 2 (Präteritum + Modalverb)',
-        labelEn: 'Sentence 2 (Präteritum + Modal)',
-        translationEn: 'Yesterday I had to hurry up because the train had a delay.',
-        tokens: [
-          {
-            word: 'Gestern',
-            lemma: 'gestern',
-            posDe: 'Temporaladverb',
-            posEn: 'Time adverb (yesterday)',
-            caseDe: 'Position 1 -> Inversion des Subjekts',
-            caseEn: 'Position 1 -> subject moves after verb',
-            tenseDe: 'Vergangenheitsbezug',
-            tenseEn: 'Past time reference',
-            noteDe: 'Wenn „Gestern“ auf Position 1 steht, folgt das Verb („musste“) auf Position 2.',
-            noteEn: 'Starting with „Gestern“ puts the verb in Position 2 and shifts „ich“ to Position 3.'
-          },
-          {
-            word: 'musste',
-            lemma: 'müssen',
-            posDe: 'Modalverb (konjugiert, 1. Pers. Sg.)',
-            posEn: 'Modal verb (conjugated, 1st sg.)',
-            caseDe: 'Position 2 (finites Verb)',
-            caseEn: 'Position 2 (finite verb)',
-            tenseDe: 'Präteritum (ohne Umlaut „ü“)',
-            tenseEn: 'Präteritum / simple past (umlaut „ü“ drops to „u“)',
-            noteDe: 'Modalverben im Präteritum haben keinen Umlaut: ich musste, du musstest, er musste.',
-            noteEn: 'Modal verbs drop their umlaut in Präteritum: ich musste.'
-          },
-          {
-            word: 'ich',
-            lemma: 'ich',
-            posDe: 'Personalpronomen (1. Pers. Sg.)',
-            posEn: 'Personal pronoun (1st sg.)',
-            caseDe: 'Nominativ (Subjekt)',
-            caseEn: 'Nominative (Subject)',
-            tenseDe: 'Kein Tempus',
-            tenseEn: 'No tense',
-            noteDe: 'Subjekt direkt nach dem finiten Verb auf Position 2.',
-            noteEn: 'Subject placed immediately after the finite verb.'
-          },
-          {
-            word: 'mich',
-            lemma: 'sich',
-            posDe: 'Reflexivpronomen (1. Pers. Sg.)',
-            posEn: 'Reflexive pronoun (myself)',
-            caseDe: 'Akkusativ (bei „sich beeilen“)',
-            caseEn: 'Accusative (required by reflexive „sich beeilen“)',
-            tenseDe: 'Kein Tempus',
-            tenseEn: 'No tense',
-            noteDe: '„sich beeilen“ verlangt das Reflexivpronomen im Akkusativ („mich“).',
-            noteEn: '„sich beeilen“ takes an Accusative reflexive pronoun („mich“).'
-          },
-          {
-            word: 'beeilen,',
-            lemma: 'beeilen',
-            posDe: 'Infinitiv (untrennbar mit be-)',
-            posEn: 'Infinitive (inseparable prefix be-)',
-            caseDe: 'Infinitiv-Ergänzung zum Modalverb',
-            caseEn: 'Infinitive complement of modal „musste“',
-            tenseDe: 'Infinitiv (Tempus trägt „musste“)',
-            tenseEn: 'Infinitive form (tense is carried by „musste“)',
-            noteDe: 'Steht am Ende des Hauptsatzes als Infinitiv.',
-            noteEn: 'Rests at the end of the main clause as an infinitive.'
-          },
-          {
-            word: 'weil',
-            lemma: 'weil',
-            posDe: 'Subjunktion',
-            posEn: 'Subordinating conjunction (because)',
-            caseDe: 'Nebensatz-Einleitung',
-            caseEn: 'Introduces subordinate clause',
-            tenseDe: 'Verb ans Ende',
-            tenseEn: 'Sends finite verb to clause end',
-            noteDe: 'Leitet den Grund ein.',
-            noteEn: 'Introduces the reason clause.'
-          },
-          {
-            word: 'der',
-            lemma: 'der',
-            posDe: 'Bestimmter Artikel',
-            posEn: 'Definite article (the)',
-            caseDe: 'Nominativ Maskulin Singular',
-            caseEn: 'Nominative Masculine Singular',
-            tenseDe: 'Kein Tempus',
-            tenseEn: 'No tense',
-            noteDe: 'Markiert „Zug“ als maskulines Subjekt im Nominativ.',
-            noteEn: 'Marks „Zug“ as masculine Nominative subject.'
-          },
-          {
-            word: 'Zug',
-            lemma: 'der Zug',
-            posDe: 'Nomen (maskulin)',
-            posEn: 'Noun (masculine, train)',
-            caseDe: 'Nominativ (Subjekt)',
-            caseEn: 'Nominative (Subject)',
-            tenseDe: 'Kein Tempus',
-            tenseEn: 'No tense',
-            noteDe: 'Subjekt des Nebensatzes.',
-            noteEn: 'Subject of the subordinate clause.'
-          },
-          {
-            word: 'Verspätung',
-            lemma: 'die Verspätung',
-            posDe: 'Nomen (feminin)',
-            posEn: 'Noun (feminine, delay)',
-            caseDe: 'Akkusativobjekt zu „hatte“ (die -> die)',
-            caseEn: 'Accusative direct object of „hatte“',
-            tenseDe: 'Kein Tempus',
-            tenseEn: 'No tense',
-            noteDe: '„Verspätung haben“ ist eine feste Wendung mit Akkusativobjekt.',
-            noteEn: '„Verspätung haben“ (to be delayed) takes an Accusative object.'
-          },
-          {
-            word: 'hatte.',
-            lemma: 'haben',
-            posDe: 'Vollverb (konjugiert, 3. Pers. Sg.)',
-            posEn: 'Main verb (conjugated, 3rd sg.)',
-            caseDe: 'Am Ende des „weil“-Satzes',
-            caseEn: 'At the end of the subordinate clause',
-            tenseDe: 'Präteritum (im Alltag bei „haben“ häufig)',
-            tenseEn: 'Präteritum / simple past (very common for „haben“)',
-            noteDe: '„haben“ und „sein“ stehen im gesprochenen Deutsch oft im Präteritum.',
-            noteEn: '„haben“ and „sein“ are frequently used in Präteritum even in speech.'
-          }
-        ]
-      },
-      {
-        id: 's3',
-        labelDe: 'Satz 3 (Dativ + dass-Satz)',
-        labelEn: 'Sentence 3 (Dative + dass-clause)',
-        translationEn: 'I am glad that you let me know right away.',
-        tokens: [
-          {
-            word: 'Ich',
-            lemma: 'ich',
-            posDe: 'Personalpronomen (1. Pers. Sg.)',
-            posEn: 'Personal pronoun (I)',
-            caseDe: 'Nominativ (Subjekt)',
-            caseEn: 'Nominative (Subject)',
-            tenseDe: 'Kein Tempus',
-            tenseEn: 'No tense',
-            noteDe: 'Subjekt auf Position 1.',
-            noteEn: 'Subject in Position 1.'
-          },
-          {
-            word: 'bin',
-            lemma: 'sein',
-            posDe: 'Kopulaverb (1. Pers. Sg.)',
-            posEn: 'Copula verb (am)',
-            caseDe: 'Position 2 (finites Verb)',
-            caseEn: 'Position 2 (finite verb)',
-            tenseDe: 'Präsens (aktuelles Gefühl)',
-            tenseEn: 'Present tense (current feeling)',
-            noteDe: 'Verbindet das Subjekt mit dem Adjektiv „froh“.',
-            noteEn: 'Links subject with adjective „froh“.'
-          },
-          {
-            word: 'froh,',
-            lemma: 'froh',
-            posDe: 'Adjektiv (prädikativ)',
-            posEn: 'Adjective (glad / relieved)',
-            caseDe: 'Unveränderlich (nach „sein“)',
-            caseEn: 'Uninflected predicate adjective',
-            tenseDe: 'Kein Tempus',
-            tenseEn: 'No tense',
-            noteDe: 'Prädikative Adjektive nach „sein“ bekommen keine Endung.',
-            noteEn: 'Predicate adjectives after „sein“ take no ending.'
-          },
-          {
-            word: 'dass',
-            lemma: 'dass',
-            posDe: 'Subjunktion',
-            posEn: 'Subordinating conjunction (that)',
-            caseDe: 'Leitet Inhaltssatz ein (Verb ans Ende)',
-            caseEn: 'Introduces content clause (verb goes to end)',
-            tenseDe: 'Steuert Satzbau',
-            tenseEn: 'Governs clause word order',
-            noteDe: 'Nach „ich bin froh“ folgt ein „dass“-Satz mit Verb am Ende.',
-            noteEn: 'Follows „ich bin froh“ and sends the finite verb to the end.'
-          },
-          {
-            word: 'du',
-            lemma: 'du',
-            posDe: 'Personalpronomen (2. Pers. Sg.)',
-            posEn: 'Personal pronoun (you, informal)',
-            caseDe: 'Nominativ (Subjekt im „dass“-Satz)',
-            caseEn: 'Nominative (Subject of „dass“ clause)',
-            tenseDe: 'Kein Tempus',
-            tenseEn: 'No tense',
-            noteDe: 'Subjekt im Nebensatz.',
-            noteEn: 'Subject inside the subordinate clause.'
-          },
-          {
-            word: 'mir',
-            lemma: 'ich',
-            posDe: 'Personalpronomen (1. Pers. Sg.)',
-            posEn: 'Personal pronoun (to me)',
-            caseDe: 'Dativ (Empfänger bei „Bescheid geben“)',
-            caseEn: 'Dative (recipient: „jemandem Bescheid geben“)',
-            tenseDe: 'Kein Tempus',
-            tenseEn: 'No tense',
-            noteDe: 'Wem hast du Bescheid gegeben? -> „mir“ (Dativ von „ich“).',
-            noteEn: 'Answers „to whom?“ -> Dative form of „ich“ is „mir“.'
-          },
-          {
-            word: 'Bescheid',
-            lemma: 'der Bescheid',
-            posDe: 'Nomen (maskulin, hier ohne Artikel)',
-            posEn: 'Noun (notice / word)',
-            caseDe: 'Akkusativobjekt in fester Wendung',
-            caseEn: 'Accusative inside fixed idiom „Bescheid geben“',
-            tenseDe: 'Kein Tempus',
-            tenseEn: 'No tense',
-            noteDe: 'Feste Wendung: „jemandem Bescheid geben“ = someone let know.',
-            noteEn: 'Fixed expression meaning „to let someone know“.'
-          },
-          {
-            word: 'gegeben',
-            lemma: 'geben',
-            posDe: 'Partizip II (starkes Verb)',
-            posEn: 'Past participle (strong verb)',
-            caseDe: 'Vor dem Hilfsverb am Satzende',
-            caseEn: 'Precedes auxiliary at end of clause',
-            tenseDe: 'Perfekt (ge-geb-en)',
-            tenseEn: 'Perfekt participle (ge-geb-en)',
-            noteDe: 'Starkes Verb: „geben -> gab -> gegeben“.',
-            noteEn: 'Strong verb: „geben -> gab -> gegeben“.'
-          },
-          {
-            word: 'hast.',
-            lemma: 'haben',
-            posDe: 'Hilfsverb (2. Pers. Sg.)',
-            posEn: 'Auxiliary verb (2nd sg.)',
-            caseDe: 'Am Ende des „dass“-Satzes',
-            caseEn: 'Final word of the subordinate clause',
-            tenseDe: 'Präsens-Form im Perfekt',
-            tenseEn: 'Present-tense auxiliary in Perfekt',
-            noteDe: 'Konjugiert für „du“ und steht ganz am Ende des Nebensatzes.',
-            noteEn: 'Conjugated for „du“ at the very end of the clause.'
+            caseDe: 'Verb-Endstellung im Nebensatz',
+            caseEn: 'Verb-final position in subordinate clause',
+            tenseDe: 'Präsens-Hilfsverb (schließt das Perfekt ab)',
+            tenseEn: 'Present auxiliary (completes the Perfekt)',
+            noteDe: 'Steht wegen „weil“ ganz am Ende des Nebensatzes.',
+            noteEn: 'Sits at the very end of the subordinate clause because of „weil“.'
           }
         ]
       }
     ];
 
-    // =========================================================================
-    // STATE MANAGEMENT (PERSISTED IN LOCALSTORAGE)
-    // =========================================================================
-    function getDefaultHubState() {
-      return {
-        showEnglish: true,
-        filter: 'ALL',
-        search: '',
-        activeSentenceId: 's1',
-        activeTokenIdx: 0,
-        days: {} // { [dayNum]: { title, en, file, done } }
-      };
-    }
-
-    function loadHubState() {
+    let hubState = (() => {
       try {
-        const raw = localStorage.getItem(HUB_STORAGE_KEY);
-        if (!raw) return getDefaultHubState();
-        const parsed = JSON.parse(raw);
+        const parsed = JSON.parse(localStorage.getItem(HUB_STORAGE_KEY) || '{}');
         return {
-          ...getDefaultHubState(),
-          ...parsed,
-          showEnglish: parsed.showEnglish !== undefined ? Boolean(parsed.showEnglish) : true,
-          days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {}
+          days: parsed.days && typeof parsed.days === 'object' ? parsed.days : {},
+          showEnglish: parsed.showEnglish !== undefined ? Boolean(parsed.showEnglish) : true
         };
       } catch {
-        return getDefaultHubState();
+        return { days: {}, showEnglish: true };
       }
-    }
+    })();
 
-    let state = loadHubState();
-    let editingDayNum = null;
-    let confirmResetPending = false;
+    let activeFilter = 'ALL';
+    let searchQuery = '';
+    let editingDayNumber = null;
+    let activeSentenceId = ANALYZER_SENTENCES[0].id;
+    let activeTokenIndex = 0;
 
     function saveHubState() {
+      localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(hubState));
+    }
+
+    function showBanner(msg, type = 'info', actionsHtml = '') {
+      const banner = document.getElementById('status-banner');
+      const text = document.getElementById('status-banner-text');
+      const actions = document.getElementById('status-banner-actions');
+      const styles = {
+        info: 'bg-sky-50 border-sky-200 text-sky-900',
+        success: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+        warn: 'bg-amber-50 border-amber-200 text-amber-950',
+        error: 'bg-rose-50 border-rose-200 text-rose-900'
+      };
+      banner.className = `rounded-xl border px-4 py-3 text-sm font-medium flex flex-wrap items-center justify-between gap-3 ${styles[type] || styles.info}`;
+      text.textContent = msg;
+      actions.innerHTML = actionsHtml;
+      banner.classList.remove('hidden');
+    }
+
+    function getDay1Progress() {
       try {
-        localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.warn('Could not persist hub state:', err);
+        const raw = localStorage.getItem(DAY1_STORAGE_KEY);
+        if (!raw) return { pct: 0, detail: 'No Day 1 progress saved in this browser yet.' };
+        const s = JSON.parse(raw);
+        const vocabPct = ((s.knownIds?.length || 0) / 25) * 35;
+        const tasksPct = (Object.values(s.tasksDone || {}).filter(Boolean).length / 5) * 35;
+        const pct = Math.min(100, Math.round(vocabPct + tasksPct));
+        return { pct, detail: `Day 1 browser progress: ${pct}%` };
+      } catch {
+        return { pct: 0, detail: 'Day 1 progress unavailable.' };
       }
     }
 
     function getDayInfo(dayNum) {
-      const saved = state.days[dayNum] || {};
-      const def = DEFAULT_DAYS[dayNum];
       const phase = dayNum <= 60 ? 1 : dayNum <= 120 ? 2 : 3;
-      const week = Math.min(26, Math.ceil(dayNum / 7));
-      const phaseList = PHASE_TOPICS[phase];
-      const fallbackTopic = phaseList[(dayNum - 1) % phaseList.length];
-
+      const week = Math.ceil(dayNum / 7);
+      const topicObj = PHASE_TOPICS[phase][(week - 1) % PHASE_TOPICS[phase].length];
+      const def = DEFAULT_DAYS[dayNum] || {
+        title: topicObj.de,
+        en: topicObj.en,
+        file: ''
+      };
+      const ov = hubState.days[dayNum] || {};
       return {
         day: dayNum,
         week,
         phase,
-        title: saved.title !== undefined && saved.title !== ''
-          ? saved.title
-          : (def ? def.title : `Tag ${dayNum} · ${fallbackTopic.de}`),
-        en: saved.en !== undefined && saved.en !== ''
-          ? saved.en
-          : (def ? def.en : fallbackTopic.en),
-        file: saved.file !== undefined ? saved.file : (def ? def.file : ''),
-        done: Boolean(saved.done)
+        title: ov.title !== undefined && ov.title !== '' ? ov.title : def.title,
+        en: ov.en !== undefined && ov.en !== '' ? ov.en : def.en,
+        file: ov.file !== undefined ? ov.file : def.file,
+        done: Boolean(ov.done)
       };
     }
 
-    function getDay1ProgressPct() {
-      try {
-        const raw = localStorage.getItem(DAY1_STORAGE_KEY);
-        if (!raw) return 0;
-        const d = JSON.parse(raw);
-        const vocabPct = ((d.learnedVocabIds?.length || 0) / 25) * 30;
-        const correctGram = Object.values(d.grammarAnswers || {}).filter(x => x && x.correct).length;
-        const gramPct = (correctGram / 18) * 30;
-        const readPct = d.storyQuizSubmitted ? 15 : 0;
-        const words = (d.writingDraft || '').trim() ? (d.writingDraft || '').trim().split(/\s+/).length : 0;
-        const writePct = Math.min(15, (words / 60) * 15);
-        const speakPct = (Math.min(3, d.spokenPromptIds?.length || 0) / 3) * 10;
-        return Math.min(100, Math.round(vocabPct + gramPct + readPct + writePct + speakPct));
-      } catch {
-        return 0;
-      }
+    function applyEnglishMode() {
+      const on = hubState.showEnglish;
+      document.querySelectorAll('.en-label').forEach(el => el.classList.toggle('hidden', !on));
+      document.querySelectorAll('.de-only').forEach(el => el.classList.toggle('hidden', on));
+      document.getElementById('toggle-english-btn').setAttribute('aria-pressed', String(on));
+      document.getElementById('english-toggle-label').textContent = on ? 'English: ON' : 'English: OFF';
+      document.getElementById('english-toggle-dot').className = `w-2 h-2 rounded-full ${on ? 'bg-emerald-500' : 'bg-slate-400'}`;
     }
 
-    function computeBestStreak(doneDayNumbers) {
-      if (!doneDayNumbers.length) return 0;
-      const sorted = [...doneDayNumbers].sort((a, b) => a - b);
-      let best = 1;
-      let run = 1;
-      for (let i = 1; i < sorted.length; i++) {
-        if (sorted[i] === sorted[i - 1] + 1) {
-          run++;
-          if (run > best) best = run;
-        } else {
-          run = 1;
-        }
-      }
-      return best;
-    }
-
-    // =========================================================================
-    // AUDIO SYNTHESIS (GERMAN TTS) & NON-BLOCKING BANNER
-    // =========================================================================
-    function speakGerman(text, rate = 0.92) {
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'de-DE';
-      utterance.rate = rate;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function showBanner(msg, { tone = 'info', onConfirm = null } = {}) {
-      const banner = document.getElementById('status-banner');
-      const textEl = document.getElementById('status-banner-text');
-      const actionsEl = document.getElementById('status-banner-actions');
-      const tones = {
-        info: 'bg-sky-50 border-sky-200 text-sky-950',
-        success: 'bg-emerald-50 border-emerald-200 text-emerald-950',
-        warning: 'bg-amber-50 border-amber-200 text-amber-950'
-      };
-      banner.className = `rounded-xl border px-4 py-3 text-sm font-medium flex flex-wrap items-center justify-between gap-3 ${tones[tone] || tones.info}`;
-      textEl.textContent = msg;
-      actionsEl.innerHTML = '';
-
-      if (onConfirm) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer';
-        btn.textContent = state.showEnglish ? 'Confirm Reset' : 'Bestätigen';
-        btn.addEventListener('click', () => {
-          confirmResetPending = false;
-          banner.classList.add('hidden');
-          onConfirm();
-        });
-        actionsEl.appendChild(btn);
-      }
-
-      banner.classList.remove('hidden');
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // =========================================================================
-    // RENDER FUNCTIONS
-    // =========================================================================
-    function applyEnglishVisibility() {
-      const show = state.showEnglish;
-      document.querySelectorAll('.en-label').forEach(el => {
-        el.classList.toggle('hidden', !show);
-      });
-      document.querySelectorAll('.de-only').forEach(el => {
-        el.classList.toggle('hidden', show);
-      });
-
-      const btn = document.getElementById('toggle-english-btn');
-      const dot = document.getElementById('english-toggle-dot');
-      const label = document.getElementById('english-toggle-label');
-      const searchInput = document.getElementById('day-search-input');
-
-      btn.setAttribute('aria-pressed', String(show));
-      dot.className = show ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-slate-400';
-      label.textContent = show ? 'English: ON' : 'English: OFF';
-      searchInput.placeholder = show
-        ? 'Search day or topic (e.g. Day 1, Alltag)...'
-        : 'Tag oder Thema suchen (z. B. Tag 1, Alltag)...';
-    }
-
-    function renderDashboard() {
-      const day1Pct = getDay1ProgressPct();
-      document.getElementById('day1-live-badge').textContent = `Day 1: ${day1Pct}%`;
-
-      let doneList = [];
-      let p1 = 0, p2 = 0, p3 = 0, readyCount = 0;
-
-      for (let d = 1; d <= 180; d++) {
-        const info = getDayInfo(d);
-        if (d === 1 && day1Pct >= 80 && !info.done && !state.days[1]) {
-          // Non-mutating display hint; user can check box to save explicitly
-        }
-        if (info.done) {
-          doneList.push(d);
-          if (d <= 60) p1++;
-          else if (d <= 120) p2++;
-          else p3++;
-        }
-        if (info.file) readyCount++;
-      }
-
-      const totalDone = doneList.length;
-      const pct = Math.round((totalDone / 180) * 100);
-      const streak = computeBestStreak(doneList);
-
-      document.getElementById('completed-days-kpi').textContent = `${totalDone} / 180`;
-      document.getElementById('percent-kpi').textContent = `${pct}%`;
-      document.getElementById('streak-kpi').textContent = `${streak}d`;
-      document.getElementById('ready-kpi').textContent = String(readyCount);
-
-      document.getElementById('phase1-bar').style.width = `${(p1 / 180) * 100}%`;
-      document.getElementById('phase2-bar').style.width = `${(p2 / 180) * 100}%`;
-      document.getElementById('phase3-bar').style.width = `${(p3 / 180) * 100}%`;
-      document.getElementById('phase-counts-label').textContent = `P1: ${p1}/60 · P2: ${p2}/60 · P3: ${p3}/60`;
-    }
-
-    function renderWordAnalyzer() {
-      const pillsContainer = document.getElementById('sentence-selector-pills');
-      pillsContainer.innerHTML = ANALYZER_SENTENCES.map(s => {
-        const active = s.id === state.activeSentenceId;
-        const text = state.showEnglish ? s.labelEn : s.labelDe;
-        return `
-          <button
-            type="button"
-            data-sentence-id="${s.id}"
-            class="sentence-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
-              active
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-            }"
-          >
-            ${escapeHtml(text)}
-          </button>
-        `;
+    function renderAnalyzer() {
+      const pillsEl = document.getElementById('sentence-selector-pills');
+      pillsEl.innerHTML = ANALYZER_SENTENCES.map(s => {
+        const active = s.id === activeSentenceId;
+        return `<button type="button" data-sid="${s.id}" class="sentence-pill px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${active ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${hubState.showEnglish ? s.labelEn : s.labelDe}</button>`;
       }).join('');
 
-      const sentence = ANALYZER_SENTENCES.find(s => s.id === state.activeSentenceId) || ANALYZER_SENTENCES[0];
-      const safeTokenIdx = Math.min(state.activeTokenIdx || 0, sentence.tokens.length - 1);
+      pillsEl.querySelectorAll('.sentence-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSentenceId = btn.dataset.sid;
+          activeTokenIndex = 0;
+          renderAnalyzer();
+        });
+      });
 
+      const sentence = ANALYZER_SENTENCES.find(s => s.id === activeSentenceId) || ANALYZER_SENTENCES[0];
       const tokensRow = document.getElementById('sentence-tokens-row');
-      tokensRow.innerHTML = sentence.tokens.map((t, idx) => {
-        const selected = idx === safeTokenIdx;
-        return `
-          <button
-            type="button"
-            data-token-idx="${idx}"
-            class="token-chip px-3 py-1.5 rounded-xl text-sm font-bold border transition cursor-pointer ${
-              selected
-                ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-xs'
-                : 'bg-slate-50 text-slate-900 border-slate-200 hover:border-slate-400 hover:bg-white'
-            }"
-          >
-            ${escapeHtml(t.word)}
-          </button>
-        `;
+      tokensRow.innerHTML = sentence.tokens.map((tok, idx) => {
+        const selected = idx === activeTokenIndex;
+        return `<button type="button" data-tidx="${idx}" class="token-chip px-3 py-1.5 rounded-xl border text-sm font-bold cursor-pointer ${selected ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-xs' : 'bg-white text-slate-900 border-slate-300 hover:border-amber-400'}">${tok.word}</button>`;
       }).join('');
-
-      const transLine = document.getElementById('sentence-translation-line');
-      transLine.textContent = `English: “${sentence.translationEn}”`;
-
-      const tok = sentence.tokens[safeTokenIdx];
-      document.getElementById('inspected-word-title').textContent = tok.word;
-      document.getElementById('inspected-pos-badge').textContent = state.showEnglish ? tok.posEn : tok.posDe;
-      document.getElementById('inspected-lemma-badge').textContent = `Lemma: ${tok.lemma}`;
-
-      document.getElementById('inspected-case-text').textContent = tok.caseDe;
-      document.getElementById('inspected-case-en').textContent = tok.caseEn;
-
-      document.getElementById('inspected-tense-text').textContent = tok.tenseDe;
-      document.getElementById('inspected-tense-en').textContent = tok.tenseEn;
-
-      document.getElementById('inspected-note-de').textContent = tok.noteDe;
-      document.getElementById('inspected-note-en').textContent = tok.noteEn;
-
-      // Bind pill & token clicks
-      pillsContainer.querySelectorAll('.sentence-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.activeSentenceId = btn.dataset.sentenceId;
-          state.activeTokenIdx = 0;
-          saveHubState();
-          renderWordAnalyzer();
-          applyEnglishVisibility();
-        });
-      });
 
       tokensRow.querySelectorAll('.token-chip').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.activeTokenIdx = Number(btn.dataset.tokenIdx);
-          saveHubState();
-          renderWordAnalyzer();
-          applyEnglishVisibility();
+          activeTokenIndex = Number(btn.dataset.tidx);
+          renderAnalyzer();
         });
       });
 
-      document.getElementById('speak-sentence-btn').onclick = () => {
-        const fullText = sentence.tokens.map(x => x.word).join(' ');
-        speakGerman(fullText, 0.9);
-      };
+      const trLine = document.getElementById('sentence-translation-line');
+      trLine.textContent = `“${sentence.translationEn}”`;
+      trLine.classList.toggle('hidden', !hubState.showEnglish);
 
-      document.getElementById('speak-word-btn').onclick = () => {
-        speakGerman(tok.lemma || tok.word, 0.88);
-      };
+      const tok = sentence.tokens[activeTokenIndex] || sentence.tokens[0];
+      document.getElementById('inspected-word-title').textContent = tok.word;
+      document.getElementById('inspected-pos-badge').textContent = hubState.showEnglish ? tok.posEn : tok.posDe;
+      document.getElementById('inspected-lemma-badge').textContent = `Lemma: ${tok.lemma}`;
+      document.getElementById('inspected-case-text').textContent = tok.caseDe;
+      document.getElementById('inspected-case-en').textContent = tok.caseEn;
+      document.getElementById('inspected-tense-text').textContent = tok.tenseDe;
+      document.getElementById('inspected-tense-en').textContent = tok.tenseEn;
+      document.getElementById('inspected-note-de').textContent = tok.noteDe;
+      document.getElementById('inspected-note-en').textContent = tok.noteEn;
+
+      document.getElementById('speak-sentence-btn').onclick = () => speakGerman(sentence.tokens.map(t => t.word).join(' '));
+      document.getElementById('speak-word-btn').onclick = () => speakGerman(tok.word.replace(/[.,!?;:]/g, ''));
+      applyEnglishMode();
     }
 
-    function renderFilterChips() {
-      document.querySelectorAll('.filter-chip').forEach(btn => {
-        const active = btn.dataset.filter === state.filter;
-        btn.className = active
-          ? 'filter-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white cursor-pointer'
-          : 'filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
-      });
+    function speakGerman(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
     }
 
-    function renderDaysGrid() {
-      renderFilterChips();
+    function renderGridAndStats() {
       const grid = document.getElementById('days-grid');
-      const q = (state.search || '').trim().toLowerCase();
-      const day1Pct = getDay1ProgressPct();
-      const cards = [];
+      const d1 = getDay1Progress();
+      document.getElementById('day1-live-badge').textContent = `Day 1: ${d1.pct}%`;
+      document.getElementById('day1-live-detail').innerHTML = `<span class="en-label">${d1.detail}</span><span class="de-only hidden">${d1.detail}</span>`;
+
+      let totalDone = 0;
+      let readyCount = 0;
+      let p1Done = 0, p2Done = 0, p3Done = 0;
+      const cardsHtml = [];
 
       for (let i = 1; i <= 180; i++) {
-        const d = getDayInfo(i);
+        const info = getDayInfo(i);
+        if (info.done) {
+          totalDone++;
+          if (info.phase === 1) p1Done++;
+          else if (info.phase === 2) p2Done++;
+          else p3Done++;
+        }
+        if (info.file) readyCount++;
 
-        if (state.filter === 'READY' && !d.file) continue;
-        if (state.filter === 'DONE' && !d.done) continue;
-        if (state.filter === 'P1' && i > 60) continue;
-        if (state.filter === 'P2' && (i < 61 || i > 120)) continue;
-        if (state.filter === 'P3' && i < 121) continue;
+        if (activeFilter === 'READY' && !info.file) continue;
+        if (activeFilter === 'DONE' && !info.done) continue;
+        if (activeFilter === 'P1' && info.phase !== 1) continue;
+        if (activeFilter === 'P2' && info.phase !== 2) continue;
+        if (activeFilter === 'P3' && info.phase !== 3) continue;
 
-        if (q) {
-          const matchesDay = `day ${i}`.includes(q) || `tag ${i}`.includes(q) || String(i) === q;
-          const matchesText = d.title.toLowerCase().includes(q) || d.en.toLowerCase().includes(q);
-          if (!matchesDay && !matchesText) continue;
+        const q = searchQuery.trim().toLowerCase();
+        if (q && !`day ${i}`.includes(q) && !`tag ${i}`.includes(q) && !info.title.toLowerCase().includes(q) && !info.en.toLowerCase().includes(q)) {
+          continue;
         }
 
-        const phaseTag = i <= 60 ? 'A2→B1' : i <= 120 ? 'B1' : 'B2';
-        const statusBadge = d.done
-          ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ ${state.showEnglish ? 'Done' : 'Fertig'}</span>`
-          : d.file
-            ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">${state.showEnglish ? 'Ready' : 'Bereit'}</span>`
-            : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">${state.showEnglish ? 'Planned' : 'Geplant'}</span>`;
+        const badge = info.done
+          ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">✓ Done</span>'
+          : info.file
+            ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Ready</span>'
+            : '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Planned</span>';
 
-        const actionBtn = d.file
-          ? `<a href="${escapeHtml(d.file)}" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">${state.showEnglish ? 'Open →' : 'Öffnen →'}</a>`
-          : `<button type="button" data-edit-day="${i}" class="open-edit-btn px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">${state.showEnglish ? 'Set Link' : 'Link setzen'}</button>`;
+        const linkBtn = info.file
+          ? `<a href="${info.file}" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">Open →</a>`
+          : `<button type="button" data-edit="${i}" class="edit-day-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">Link</button>`;
 
-        cards.push(`
-          <article class="day-card bg-white rounded-2xl border ${d.done ? 'border-emerald-300' : 'border-slate-200/90'} p-4 shadow-xs flex flex-col justify-between gap-3">
+        cardsHtml.push(`
+          <article class="day-card bg-white rounded-2xl border ${info.done ? 'border-emerald-300' : 'border-slate-200/90'} p-4 shadow-xs flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-extrabold tracking-wider text-slate-500 uppercase">
-                  Day ${i} · W${d.week} (${phaseTag})
-                </span>
-                ${statusBadge}
+                <span class="text-xs font-bold text-slate-500">DAY ${i} · WK ${info.week}</span>
+                ${badge}
               </div>
-              <h3 class="font-bold text-slate-900 mt-1.5 text-sm sm:text-base leading-snug">
-                ${escapeHtml(d.title)}
-              </h3>
-              <p class="en-label text-xs text-slate-500 mt-1 leading-relaxed">
-                ${escapeHtml(d.en)}
-              </p>
-              ${i === 1 ? `<div class="mt-2 inline-block text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">Day 1 App: ${day1Pct}%</div>` : ''}
+              <h3 class="font-bold text-slate-900 mt-1.5 text-sm sm:text-base">${info.title}</h3>
+              <p class="en-label text-xs text-slate-500 mt-0.5">${info.en}</p>
             </div>
-
             <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
               <div class="flex items-center gap-3">
-                <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    data-check-day="${i}"
-                    ${d.done ? 'checked' : ''}
-                    class="day-check w-4 h-4 rounded accent-emerald-600 cursor-pointer"
-                  />
-                  <span>${state.showEnglish ? 'Done' : 'Erledigt'}</span>
-                </label>
-                <button
-                  type="button"
-                  data-edit-day="${i}"
-                  class="open-edit-btn text-xs font-medium text-slate-400 hover:text-slate-800 underline cursor-pointer"
-                >
-                  ${state.showEnglish ? 'Edit' : 'Bearbeiten'}
+                <button type="button" data-toggle="${i}" class="toggle-done-btn text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+                  ${info.done ? '☑ Done' : '☐ Mark'}
+                </button>
+                <button type="button" data-edit="${i}" class="edit-day-btn text-xs text-slate-400 hover:text-slate-700 cursor-pointer">
+                  Edit
                 </button>
               </div>
-              ${actionBtn}
+              ${linkBtn}
             </div>
           </article>
         `);
       }
 
-      document.getElementById('visible-results-count').textContent =
-        state.showEnglish
-          ? `Showing ${cards.length} of 180 days`
-          : `${cards.length} von 180 Tagen angezeigt`;
+      grid.innerHTML = cardsHtml.join('') || '<div class="col-span-full text-center py-10 text-sm text-slate-500">No matching days found.</div>';
+      document.getElementById('visible-results-count').textContent = `Showing ${cardsHtml.length} of 180 days`;
+      document.getElementById('completed-days-kpi').textContent = `${totalDone} / 180`;
+      document.getElementById('percent-kpi').textContent = `${Math.round((totalDone / 180) * 100)}%`;
+      document.getElementById('ready-kpi').textContent = String(readyCount);
+      document.getElementById('phase-counts-label').textContent = `P1: ${p1Done}/60 · P2: ${p2Done}/60 · P3: ${p3Done}/60`;
+      document.getElementById('phase1-bar').style.width = `${(p1Done / 180) * 100}%`;
+      document.getElementById('phase2-bar').style.width = `${(p2Done / 180) * 100}%`;
+      document.getElementById('phase3-bar').style.width = `${(p3Done / 180) * 100}%`;
 
-      grid.innerHTML = cards.join('') || `
-        <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
-          ${state.showEnglish ? 'No matching days found.' : 'Keine passenden Tage gefunden.'}
-        </div>
-      `;
-
-      grid.querySelectorAll('.day-check').forEach(cb => {
-        cb.addEventListener('change', () => {
-          const dayNum = Number(cb.dataset.checkDay);
-          const cur = getDayInfo(dayNum);
-          state.days[dayNum] = {
-            title: cur.title,
-            en: cur.en,
-            file: cur.file,
-            done: cb.checked
-          };
-          saveHubState();
-          renderAll();
-        });
-      });
-
-      grid.querySelectorAll('.open-edit-btn').forEach(btn => {
+      grid.querySelectorAll('.toggle-done-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          openEditModal(Number(btn.dataset.editDay));
+          const dNum = Number(btn.dataset.toggle);
+          const cur = getDayInfo(dNum);
+          hubState.days[dNum] = { ...hubState.days[dNum], title: cur.title, en: cur.en, file: cur.file, done: !cur.done };
+          saveHubState();
+          renderGridAndStats();
         });
       });
 
-      applyEnglishVisibility();
+      grid.querySelectorAll('.edit-day-btn').forEach(btn => {
+        btn.addEventListener('click', () => openModal(Number(btn.dataset.edit)));
+      });
+
+      applyEnglishMode();
     }
 
-    function renderAll() {
-      renderDashboard();
-      renderWordAnalyzer();
-      renderDaysGrid();
-      applyEnglishVisibility();
-    }
-
-    // =========================================================================
-    // MODAL & BACKUP CONTROLS
-    // =========================================================================
-    function openEditModal(dayNum) {
-      editingDayNum = dayNum;
-      const d = getDayInfo(dayNum);
-      document.getElementById('modal-day-heading').textContent = `Day ${dayNum} · Week ${d.week}`;
-      document.getElementById('modal-title-input').value = d.title;
-      document.getElementById('modal-en-input').value = d.en;
-      document.getElementById('modal-file-input').value = d.file;
-      document.getElementById('modal-done-checkbox').checked = d.done;
-
+    function openModal(dayNum) {
+      editingDayNumber = dayNum;
+      const cur = getDayInfo(dayNum);
+      document.getElementById('modal-day-heading').textContent = `Configure Day ${dayNum}`;
+      document.getElementById('modal-title-input').value = cur.title;
+      document.getElementById('modal-en-input').value = cur.en;
+      document.getElementById('modal-file-input').value = cur.file;
+      document.getElementById('modal-done-checkbox').checked = cur.done;
       const modal = document.getElementById('edit-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function closeEditModal() {
-      editingDayNum = null;
+    function closeModal() {
       const modal = document.getElementById('edit-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      editingDayNumber = null;
     }
 
-    function bindEvents() {
-      document.getElementById('toggle-english-btn').addEventListener('click', () => {
-        state.showEnglish = !state.showEnglish;
-        saveHubState();
-        renderAll();
-      });
-
-      document.querySelectorAll('.filter-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.filter = btn.dataset.filter;
-          saveHubState();
-          renderDaysGrid();
-        });
-      });
-
-      const searchInput = document.getElementById('day-search-input');
-      searchInput.value = state.search || '';
-      searchInput.addEventListener('input', (e) => {
-        state.search = e.target.value;
-        saveHubState();
-        renderDaysGrid();
-      });
-
-      document.getElementById('reset-filters-btn').addEventListener('click', () => {
-        state.filter = 'ALL';
-        state.search = '';
-        searchInput.value = '';
-        saveHubState();
-        renderDaysGrid();
-      });
-
-      document.getElementById('close-modal-btn').addEventListener('click', closeEditModal);
-      document.getElementById('cancel-modal-btn').addEventListener('click', closeEditModal);
-
-      document.getElementById('save-modal-btn').addEventListener('click', () => {
-        if (!editingDayNum) return;
-        state.days[editingDayNum] = {
-          title: document.getElementById('modal-title-input').value.trim() || `Tag ${editingDayNum}`,
-          en: document.getElementById('modal-en-input').value.trim(),
-          file: document.getElementById('modal-file-input').value.trim(),
-          done: document.getElementById('modal-done-checkbox').checked
-        };
-        saveHubState();
-        closeEditModal();
-        renderAll();
-        showBanner(
-          state.showEnglish
-            ? `Saved settings for Day ${editingDayNum || ''}.`
-            : 'Einstellungen gespeichert.',
-          { tone: 'success' }
-        );
-      });
-
-      document.getElementById('export-progress-btn').addEventListener('click', () => {
-        const payload = {
-          exportedAt: new Date().toISOString(),
-          hub: JSON.parse(localStorage.getItem(HUB_STORAGE_KEY) || '{}'),
-          day1: JSON.parse(localStorage.getItem(DAY1_STORAGE_KEY) || '{}')
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'deutsch-180-fortschritt.json';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showBanner('Progress JSON downloaded.', { tone: 'success' });
-      });
-
-      document.getElementById('import-progress-input').addEventListener('change', (event) => {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          try {
-            const parsed = JSON.parse(String(e.target.result));
-            if (parsed.hub) {
-              localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(parsed.hub));
-              state = loadHubState();
-            }
-            if (parsed.day1) {
-              localStorage.setItem(DAY1_STORAGE_KEY, JSON.stringify(parsed.day1));
-            }
-            renderAll();
-            showBanner('Progress restored from JSON backup.', { tone: 'success' });
-          } catch {
-            showBanner('Invalid JSON backup file.', { tone: 'warning' });
-          }
-          event.target.value = '';
-        };
-        reader.readAsText(file);
-      });
-
-      document.getElementById('dismiss-banner-btn').addEventListener('click', () => {
-        confirmResetPending = false;
-        document.getElementById('status-banner').classList.add('hidden');
-      });
-
-      document.getElementById('reset-hub-btn').addEventListener('click', () => {
-        if (confirmResetPending) return;
-        confirmResetPending = true;
-        showBanner(
-          state.showEnglish
-            ? 'Reset all local hub checkmarks and custom day links?'
-            : 'Alle lokalen Hub-Markierungen und Links zurücksetzen?',
-          {
-            tone: 'warning',
-            onConfirm: () => {
-              state = getDefaultHubState();
-              saveHubState();
-              searchInput.value = '';
-              renderAll();
-              showBanner(state.showEnglish ? 'Hub data reset.' : 'Hub-Daten zurückgesetzt.', { tone: 'info' });
-            }
-          }
-        );
-      });
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      bindEvents();
-      renderAll();
+    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+    document.getElementById('save-modal-btn').addEventListener('click', () => {
+      if (!editingDayNumber) return;
+      hubState.days[editingDayNumber] = {
+        title: document.getElementById('modal-title-input').value.trim(),
+        en: document.getElementById('modal-en-input').value.trim(),
+        file: document.getElementById('modal-file-input').value.trim(),
+        done: document.getElementById('modal-done-checkbox').checked
+      };
+      saveHubState();
+      closeModal();
+      renderGridAndStats();
     });
+
+    document.querySelectorAll('.filter-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-chip').forEach(b => {
+          const active = b.dataset.filter === activeFilter;
+          b.className = `filter-chip px-3 py-1.5 rounded-xl text-xs cursor-pointer ${active ? 'font-bold bg-slate-900 text-white' : 'font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+        });
+        renderGridAndStats();
+      });
+    });
+
+    document.getElementById('day-search-input').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderGridAndStats();
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      activeFilter = 'ALL';
+      searchQuery = '';
+      document.getElementById('day-search-input').value = '';
+      document.querySelectorAll('.filter-chip').forEach(b => {
+        const active = b.dataset.filter === 'ALL';
+        b.className = `filter-chip px-3 py-1.5 rounded-xl text-xs cursor-pointer ${active ? 'font-bold bg-slate-900 text-white' : 'font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+      });
+      renderGridAndStats();
+    });
+
+    document.getElementById('toggle-english-btn').addEventListener('click', () => {
+      hubState.showEnglish = !hubState.showEnglish;
+      saveHubState();
+      renderAnalyzer();
+      renderGridAndStats();
+    });
+
+    document.getElementById('export-progress-btn').addEventListener('click', () => {
+      const payload = { hub: hubState, day1: JSON.parse(localStorage.getItem(DAY1_STORAGE_KEY) || 'null') };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'deutsch-180-progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showBanner('Exported progress JSON.', 'success');
+    });
+
+    document.getElementById('import-progress-input').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(String(ev.target?.result || '{}'));
+          if (parsed.hub) {
+            hubState = { days: parsed.hub.days || {}, showEnglish: parsed.hub.showEnglish !== undefined ? Boolean(parsed.hub.showEnglish) : true };
+            saveHubState();
+          }
+          if (parsed.day1) localStorage.setItem(DAY1_STORAGE_KEY, JSON.stringify(parsed.day1));
+          renderAnalyzer();
+          renderGridAndStats();
+          showBanner('Imported progress JSON.', 'success');
+        } catch {
+          showBanner('Could not read JSON file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('reset-hub-btn').addEventListener('click', () => {
+      localStorage.removeItem(HUB_STORAGE_KEY);
+      hubState = { days: {}, showEnglish: true };
+      renderAnalyzer();
+      renderGridAndStats();
+      showBanner('Reset local hub data.', 'info');
+    });
+
+    document.getElementById('dismiss-banner-btn').addEventListener('click', () => {
+      document.getElementById('status-banner').classList.add('hidden');
+    });
+
+    renderAnalyzer();
+    renderGridAndStats();
   </script>
 </body>
 </html>
