@@ -1,2388 +1,1304 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
-import {
-  BookOpen,
-  Volume2,
-  Mic,
-  MicOff,
-  CheckCircle2,
-  XCircle,
-  RotateCcw,
-  Eye,
-  EyeOff,
-  Check,
-  Clock,
-  Play,
-  Pause,
-  Square,
-  Layers,
-  Award,
-  Search,
-  ArrowLeftRight,
-  Headphones,
-  MessageCircle,
-  PenTool,
-  Sparkles,
-  ChevronRight,
-  ChevronLeft,
-  HelpCircle,
-  Calendar,
-  Target,
-  FileText
-} from 'lucide-react';
-
-// ============================================================================
-// WEEK 1, DAY 1 — CURRICULUM DATA (25 EVERYDAY WORDS, GRAMMAR, READING, OUTPUT)
-// ============================================================================
-
-const DAY1_VOCAB = [
-  {
-    id: 'w1d1_01',
-    german: 'verschlafen',
-    pos: 'Verb (untrennbar)',
-    forms: 'verschläft · verschlief · hat verschlafen',
-    english: 'to oversleep',
-    exampleDe: 'Ich habe heute Morgen leider verschlafen, weil mein Wecker nicht geklingelt hat.',
-    exampleEn: 'Unfortunately I overslept this morning because my alarm didn’t ring.'
-  },
-  {
-    id: 'w1d1_02',
-    german: 'Wecker',
-    article: 'der',
-    pos: 'Nomen',
-    forms: 'der Wecker, -',
-    english: 'alarm clock',
-    exampleDe: 'Ich stelle meinen Wecker unter der Woche immer auf halb sieben.',
-    exampleEn: 'During the week I always set my alarm clock for 6:30.'
-  },
-  {
-    id: 'w1d1_03',
-    german: 'sich beeilen',
-    pos: 'Verb (reflexiv)',
-    forms: 'beeilt sich · beeilte sich · hat sich beeilt',
-    english: 'to hurry up / rush',
-    exampleDe: 'Wir mussten uns sehr beeilen, damit wir den Bus noch erreichen.',
-    exampleEn: 'We had to hurry up a lot so that we would still catch the bus.'
-  },
-  {
-    id: 'w1d1_04',
-    german: 'verpassen',
-    pos: 'Verb (untrennbar)',
-    forms: 'verpasst · verpasste · hat verpasst',
-    english: 'to miss (a train, bus, opportunity)',
-    exampleDe: 'Obwohl ich gerannt bin, habe ich die U-Bahn knapp verpasst.',
-    exampleEn: 'Although I ran, I narrowly missed the subway.'
-  },
-  {
-    id: 'w1d1_05',
-    german: 'Verspätung',
-    article: 'die',
-    pos: 'Nomen',
-    forms: 'die Verspätung, -en',
-    english: 'delay',
-    exampleDe: 'Der Zug hatte wegen einer Störung zwanzig Minuten Verspätung.',
-    exampleEn: 'The train had a twenty-minute delay due to a technical fault.'
-  },
-  {
-    id: 'w1d1_06',
-    german: 'Stau',
-    article: 'der',
-    pos: 'Nomen',
-    forms: 'der Stau, -s',
-    english: 'traffic jam',
-    exampleDe: 'Wenn es morgens regnet, gibt es auf der Autobahn fast immer Stau.',
-    exampleEn: 'When it rains in the morning, there is almost always a traffic jam on the highway.'
-  },
-  {
-    id: 'w1d1_07',
-    german: 'Alltag',
-    article: 'der',
-    pos: 'Nomen',
-    forms: 'der Alltag (Singular)',
-    english: 'everyday life / daily routine',
-    exampleDe: 'Nach dem Urlaub fällt es mir manchmal schwer, wieder in den Alltag zu starten.',
-    exampleEn: 'After vacation I sometimes find it hard to start back into everyday life.'
-  },
-  {
-    id: 'w1d1_08',
-    german: 'Gewohnheit',
-    article: 'die',
-    pos: 'Nomen',
-    forms: 'die Gewohnheit, -en',
-    english: 'habit / custom',
-    exampleDe: 'Morgens zuerst einen Kaffee zu trinken ist eine feste Gewohnheit von mir.',
-    exampleEn: 'Drinking a coffee first thing in the morning is a firm habit of mine.'
-  },
-  {
-    id: 'w1d1_09',
-    german: 'erledigen',
-    pos: 'Verb (untrennbar)',
-    forms: 'erledigt · erledigte · hat erledigt',
-    english: 'to get done / take care of / run (errands)',
-    exampleDe: 'Am Samstagvormittag habe ich endlich alle Einkäufe erledigt.',
-    exampleEn: 'On Saturday morning I finally got all the shopping done.'
-  },
-  {
-    id: 'w1d1_10',
-    german: 'Bescheid geben',
-    pos: 'Redewendung',
-    forms: 'gibt Bescheid · gab Bescheid · hat Bescheid gegeben',
-    english: 'to let someone know / inform',
-    exampleDe: 'Ich habe meinem Chef sofort Bescheid gegeben, dass ich später komme.',
-    exampleEn: 'I let my boss know right away that I would be coming later.'
-  },
-  {
-    id: 'w1d1_11',
-    german: 'ausfallen',
-    pos: 'Verb (trennbar)',
-    forms: 'fällt aus · fiel aus · ist ausgefallen',
-    english: 'to be canceled / break down',
-    exampleDe: 'Unser Meeting ist ausgefallen, weil zwei Kollegen krank waren.',
-    exampleEn: 'Our meeting was canceled because two colleagues were sick.'
-  },
-  {
-    id: 'w1d1_12',
-    german: 'umsteigen',
-    pos: 'Verb (trennbar)',
-    forms: 'steigt um · stieg um · ist umgestiegen',
-    english: 'to transfer / change (trains/buses)',
-    exampleDe: 'Am Hauptbahnhof musste ich in die Linie U2 umsteigen.',
-    exampleEn: 'At the main station I had to transfer to line U2.'
-  },
-  {
-    id: 'w1d1_13',
-    german: 'pünktlich',
-    pos: 'Adjektiv / Adverb',
-    forms: 'pünktlich · pünktlicher · am pünktlichsten',
-    english: 'punctual / on time',
-    exampleDe: 'Trotz des Regens war ich noch pünktlich im Büro.',
-    exampleEn: 'Despite the rain I was still at the office on time.'
-  },
-  {
-    id: 'w1d1_14',
-    german: 'unterwegs',
-    pos: 'Adverb',
-    forms: 'unveränderlich',
-    english: 'on the way / out and about',
-    exampleDe: 'Als du angerufen hast, war ich gerade mit dem Fahrrad unterwegs.',
-    exampleEn: 'When you called, I was just on my way by bicycle.'
-  },
-  {
-    id: 'w1d1_15',
-    german: 'eigentlich',
-    pos: 'Modalpartikel / Adverb',
-    forms: 'unveränderlich',
-    english: 'actually / originally',
-    exampleDe: 'Eigentlich wollte ich gestern früh schlafen gehen, aber der Film war zu spannend.',
-    exampleEn: 'Actually I wanted to go to sleep early yesterday, but the movie was too exciting.'
-  },
-  {
-    id: 'w1d1_16',
-    german: 'plötzlich',
-    pos: 'Adjektiv / Adverb',
-    forms: 'plötzlich · plötzlicher · am plötzlichsten',
-    english: 'suddenly',
-    exampleDe: 'Wir saßen im Park, als es plötzlich angefangen hat zu regnen.',
-    exampleEn: 'We were sitting in the park when it suddenly started to rain.'
-  },
-  {
-    id: 'w1d1_17',
-    german: 'erschrecken',
-    pos: 'Verb',
-    forms: 'erschrickt · erschrak · ist erschrocken',
-    english: 'to get startled / get a fright',
-    exampleDe: 'Ich bin total erschrocken, als ich auf die Uhr geschaut habe.',
-    exampleEn: 'I got totally startled when I looked at the clock.'
-  },
-  {
-    id: 'w1d1_18',
-    german: 'Termin',
-    article: 'der',
-    pos: 'Nomen',
-    forms: 'der Termin, -e',
-    english: 'appointment / scheduled date',
-    exampleDe: 'Ich konnte nicht länger bleiben, weil ich um zehn Uhr einen Termin hatte.',
-    exampleEn: 'I couldn’t stay longer because I had an appointment at ten o’clock.'
-  },
-  {
-    id: 'w1d1_19',
-    german: 'verschieben',
-    pos: 'Verb (untrennbar)',
-    forms: 'verschiebt · verschob · hat verschoben',
-    english: 'to postpone / reschedule',
-    exampleDe: 'Wir haben das Treffen auf Donnerstag verschoben, weil niemand Zeit hatte.',
-    exampleEn: 'We postponed the meeting to Thursday because nobody had time.'
-  },
-  {
-    id: 'w1d1_20',
-    german: 'Feierabend',
-    article: 'der',
-    pos: 'Nomen',
-    forms: 'der Feierabend, -e',
-    english: 'end of the workday / quitting time',
-    exampleDe: 'Nach Feierabend treffe ich mich oft mit Freunden auf einen Kaffee.',
-    exampleEn: 'After finishing work I often meet up with friends for a coffee.'
-  },
-  {
-    id: 'w1d1_21',
-    german: 'sich entspannen',
-    pos: 'Verb (reflexiv)',
-    forms: 'entspannt sich · entspannte sich · hat sich entspannt',
-    english: 'to relax / unwind',
-    exampleDe: 'Wenn ich abends lese, kann ich mich am besten entspannen.',
-    exampleEn: 'When I read in the evening, I can relax best.'
-  },
-  {
-    id: 'w1d1_22',
-    german: 'Laune',
-    article: 'die',
-    pos: 'Nomen',
-    forms: 'die Laune, -n (gute / schlechte Laune haben)',
-    english: 'mood',
-    exampleDe: 'Obwohl der Morgen chaotisch war, hatte ich am Nachmittag wieder gute Laune.',
-    exampleEn: 'Although the morning was chaotic, I was in a good mood again in the afternoon.'
-  },
-  {
-    id: 'w1d1_23',
-    german: 'überrascht',
-    pos: 'Adjektiv',
-    forms: 'überrascht sein (über + Akk.)',
-    english: 'surprised',
-    exampleDe: 'Ich war sehr überrascht, dass der Bus heute so leer war.',
-    exampleEn: 'I was very surprised that the bus was so empty today.'
-  },
-  {
-    id: 'w1d1_24',
-    german: 'schließlich',
-    pos: 'Adverb',
-    forms: 'unveränderlich',
-    english: 'finally / eventually / after all',
-    exampleDe: 'Nach langem Warten kam schließlich doch noch ein Taxi.',
-    exampleEn: 'After a long wait, a taxi finally came after all.'
-  },
-  {
-    id: 'w1d1_25',
-    german: 'froh',
-    pos: 'Adjektiv',
-    forms: 'froh sein (dass / über)',
-    english: 'glad / relieved / happy',
-    exampleDe: 'Ich war wirklich froh, dass alles noch gut geklappt hat.',
-    exampleEn: 'I was really glad that everything still worked out well.'
-  }
-];
-
-const GRAMMAR_EXERCISES = [
-  // PART A: Präteritum vs. Perfekt (9 Questions)
-  {
-    id: 'g_01',
-    part: 'A · Präteritum vs. Perfekt',
-    type: 'choice',
-    prompt: 'Gestern Abend ___ ich sehr müde, deshalb bin ich früh ins Bett gegangen.',
-    hintEn: 'sein in spoken/everyday past uses Präteritum (ich ...).',
-    options: ['war', 'bin gewesen', 'hatte'],
-    answer: 'war',
-    explanation:
-      'Im gesprochenen Deutsch benutzt man bei „sein“ fast immer das Präteritum: „ich war“ (statt „ich bin gewesen“).'
-  },
-  {
-    id: 'g_02',
-    part: 'A · Präteritum vs. Perfekt',
-    type: 'choice',
-    prompt: 'Am Montag ___ wir leider keine Zeit für eine Mittagspause.',
-    hintEn: 'haben in everyday past uses Präteritum (wir ...).',
-    options: ['hatten', 'haben gehabt', 'waren'],
-    answer: 'hatten',
-    explanation:
-      'Genau wie „sein“ steht auch „haben“ im Alltag meist im Präteritum: „wir hatten“.'
-  },
-  {
-    id: 'g_03',
-    part: 'A · Präteritum vs. Perfekt',
-    type: 'input',
-    prompt: 'Ich ___ heute Morgen nicht joggen gehen, weil es geregnet hat. (können – Präteritum)',
-    hintEn: 'Modal verb „können“ in Präteritum (1st person singular: ich ...)',
-    answer: 'konnte',
-    explanation:
-      'Modalverben stehen in der Vergangenheit fast immer im Präteritum ohne Umlaut: ich konnte, du konntest, er/sie/es konnte.'
-  },
-  {
-    id: 'g_04',
-    part: 'A · Präteritum vs. Perfekt',
-    type: 'input',
-    prompt: 'Der Zug hatte Verspätung, also ___ ich ein Taxi nehmen. (müssen – Präteritum)',
-    hintEn: 'Modal verb „müssen“ in Präteritum (ich ...)',
-    answer: 'musste',
-    explanation:
-      '„müssen“ im Präteritum: ich musste (ohne ü!).'
-  },
-  {
-    id: 'g_05',
-    part: 'A · Präteritum vs. Perfekt',
-    type: 'choice',
-    prompt: 'Eigentlich ___ Lena am Wochenende zu Hause bleiben, aber dann hat sie Freunde besucht.',
-    hintEn: 'Modal verb „wollen“ in Präteritum (sie = Lena).',
-    options: ['wollte', 'hat gewollt', 'will'],
-    answer: 'wollte',
-    explanation:
-      '„wollen“ im Präteritum: sie wollte.'
-  },
-  {
-    id: 'g_06',
-    part: 'A · Präteritum vs. Perfekt',
-    type: 'choice',
-    prompt: 'Im Gespräch mit Freunden: „Was ___ du am Wochenende ___?“ (machen – Perfekt)',
-    hintEn: 'Regular action verbs in spoken German use Perfekt (haben/sein + Partizip II).',
-    options: ['hast ... gemacht', 'machtest ...', 'bist ... gemacht'],
-    answer: 'hast ... gemacht',
-    explanation:
-      'Normale Handlungsverben (machen, kaufen, lesen, fahren) stehen im Gespräch im Perfekt: „Was hast du gemacht?“'
-  },
-  {
-    id: 'g_07',
-    part: 'A · Präteritum vs. Perfekt',
-    type: 'input',
-    prompt: 'Mein Bruder ___ gestern erst um 11 Uhr ___. (aufstehen – Perfekt: Auxiliary + Partizip II)',
-    hintEn: 'aufstehen indicates a change of state/position -> uses „sein“ + aufgestanden.',
-    answer: 'ist aufgestanden',
-    explanation:
-      '„aufstehen“ bildet das Perfekt mit „sein“ (Zustands-/Positionswechsel): „Er ist aufgestanden.“'
-  },
-  {
-    id: 'g_08',
-    part: 'A · Präteritum vs. Perfekt',
-    type: 'input',
-    prompt: 'Wir ___ am Hauptbahnhof in die U-Bahn ___. (umsteigen – Perfekt: Auxiliary + Partizip II)',
-    hintEn: 'umsteigen indicates movement/transfer -> uses „sein“ + umgestiegen.',
-    answer: 'sind umgestiegen',
-    explanation:
-      '„umsteigen“ ist ein Verb der Ortsveränderung -> „wir sind umgestiegen“.'
-  },
-  {
-    id: 'g_09',
-    part: 'A · Präteritum vs. Perfekt',
-    type: 'choice',
-    prompt: 'Der Termin ___ leider ___, weil der Chef krank war. (ausfallen – Perfekt)',
-    hintEn: 'ausfallen takes „sein“ in Perfekt.',
-    options: ['ist ... ausgefallen', 'hat ... ausgefallen', 'fiel ... ausfallen'],
-    answer: 'ist ... ausgefallen',
-    explanation:
-      '„ausfallen“ bildet das Perfekt mit „sein“: „Der Termin ist ausgefallen.“'
-  },
-
-  // PART B: Nebensätze mit weil, dass, wenn (9 Questions)
-  {
-    id: 'g_10',
-    part: 'B · Nebensätze (weil, dass, wenn)',
-    type: 'choice',
-    prompt: 'Ich komme heute zehn Minuten später, ___ die Straßenbahn Verspätung hat.',
-    hintEn: 'Gives a reason (because).',
-    options: ['weil', 'dass', 'wenn'],
-    answer: 'weil',
-    explanation:
-      '„weil“ gibt einen Grund (Warum?) an und schickt das konjugierte Verb („hat“) ans Ende.'
-  },
-  {
-    id: 'g_11',
-    part: 'B · Nebensätze (weil, dass, wenn)',
-    type: 'choice',
-    prompt: 'Ich bin wirklich froh, ___ du mir sofort Bescheid gegeben hast.',
-    hintEn: 'Introduces a fact/statement after an emotion/thought (that).',
-    options: ['dass', 'weil', 'wenn'],
-    answer: 'dass',
-    explanation:
-      'Nach Ausdrücken wie „Ich bin froh“, „Ich glaube“, „Es ist wichtig“ folgt ein Inhaltssatz mit „dass“.'
-  },
-  {
-    id: 'g_12',
-    part: 'B · Nebensätze (weil, dass, wenn)',
-    type: 'choice',
-    prompt: '___ ich morgens keinen Kaffee trinke, bin ich den ganzen Vormittag müde.',
-    hintEn: 'Expresses a condition or repeated time (if / whenever).',
-    options: ['Wenn', 'Dass', 'Weil'],
-    answer: 'Wenn',
-    explanation:
-      '„Wenn“ drückt eine Bedingung (if) oder wiederholte Zeit (whenever) aus. Steht der Nebensatz vorn, folgt direkt das Verb: „..., bin ich...“'
-  },
-  {
-    id: 'g_13',
-    part: 'B · Nebensätze (weil, dass, wenn)',
-    type: 'choice',
-    prompt: 'Welche Wortstellung ist im Nebensatz richtig?',
-    hintEn: 'In a Perfekt subordinate clause, the conjugated auxiliary (habe/bin) goes to the very end.',
-    options: [
-      '..., weil ich heute Morgen verschlafen habe.',
-      '..., weil ich habe heute Morgen verschlafen.',
-      '..., weil heute Morgen ich verschlafen habe.'
-    ],
-    answer: '..., weil ich heute Morgen verschlafen habe.',
-    explanation:
-      'Im Perfekt-Nebensatz steht das Partizip II („verschlafen“) vor dem konjugierten Hilfsverb („habe“) ganz am Ende.'
-  },
-  {
-    id: 'g_14',
-    part: 'B · Nebensätze (weil, dass, wenn)',
-    type: 'choice',
-    prompt: 'Welche Satzstellung ist richtig, wenn der Nebensatz am Anfang steht?',
-    hintEn: 'Verb-Comma-Verb rule: the entire subordinate clause occupies Position 1 of the main clause.',
-    options: [
-      'Wenn es regnet, nehme ich meinen Regenschirm mit.',
-      'Wenn es regnet, ich nehme meinen Regenschirm mit.',
-      'Wenn regnet es, nehme ich meinen Regenschirm mit.'
-    ],
-    answer: 'Wenn es regnet, nehme ich meinen Regenschirm mit.',
-    explanation:
-      'Regel „Verb – Komma – Verb“: Steht der Nebensatz auf Position 1, kommt direkt nach dem Komma das konjugierte Verb des Hauptsatzes („nehme“).'
-  },
-  {
-    id: 'g_15',
-    part: 'B · Nebensätze (weil, dass, wenn)',
-    type: 'input',
-    prompt: 'Ergänze das Verb am Ende: „Ich glaube, dass der Zug um 8:15 Uhr ___.“ (abfahren – Präsens)',
-    hintEn: 'Separable verbs rejoin into ONE word at the end of a subordinate clause!',
-    answer: 'abfährt',
-    explanation:
-      'Trennbare Verben („abfahren“) wachsen im Nebensatz wieder zusammen: „..., dass der Zug abfährt.“'
-  },
-  {
-    id: 'g_16',
-    part: 'B · Nebensätze (weil, dass, wenn)',
-    type: 'input',
-    prompt: 'Ergänze am Ende: „Er war genervt, weil er am Bahnhof ___ ___.“ (umsteigen müssen – Präteritum)',
-    hintEn: 'Modal verb in Präteritum goes to the very end after the infinitive: umsteigen musste.',
-    answer: 'umsteigen musste',
-    explanation:
-      'Bei Modalverben im Nebensatz steht das konjugierte Modalverb ganz am Ende hinter dem Infinitiv: „... umsteigen musste“.'
-  },
-  {
-    id: 'g_17',
-    part: 'B · Nebensätze (weil, dass, wenn)',
-    type: 'choice',
-    prompt: 'Paul sagt: „Ich hatte keine Zeit.“ -> Indirekt mit „dass“:',
-    hintEn: 'Conjugated verb „hatte“ moves to the end.',
-    options: [
-      'Paul sagt, dass er keine Zeit hatte.',
-      'Paul sagt, dass hatte er keine Zeit.',
-      'Paul sagt, dass er hatte keine Zeit.'
-    ],
-    answer: 'Paul sagt, dass er keine Zeit hatte.',
-    explanation:
-      'Nach „dass“ wandert das konjugierte Verb „hatte“ ans Satzende.'
-  },
-  {
-    id: 'g_18',
-    part: 'B · Nebensätze (weil, dass, wenn)',
-    type: 'choice',
-    prompt: 'Welche Verbindung passt logisch und grammatisch am besten?',
-    hintEn: 'Connect cause and effect naturally.',
-    options: [
-      'Wir haben das Treffen verschoben, weil viele Kollegen krank waren.',
-      'Wir haben das Treffen verschoben, dass viele Kollegen krank waren.',
-      'Wir haben das Treffen verschoben, weil viele Kollegen waren krank.'
-    ],
-    answer: 'Wir haben das Treffen verschoben, weil viele Kollegen krank waren.',
-    explanation:
-      '„weil“ begründet die Verschiebung und stellt „waren“ ans Ende.'
-  }
-];
-
-const DAY1_STORY = {
-  titleDe: 'Ein chaotischer Montagmorgen',
-  titleEn: 'A Chaotic Monday Morning',
-  level: 'A2 → B1 Bridge',
-  paragraphs: [
-    {
-      de: 'Eigentlich wollte Markus am Montag besonders pünktlich im Büro sein, weil er um neun Uhr einen wichtigen Termin hatte. Doch als er auf die Uhr schaute, ist er total erschrocken: Es war schon acht Uhr! Er hatte verschlafen, weil sein Wecker nicht geklingelt hatte. Markus musste sich sofort beeilen und konnte nicht einmal in Ruhe einen Kaffee trinken.',
-      en: 'Actually Markus wanted to be especially punctual at the office on Monday because he had an important appointment at nine o’clock. Yet when he looked at the clock, he got totally startled: it was already eight o’clock! He had overslept because his alarm hadn’t rung. Markus had to hurry up immediately and couldn’t even drink a coffee in peace.'
-    },
-    {
-      de: 'Als er endlich aus dem Haus lief, war auf der Hauptstraße schon ein langer Stau. Deshalb nahm er die U-Bahn, aber am Hauptbahnhof musste er umsteigen und hat den Anschlusszug knapp verpasst. Unterwegs hat er seiner Kollegin schnell eine Nachricht geschrieben und Bescheid gegeben, dass er zwanzig Minuten Verspätung hat.',
-      en: 'When he finally ran out of the house, there was already a long traffic jam on the main road. Therefore he took the subway, but at the main station he had to transfer and narrowly missed the connecting train. On the way he quickly wrote a message to his colleague and let her know that he was twenty minutes delayed.'
-    },
-    {
-      de: 'Als Markus schließlich um halb zehn im Büro ankam, war er sehr überrascht: Seine Kollegin lächelte und sagte, dass der Termin sowieso auf Donnerstag verschoben wurde, weil der Kunde krank war. Markus war unglaublich froh! Nach Feierabend konnte er sich auf dem Sofa entspannen und hatte trotz des chaotischen Morgens wieder richtig gute Laune.',
-      en: 'When Markus finally arrived at the office at 9:30, he was very surprised: his colleague smiled and said that the appointment had been postponed to Thursday anyway because the client was sick. Markus was unbelievably glad! After finishing work he was able to relax on the sofa and, despite the chaotic morning, was in a really good mood again.'
-    }
-  ],
-  glossary: {
-    eigentlich: { base: 'eigentlich', en: 'actually / originally', note: 'Modalpartikel / Adverb' },
-    wollte: { base: 'wollen (wollte)', en: 'wanted to', note: 'Präteritum von „wollen“' },
-    pünktlich: { base: 'pünktlich', en: 'punctual / on time', note: 'Adjektiv / Adverb' },
-    weil: { base: 'weil', en: 'because', note: 'Nebensatz-Konnektor (Verb am Ende)' },
-    termin: { base: 'der Termin, -e', en: 'appointment', note: 'Nomen (maskulin)' },
-    hatte: { base: 'haben (hatte)', en: 'had', note: 'Präteritum von „haben“' },
-    erschrocken: { base: 'erschrecken (ist erschrocken)', en: 'got startled / got a fright', note: 'Perfekt mit „sein“' },
-    war: { base: 'sein (war)', en: 'was', note: 'Präteritum von „sein“' },
-    verschlafen: { base: 'verschlafen (hat verschlafen)', en: 'overslept', note: 'Untrennbares Verb (kein ge-)' },
-    wecker: { base: 'der Wecker, -', en: 'alarm clock', note: 'Nomen (maskulin)' },
-    musste: { base: 'müssen (musste)', en: 'had to', note: 'Präteritum von „müssen“' },
-    beeilen: { base: 'sich beeilen', en: 'to hurry up', note: 'Reflexives Verb' },
-    konnte: { base: 'können (konnte)', en: 'could / was able to', note: 'Präteritum von „können“' },
-    stau: { base: 'der Stau, -s', en: 'traffic jam', note: 'Nomen (maskulin)' },
-    umsteigen: { base: 'umsteigen (ist umgestiegen)', en: 'to transfer / change trains', note: 'Trennbares Verb' },
-    verpasst: { base: 'verpassen (hat verpasst)', en: 'missed', note: 'Untrennbares Verb' },
-    unterwegs: { base: 'unterwegs', en: 'on the way', note: 'Adverb' },
-    bescheid: { base: 'Bescheid geben', en: 'to let someone know', note: 'Redewendung (+ Dativ)' },
-    dass: { base: 'dass', en: 'that', note: 'Nebensatz-Konnektor (Verb am Ende)' },
-    verspätung: { base: 'die Verspätung, -en', en: 'delay', note: 'Nomen (feminin)' },
-    schließlich: { base: 'schließlich', en: 'finally / eventually', note: 'Adverb' },
-    überrascht: { base: 'überrascht', en: 'surprised', note: 'Adjektiv' },
-    verschoben: { base: 'verschieben (hat verschoben)', en: 'postponed / rescheduled', note: 'Untrennbares Verb' },
-    froh: { base: 'froh', en: 'glad / relieved', note: 'Adjektiv' },
-    feierabend: { base: 'der Feierabend, -e', en: 'end of the workday', note: 'Nomen (maskulin)' },
-    entspannen: { base: 'sich entspannen', en: 'to relax / unwind', note: 'Reflexives Verb' },
-    laune: { base: 'die Laune, -n', en: 'mood', note: 'gute/schlechte Laune haben' }
-  },
-  questions: [
-    {
-      q: 'Warum wollte Markus am Montag besonders pünktlich im Büro sein?',
-      options: [
-        'Weil er einen neuen Laptop bekommen hat.',
-        'Weil er um neun Uhr einen wichtigen Termin hatte.',
-        'Weil er früher Feierabend machen wollte.'
-      ],
-      answerIdx: 1
-    },
-    {
-      q: 'Warum hat Markus verschlafen?',
-      options: [
-        'Weil sein Wecker nicht geklingelt hat.',
-        'Weil er krank war.',
-        'Weil es draußen geregnet hat.'
-      ],
-      answerIdx: 0
-    },
-    {
-      q: 'Wie ist Markus ins Büro gefahren, nachdem er den Stau gesehen hat?',
-      options: [
-        'Mit dem Taxi.',
-        'Mit dem Fahrrad.',
-        'Mit der U-Bahn (und er musste am Hauptbahnhof umsteigen).'
-      ],
-      answerIdx: 2
-    },
-    {
-      q: 'Was hat Markus unterwegs gemacht?',
-      options: [
-        'Er hat seiner Kollegin Bescheid gegeben, dass er 20 Minuten Verspätung hat.',
-        'Er hat einen Kaffee in einer Bäckerei getrunken.',
-        'Er hat den Termin selbst abgesagt.'
-      ],
-      answerIdx: 0
-    },
-    {
-      q: 'Warum war Markus am Ende überrascht und froh?',
-      options: [
-        'Weil der Termin auf Donnerstag verschoben wurde, da der Kunde krank war.',
-        'Weil niemand bemerkt hat, dass er zu spät war.',
-        'Weil sein Chef im Urlaub war.'
-      ],
-      answerIdx: 0
-    }
-  ]
-};
-
-const SPEAKING_PROMPTS = [
-  {
-    id: 'sp_1',
-    title: '1. Ein chaotischer Tag oder eine Verspätung (3 Min. frei sprechen)',
-    promptDe:
-      'Erzähle von einem Tag, an dem etwas schiefgegangen ist (z. B. du hast verschlafen oder einen Zug verpasst). Was ist passiert und wie hast du reagiert?',
-    promptEn:
-      'Tell about a day when something went wrong (e.g., you overslept or missed a train). What happened and how did you react?',
-    redemittel: [
-      { de: 'Eigentlich wollte ich ..., aber dann ...', en: 'Actually I wanted to ..., but then ...' },
-      { de: 'Ich musste mich beeilen, weil ...', en: 'I had to hurry up because ...' },
-      { de: 'Zum Glück konnte ich noch ...', en: 'Fortunately I was still able to ...' },
-      { de: 'Am Ende war ich froh, dass ...', en: 'In the end I was glad that ...' }
-    ],
-    modelDe:
-      'Letzte Woche wollte ich pünktlich zur Universität fahren, aber ich habe leider verschlafen, weil mein Handy keinen Akku mehr hatte. Ich musste mich extrem beeilen und konnte nicht frühstücken. Unterwegs habe ich einem Freund Bescheid gegeben, dass ich später komme. Als ich endlich ankam, war ich sehr froh, dass die Vorlesung auch zehn Minuten Verspätung hatte.',
-    modelEn:
-      'Last week I wanted to go to university on time, but unfortunately I overslept because my phone had no battery left. I had to hurry up tremendously and couldn’t eat breakfast. On the way I let a friend know that I would arrive later. When I finally arrived, I was very glad that the lecture was also ten minutes delayed.'
-  },
-  {
-    id: 'sp_2',
-    title: '2. Dein typischer Alltag & Feierabend (2–3 Min.)',
-    promptDe:
-      'Wie sieht dein normaler Alltag unter der Woche aus? Welche Gewohnheiten helfen dir, nach Feierabend zu entspannen?',
-    promptEn:
-      'What does your normal weekday routine look like? Which habits help you relax after work/study?',
-    redemittel: [
-      { de: 'Unter der Woche stehe ich meistens um ... auf.', en: 'During the week I usually get up at ...' },
-      { de: 'Wenn ich viele Aufgaben erledigt habe, ...', en: 'When I have gotten many tasks done, ...' },
-      { de: 'Nach Feierabend entspanne ich mich am besten, wenn ...', en: 'After finishing work I relax best when ...' }
-    ],
-    modelDe:
-      'Unter der Woche klingelt mein Wecker um sieben Uhr. Morgens trinke ich immer zuerst einen Tee, weil das eine feste Gewohnheit von mir ist. Tagsüber muss ich viel lernen und Termine erledigen. Wenn ich am Abend Feierabend mache, gehe ich gern spazieren, damit ich den Kopf frei bekomme und gute Laune behalte.',
-    modelEn:
-      'During the week my alarm rings at seven o’clock. In the morning I always drink a tea first because that is a firm habit of mine. During the day I have to study a lot and take care of appointments. When I finish work in the evening, I like to go for a walk so that I clear my head and stay in a good mood.'
-  },
-  {
-    id: 'sp_3',
-    title: '3. Kurz-Reaktion mit „weil“, „dass“ & „wenn“ (2 Min.)',
-    promptDe:
-      'Beende diese drei Sätze laut auf Deutsch und erkläre jeweils kurz warum: (1) Ich lerne intensiv Deutsch, weil ... (2) Ich glaube, dass ... (3) Wenn ich B2 bestehe, ...',
-    promptEn:
-      'Finish these three sentences aloud in German and briefly explain why: (1) I am studying German intensively because ... (2) I believe that ... (3) When I pass B2, ...',
-    redemittel: [
-      { de: 'Ich lerne jeden Tag intensiv Deutsch, weil ich ... möchte.', en: 'I study German intensively every day because I want to ...' },
-      { de: 'Ich bin überzeugt, dass regelmäßiges Üben ...', en: 'I am convinced that regular practice ...' },
-      { de: 'Wenn ich die B2-Prüfung bestehe, werde ich ...', en: 'When I pass the B2 exam, I will ...' }
-    ],
-    modelDe:
-      'Ich lerne jeden Tag intensiv Deutsch, weil ich in sechs Monaten das B2-Zertifikat bestehen möchte. Außerdem glaube ich, dass man viel schneller spricht, wenn man jeden Tag laut liest und neue Wörter sofort benutzt. Wenn ich mein Ziel erreiche, werde ich erst einmal richtig feiern!',
-    modelEn:
-      'I study German intensively every day because I want to pass the B2 certificate in six months. Furthermore I believe that you speak much faster when you read aloud every day and use new words immediately. When I reach my goal, I will celebrate properly first!'
-  }
-];
-
-const DAILY_ROUTINE_BLOCKS = [
-  {
-    id: 'rt_1',
-    title: 'Block 1: Wortschatz (25 Wörter) & Mini-Quiz',
-    minutes: 45,
-    detail: 'Alle 25 Wörter mit Beispielsätzen anhören, abhaken und im Flashcard-/Schreib-Quiz testen.'
-  },
-  {
-    id: 'rt_2',
-    title: 'Block 2: Grammatik (Präteritum vs. Perfekt + weil/dass/wenn)',
-    minutes: 40,
-    detail: 'Die Grammatikregeln durchgehen und alle 18 interaktiven Übungen lösen.'
-  },
-  {
-    id: 'rt_3',
-    title: 'Block 3: Lesen & Hören (Shadowing)',
-    minutes: 40,
-    detail: '„Ein chaotischer Montagmorgen“ auf 0.75x und 1.0x mitsprechen und die 5 Fragen beantworten.'
-  },
-  {
-    id: 'rt_4',
-    title: 'Block 4: Aktives Sprechen & Schreibaufgabe',
-    minutes: 40,
-    detail: 'Alle 3 Sprech-Impulse laut beantworten und den 80–120 Wörter Text schreiben.'
-  }
-];
-
-const SPECIAL_CHARS = ['ä', 'ö', 'ü', 'Ä', 'Ö', 'Ü', 'ß'];
-
-// ============================================================================
-// MAIN APPLICATION COMPONENT
-// ============================================================================
-
-export default function App() {
-  const STORAGE_KEY = 'deutsch_w1d1_state_v1';
-
-  // Persistent State for Week 1, Day 1
-  const [state, setState] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) return JSON.parse(saved);
-    } catch {}
-    return {
-      learnedVocabIds: [],
-      grammarAnswers: {}, // { [id]: { userAnswer, correct } }
-      storyQuizAnswers: {}, // { [qIdx]: optIdx }
-      storyQuizSubmitted: false,
-      writingDraft: '',
-      completedRoutineIds: [],
-      spokenPromptIds: []
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>180-Day German Study Hub (A2 → B2 in 6 Months)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+        },
+      },
     };
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {}
-  }, [state]);
-
-  // UI Navigation & Preferences
-  const [activeTab, setActiveTab] = useState('vocab'); // 'vocab' | 'grammar' | 'reading' | 'output' | 'checklist'
-  const [showEnglish, setShowEnglish] = useState(true);
-  const [speakingText, setSpeakingText] = useState('');
-
-  // Web Speech API German TTS
-  const speakGerman = (text, rate = 0.95) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'de-DE';
-    utter.rate = rate;
-    utter.onstart = () => setSpeakingText(text);
-    utter.onend = () => setSpeakingText('');
-    utter.onerror = () => setSpeakingText('');
-    window.speechSynthesis.speak(utter);
-  };
-
-  const stopSpeech = () => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
     }
-    setSpeakingText('');
-  };
-
-  // Daily Overall Progress Calculation (0 - 100%)
-  const overallProgressPct = useMemo(() => {
-    const vocabScore = (state.learnedVocabIds.length / DAY1_VOCAB.length) * 30;
-    const correctGrammarCount = Object.values(state.grammarAnswers).filter(
-      (a) => a.correct
-    ).length;
-    const grammarScore = (correctGrammarCount / GRAMMAR_EXERCISES.length) * 30;
-    const readingScore = state.storyQuizSubmitted ? 15 : 0;
-    const wordCount = state.writingDraft.trim()
-      ? state.writingDraft.trim().split(/\s+/).length
-      : 0;
-    const writingScore = wordCount >= 60 ? 15 : Math.min(15, (wordCount / 60) * 15);
-    const speakingScore =
-      (Math.min(3, state.spokenPromptIds.length) / 3) * 10;
-
-    return Math.min(
-      100,
-      Math.round(vocabScore + grammarScore + readingScore + writingScore + speakingScore)
-    );
-  }, [state]);
-
-  // --------------------------------------------------------------------------
-  // TAB 1: VOCABULARY SUB-STATES
-  // --------------------------------------------------------------------------
-  const [vocabMode, setVocabMode] = useState('list'); // 'list' | 'flashcard' | 'quiz'
-  const [vocabFilter, setVocabFilter] = useState('');
-  const [fcIndex, setFcIndex] = useState(0);
-  const [fcFlipped, setFcFlipped] = useState(false);
-  const [fcEnToDe, setFcEnToDe] = useState(true);
-
-  const [quizIndex, setQuizIndex] = useState(0);
-  const [quizInput, setQuizInput] = useState('');
-  const [quizFeedback, setQuizFeedback] = useState(null);
-  const quizInputRef = useRef(null);
-
-  const filteredVocab = useMemo(() => {
-    const q = vocabFilter.trim().toLowerCase();
-    if (!q) return DAY1_VOCAB;
-    return DAY1_VOCAB.filter(
-      (w) =>
-        w.german.toLowerCase().includes(q) ||
-        w.english.toLowerCase().includes(q) ||
-        w.exampleDe.toLowerCase().includes(q)
-    );
-  }, [vocabFilter]);
-
-  const toggleWordLearned = (id) => {
-    setState((prev) => {
-      const exists = prev.learnedVocabIds.includes(id);
-      return {
-        ...prev,
-        learnedVocabIds: exists
-          ? prev.learnedVocabIds.filter((x) => x !== id)
-          : [...prev.learnedVocabIds, id]
-      };
-    });
-  };
-
-  const getArticleBadge = (article) => {
-    if (!article) return null;
-    const styles = {
-      der: 'bg-blue-50 text-[#1D4ED8] border-blue-200',
-      die: 'bg-rose-50 text-[#BE123C] border-rose-200',
-      das: 'bg-emerald-50 text-[#047857] border-emerald-200'
-    };
-    return (
-      <span
-        className={`px-2 py-0.5 rounded-md text-xs font-extrabold border ${
-          styles[article] || 'bg-slate-100 text-slate-700'
-        }`}
-      >
-        {article}
-      </span>
-    );
-  };
-
-  const checkVocabQuiz = () => {
-    const target = DAY1_VOCAB[quizIndex % DAY1_VOCAB.length];
-    const clean = quizInput.trim().toLowerCase();
-    if (!clean || quizFeedback !== null) return;
-
-    const bare = target.german.toLowerCase();
-    const withArt = target.article ? `${target.article} ${bare}` : bare;
-    const isCorrect = clean === bare || clean === withArt;
-
-    setQuizFeedback({
-      isCorrect,
-      expected: target.article ? `${target.article} ${target.german}` : target.german
-    });
-    if (isCorrect) {
-      speakGerman(withArt, 0.92);
-      if (!state.learnedVocabIds.includes(target.id)) {
-        toggleWordLearned(target.id);
-      }
+    .editorial-serif {
+      font-family: 'Newsreader', Georgia, serif;
     }
-  };
-
-  // --------------------------------------------------------------------------
-  // TAB 2: GRAMMAR DRILL SUB-STATES
-  // --------------------------------------------------------------------------
-  const [grammarPartFilter, setGrammarPartFilter] = useState('ALL');
-  const [grammarInputs, setGrammarInputs] = useState({});
-
-  const visibleExercises = useMemo(() => {
-    if (grammarPartFilter === 'ALL') return GRAMMAR_EXERCISES;
-    return GRAMMAR_EXERCISES.filter((ex) => ex.part.startsWith(grammarPartFilter));
-  }, [grammarPartFilter]);
-
-  const submitGrammarAnswer = (ex, rawAns) => {
-    const cleaned = (rawAns || '').trim();
-    if (!cleaned) return;
-    const isCorrect = cleaned.toLowerCase() === ex.answer.toLowerCase();
-    setState((prev) => ({
-      ...prev,
-      grammarAnswers: {
-        ...prev.grammarAnswers,
-        [ex.id]: { userAnswer: cleaned, correct: isCorrect }
-      }
-    }));
-  };
-
-  // --------------------------------------------------------------------------
-  // TAB 3: READING & CLICK-WORD INSPECTOR SUB-STATES
-  // --------------------------------------------------------------------------
-  const [selectedReaderWord, setSelectedReaderWord] = useState({
-    token: 'verschlafen',
-    ...DAY1_STORY.glossary.verschlafen
-  });
-  const [readerSpeed, setReaderSpeed] = useState(0.95);
-
-  const handleStoryWordClick = (rawToken) => {
-    const clean = rawToken.replace(/[.,!?;:„“"()–—]/g, '').trim().toLowerCase();
-    if (!clean) return;
-    const found = DAY1_STORY.glossary[clean];
-    if (found) {
-      setSelectedReaderWord({ token: rawToken, ...found });
-      speakGerman(found.base.split('(')[0].trim(), 0.9);
-    } else {
-      const bare = rawToken.replace(/[.,!?;:„“"()–—]/g, '').trim();
-      setSelectedReaderWord({
-        token: bare,
-        base: bare,
-        en: 'See English translation below the paragraph',
-        note: 'Textwort · Klicke auf „Anhören“ für die Aussprache'
-      });
-      speakGerman(bare, 0.9);
+    .card-hover {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-  };
-
-  const renderStoryText = (text) => {
-    return text.split(/(\s+)/).map((tok, idx) => {
-      if (/^\s+$/.test(tok)) return tok;
-      const clean = tok.replace(/[.,!?;:„“"()–—]/g, '').toLowerCase();
-      const inGlossary = Boolean(DAY1_STORY.glossary[clean]);
-      const isSelected =
-        selectedReaderWord &&
-        selectedReaderWord.token.replace(/[.,!?;:„“"()–—]/g, '').toLowerCase() === clean;
-
-      return (
-        <span
-          key={idx}
-          onClick={() => handleStoryWordClick(tok)}
-          className={`cursor-pointer rounded px-0.5 transition-colors ${
-            isSelected
-              ? 'bg-[#1B4332] text-white font-semibold'
-              : inGlossary
-              ? 'bg-amber-100/90 hover:bg-amber-200 border-b-2 border-[#D97706]/70 text-slate-900 font-medium'
-              : 'hover:bg-emerald-50'
-          }`}
-        >
-          {tok}
-        </span>
-      );
-    });
-  };
-
-  // --------------------------------------------------------------------------
-  // TAB 4: SPEAKING & GUIDED WRITING CHECKER
-  // --------------------------------------------------------------------------
-  const [isRecording, setIsRecording] = useState(false);
-  const [activePromptRecId, setActivePromptRecId] = useState(null);
-  const [liveTranscript, setLiveTranscript] = useState('');
-  const [micAvailable, setMicAvailable] = useState(false);
-  const speechRecRef = useRef(null);
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (SR) {
-        setMicAvailable(true);
-        const rec = new SR();
-        rec.lang = 'de-DE';
-        rec.continuous = true;
-        rec.interimResults = true;
-        rec.onresult = (e) => {
-          let txt = '';
-          for (let i = 0; i < e.results.length; i++) {
-            txt += e.results[i][0].transcript + ' ';
-          }
-          setLiveTranscript(txt.trim());
-        };
-        rec.onend = () => setIsRecording(false);
-        rec.onerror = () => setIsRecording(false);
-        speechRecRef.current = rec;
-      }
+    .card-hover:hover {
+      transform: translateY(-2px);
     }
-  }, []);
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-slate-900">
+  <div id="app" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
 
-  const togglePromptRecording = (promptId) => {
-    // Mark prompt as practiced
-    setState((prev) => ({
-      ...prev,
-      spokenPromptIds: prev.spokenPromptIds.includes(promptId)
-        ? prev.spokenPromptIds
-        : [...prev.spokenPromptIds, promptId]
-    }));
-
-    if (!speechRecRef.current) return;
-    if (isRecording && activePromptRecId === promptId) {
-      speechRecRef.current.stop();
-      setIsRecording(false);
-      setActivePromptRecId(null);
-    } else {
-      try {
-        speechRecRef.current.stop();
-      } catch {}
-      setLiveTranscript('');
-      setActivePromptRecId(promptId);
-      setIsRecording(true);
-      try {
-        speechRecRef.current.start();
-      } catch {
-        setIsRecording(false);
-      }
-    }
-  };
-
-  // Live Writing Analysis for Day 1 Targets
-  const writingAnalysis = useMemo(() => {
-    const txt = state.writingDraft || '';
-    const lower = txt.toLowerCase();
-    const words = txt.trim() ? txt.trim().split(/\s+/) : [];
-    const wordCount = words.length;
-
-    const hasWeil = /\bweil\b/.test(lower);
-    const hasDass = /\bdass\b/.test(lower);
-    const hasWenn = /\bwenn\b/.test(lower);
-
-    const modalMatches =
-      lower.match(
-        /\b(war|waren|warst|hatte|hatten|hattest|konnte|konnten|musste|mussten|wollte|wollten|durfte|sollte)\b/g
-      ) || [];
-    const uniqueModals = [...new Set(modalMatches)];
-
-    const perfektAux = lower.match(/\b(habe|hast|hat|haben|habt|bin|bist|ist|sind|seid)\b/g) || [];
-    const participleMatches =
-      lower.match(
-        /\b(ge[a-zäöüß]+t|ge[a-zäöüß]+en|verschlafen|verpasst|erledigt|verschoben|entspannt|erschrocken|ausgefallen|umgestiegen|aufgestanden)\b/g
-      ) || [];
-
-    const hasEnoughPerfekt = perfektAux.length >= 2 && participleMatches.length >= 3;
-    const hasEnoughModals = uniqueModals.length >= 2;
-    const hasEnoughWords = wordCount >= 80 && wordCount <= 150;
-
-    return {
-      wordCount,
-      hasWeil,
-      hasDass,
-      hasWenn,
-      uniqueModals,
-      participleMatches: [...new Set(participleMatches)],
-      hasEnoughPerfekt,
-      hasEnoughModals,
-      hasEnoughWords
-    };
-  }, [state.writingDraft]);
-
-  // --------------------------------------------------------------------------
-  // TAB 5: POMODORO FOCUS TIMER
-  // --------------------------------------------------------------------------
-  const [pomodoroSec, setPomodoroSec] = useState(25 * 60);
-  const [pomodoroRunning, setPomodoroRunning] = useState(false);
-
-  useEffect(() => {
-    if (!pomodoroRunning) return;
-    const timer = setInterval(() => {
-      setPomodoroSec((s) => {
-        if (s <= 1) {
-          setPomodoroRunning(false);
-          return 25 * 60;
-        }
-        return s - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [pomodoroRunning]);
-
-  const formatTimer = (sec) => {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  };
-
-  const correctGrammarTotal = Object.values(state.grammarAnswers).filter(
-    (a) => a.correct
-  ).length;
-
-  // ============================================================================
-  // RENDER
-  // ============================================================================
-
-  return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#1E293B] font-sans selection:bg-emerald-100 selection:text-[#1B4332]">
-      {/* ======================================================================
-          EDITORIAL HEADER
-         ====================================================================== */}
-      <header className="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-2xs">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-            {/* Course & Day Identity */}
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold tracking-wide bg-[#1B4332] text-white">
-                  Woche 1 · Tag 1 / 180
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-[#D97706] border border-amber-200">
-                  A2 → B1 Bridge
-                </span>
-              </div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-[#1E293B] tracking-tight mt-1">
-                Alltag, Routine & Vergangenheit
-              </h1>
-            </div>
-
-            {/* Right Controls: English Toggle & Daily Progress */}
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => setShowEnglish((p) => !p)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
-                  showEnglish
-                    ? 'bg-emerald-50 border-emerald-200 text-[#1B4332] hover:bg-emerald-100'
-                    : 'bg-amber-50 border-amber-200 text-amber-900 hover:bg-amber-100'
-                }`}
-              >
-                {showEnglish ? (
-                  <>
-                    <Eye className="w-4 h-4 text-[#1B4332]" />
-                    <span>Show English: ON</span>
-                  </>
-                ) : (
-                  <>
-                    <EyeOff className="w-4 h-4 text-[#D97706]" />
-                    <span>Show English: OFF</span>
-                  </>
-                )}
-              </button>
-
-              {/* Daily Completion Bar */}
-              <div className="bg-[#FAF9F6] border border-stone-200 rounded-xl px-3.5 py-2 min-w-[175px]">
-                <div className="flex items-center justify-between text-xs font-bold mb-1">
-                  <span className="text-stone-500">Tagesfortschritt</span>
-                  <span className="text-[#1B4332]">{overallProgressPct}%</span>
-                </div>
-                <div className="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[#1B4332] transition-all duration-300"
-                    style={{ width: `${overallProgressPct}%` }}
-                  />
-                </div>
-              </div>
-            </div>
+    <!-- =====================================================================
+         TOP HEADER & GLOBAL 180-DAY PROGRESS TRACKER
+         ===================================================================== -->
+    <header class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-5 sm:p-8 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 pb-6 border-b border-slate-100">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-bold bg-slate-900 text-white tracking-wide">
+              180-DAY GERMAN PROGRAM
+            </span>
+            <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-200">
+              A2 → B2 in 6 Months
+            </span>
+            <span id="current-cefr-badge" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200">
+              Phase 1 · A2+ Foundation &amp; Structure
+            </span>
           </div>
-
-          {/* 5 STRUCTURED DAILY STUDY TABS */}
-          <nav className="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-4 pt-3 border-t border-stone-100">
-            {[
-              {
-                id: 'vocab',
-                label: '1. Wortschatz (25 Wörter)',
-                badge: `${state.learnedVocabIds.length}/25`,
-                icon: Layers
-              },
-              {
-                id: 'grammar',
-                label: '2. Grammatik & Drills',
-                badge: `${correctGrammarTotal}/18`,
-                icon: CheckCircle2
-              },
-              {
-                id: 'reading',
-                label: '3. Lesen & Hören',
-                badge: state.storyQuizSubmitted ? '✓' : 'Shadowing',
-                icon: Headphones
-              },
-              {
-                id: 'output',
-                label: '4. Sprechen & Schreiben',
-                badge: `${writingAnalysis.wordCount} W.`,
-                icon: PenTool
-              },
-              {
-                id: 'checklist',
-                label: '5. Tages-Checkliste',
-                badge: '2h 45m',
-                icon: Clock
-              }
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left border transition ${
-                    active
-                      ? 'bg-[#1B4332] text-white border-[#1B4332] shadow-2xs'
-                      : 'bg-[#FAF9F6] text-stone-700 border-stone-200 hover:bg-stone-100'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${
-                        active ? 'text-amber-300' : 'text-[#1B4332]'
-                      }`}
-                    />
-                    <span className="text-xs font-bold truncate">{tab.label}</span>
-                  </div>
-                  <span
-                    className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${
-                      active
-                        ? 'bg-white/15 text-amber-200'
-                        : 'bg-white text-stone-500 border border-stone-200'
-                    }`}
-                  >
-                    {tab.badge}
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900">
+            Intensivkurs Deutsch · Study Hub
+          </h1>
+          <p class="mt-1.5 text-sm sm:text-base text-slate-600 max-w-3xl">
+            Your central launchpad for all 180 daily lessons. Open ready lessons, track your personal completion streak in your browser, configure links as new days go live, and study together with friends.
+          </p>
         </div>
-      </header>
 
-      {/* ======================================================================
-          MAIN WORKSPACE
-         ====================================================================== */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        {/* ====================================================================
-            TAB 1: 1. WORTSCHATZ (25 WÖRTER)
-           ==================================================================== */}
-        {activeTab === 'vocab' && (
-          <div className="space-y-6">
-            {/* Sub-mode Bar & Search */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="inline-flex bg-[#FAF9F6] p-1 rounded-xl border border-stone-200">
-                {[
-                  { id: 'list', label: 'Alle 25 Wörter (DE ↔ EN)' },
-                  { id: 'flashcard', label: 'Flashcards' },
-                  { id: 'quiz', label: 'Schreib-Mini-Quiz' }
-                ].map((m) => (
-                  <button
-                    key={m.id}
-                    onClick={() => setVocabMode(m.id)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
-                      vocabMode === m.id
-                        ? 'bg-[#1B4332] text-white'
-                        : 'text-stone-600 hover:text-stone-900'
-                    }`}
-                  >
-                    {m.label}
-                  </button>
-                ))}
-              </div>
+        <!-- Hub Utility Controls: Group Study Toggle + Backup JSON -->
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            id="toggle-group-banner-btn"
+            type="button"
+            aria-pressed="false"
+            class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition cursor-pointer"
+          >
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span>Group Study &amp; Share</span>
+          </button>
 
-              {vocabMode === 'list' && (
-                <div className="relative flex-1 max-w-xs">
-                  <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={vocabFilter}
-                    onChange={(e) => setVocabFilter(e.target.value)}
-                    placeholder="Wort oder Übersetzung suchen..."
-                    className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#FAF9F6] border border-stone-200 text-xs font-medium focus:outline-none focus:border-[#1B4332]"
-                  />
-                </div>
-              )}
-            </div>
+          <button
+            id="export-json-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+          >
+            <span>Export Backup</span>
+          </button>
 
-            {/* MODE A: EDITORIAL BILINGUAL WORD LIST */}
-            {vocabMode === 'list' && (
-              <div className="space-y-3">
-                {filteredVocab.map((item, idx) => {
-                  const isLearned = state.learnedVocabIds.includes(item.id);
-                  const fullGerman = item.article
-                    ? `${item.article} ${item.german}`
-                    : item.german;
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+            <span>Import JSON</span>
+            <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
+          </label>
+        </div>
+      </div>
 
-                  return (
-                    <div
-                      key={item.id}
-                      className={`bg-white rounded-2xl border p-4 sm:p-5 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center ${
-                        isLearned ? 'border-emerald-300 bg-emerald-50/15' : 'border-stone-200'
-                      }`}
-                    >
-                      {/* Left: German Word, Article, Grammar Forms & TTS */}
-                      <div className="lg:col-span-5 space-y-1.5">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-bold text-stone-400">
-                            #{String(idx + 1).padStart(2, '0')}
-                          </span>
-                          {getArticleBadge(item.article)}
-                          <span className="text-[11px] font-semibold text-stone-500">
-                            {item.pos}
-                          </span>
-                        </div>
+      <!-- KPI Cards & Global Progress Bar -->
+      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Completed Days</span>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-completed-days" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">0</span>
+            <span class="text-sm font-semibold text-slate-500">/ 180</span>
+          </div>
+          <p id="stat-ready-count" class="mt-1 text-xs text-slate-500">1 lesson ready to launch</p>
+        </div>
 
-                        <div className="flex items-center justify-between gap-2">
-                          <h3 className="text-lg sm:text-xl font-extrabold text-[#1E293B]">
-                            {item.german}
-                          </h3>
-                          <div className="flex items-center gap-1">
-                            <button
-                              onClick={() => speakGerman(fullGerman, 1.0)}
-                              className="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-emerald-50 text-[#1B4332] text-xs font-bold inline-flex items-center gap-1 transition"
-                              title="Normale Geschwindigkeit (1.0x)"
-                            >
-                              <Volume2 className="w-3.5 h-3.5" /> 1.0x
-                            </button>
-                            <button
-                              onClick={() => speakGerman(fullGerman, 0.75)}
-                              className="px-2 py-1 rounded-lg bg-stone-100 hover:bg-amber-50 text-[#D97706] text-xs font-bold transition"
-                              title="Langsam (0.75x)"
-                            >
-                              0.75x
-                            </button>
-                          </div>
-                        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overall Progress</span>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-percent" class="text-2xl sm:text-3xl font-extrabold text-amber-600 tabular-nums">0%</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Saved locally in browser</p>
+        </div>
 
-                        <p className="text-xs text-stone-500 font-medium">{item.forms}</p>
-                      </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Current Streak</span>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="stat-streak" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 tabular-nums">0</span>
+            <span class="text-sm font-semibold text-slate-500">days</span>
+          </div>
+          <p class="mt-1 text-xs text-slate-500">Consecutive completed days</p>
+        </div>
 
-                      {/* Middle: Side-by-Side English Translation & Bilingual Example */}
-                      <div className="lg:col-span-5 space-y-2 lg:border-l lg:border-stone-100 lg:pl-4">
-                        <div className="text-base sm:text-lg font-bold text-[#1B4332]">
-                          {showEnglish ? item.english : '••••••••••••••••'}
-                        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active CEFR Milestone</span>
+          <div class="mt-1">
+            <span id="stat-milestone-title" class="text-base sm:text-lg font-bold text-slate-900">A2+ Foundation</span>
+          </div>
+          <p id="stat-milestone-sub" class="mt-1 text-xs text-slate-500">Days 1–60 · Core Grammar</p>
+        </div>
+      </div>
 
-                        <div className="p-3 rounded-xl bg-[#FAF9F6] border border-stone-200/80 space-y-1">
-                          <div className="flex items-start justify-between gap-2">
-                            <p className="text-xs sm:text-sm font-semibold text-[#1E293B]">
-                              „{item.exampleDe}“
-                            </p>
-                            <button
-                              onClick={() => speakGerman(item.exampleDe, 0.95)}
-                              className="text-[#1B4332] hover:text-emerald-700 p-0.5 shrink-0"
-                              title="Beispielsatz anhören"
-                            >
-                              <Volume2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                          {showEnglish && (
-                            <p className="text-xs text-stone-500 italic">{item.exampleEn}</p>
-                          )}
-                        </div>
-                      </div>
+      <!-- Segmented 3-Phase Progress Bar -->
+      <div class="mt-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-medium text-slate-700 mb-2">
+          <span>6-Month Curriculum Trajectory (180 Days · 26 Weeks)</span>
+          <span id="phase-breakdown-text" class="text-xs text-slate-500 tabular-nums">
+            Phase 1: 0/60 · Phase 2: 0/60 · Phase 3: 0/60
+          </span>
+        </div>
+        <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80 flex">
+          <div id="bar-phase-1" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%;" title="Phase 1 (Days 1-60)"></div>
+          <div id="bar-phase-2" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%;" title="Phase 2 (Days 61-120)"></div>
+          <div id="bar-phase-3" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%;" title="Phase 3 (Days 121-180)"></div>
+        </div>
+        <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-600">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+            <span><strong>Phase 1 (Days 1–60):</strong> A2+ Foundation &amp; Structure</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0"></span>
+            <span><strong>Phase 2 (Days 61–120):</strong> B1 Fluency &amp; Complex Clauses</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0"></span>
+            <span><strong>Phase 3 (Days 121–180):</strong> B2 Precision &amp; Exam Readiness</span>
+          </div>
+        </div>
+      </div>
+    </header>
 
-                      {/* Right: Learned Checkbox */}
-                      <div className="lg:col-span-2 flex lg:justify-end">
-                        <button
-                          onClick={() => toggleWordLearned(item.id)}
-                          className={`px-3.5 py-2 rounded-xl text-xs font-bold border inline-flex items-center gap-1.5 transition ${
-                            isLearned
-                              ? 'bg-[#1B4332] text-white border-[#1B4332]'
-                              : 'bg-white text-stone-600 border-stone-200 hover:border-[#1B4332]'
-                          }`}
-                        >
-                          <Check className="w-3.5 h-3.5" />
-                          {isLearned ? 'Learned' : 'Mark Learned'}
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+    <!-- Non-blocking Inline Status Notification Banner -->
+    <div id="inline-banner" class="hidden mb-6 rounded-xl border px-4 py-3 text-sm font-medium flex flex-wrap items-center justify-between gap-3">
+      <span id="inline-banner-text"></span>
+      <button id="inline-banner-close" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold hover:bg-black/5 cursor-pointer">
+        Dismiss
+      </button>
+    </div>
 
-            {/* MODE B: FLASHCARDS */}
-            {vocabMode === 'flashcard' && (
-              <div className="max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 shadow-xs overflow-hidden">
-                <div className="px-6 py-3.5 bg-[#FAF9F6] border-b border-stone-200 flex items-center justify-between">
-                  <span className="text-xs font-bold text-stone-500">
-                    Karte {(fcIndex % DAY1_VOCAB.length) + 1} / {DAY1_VOCAB.length}
-                  </span>
-                  <button
-                    onClick={() => {
-                      setFcEnToDe((p) => !p);
-                      setFcFlipped(false);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 text-[#1B4332] text-xs font-bold"
-                  >
-                    <ArrowLeftRight className="w-3.5 h-3.5" />
-                    {fcEnToDe ? 'Englisch → Deutsch' : 'Deutsch → Englisch'}
-                  </button>
-                </div>
+    <!-- =====================================================================
+         GROUP STUDY & SHARE HUB COLLAPSIBLE PANEL
+         ===================================================================== -->
+    <section id="group-study-panel" class="hidden mb-6 rounded-2xl border border-emerald-200 bg-emerald-50/75 p-5 sm:p-6 shadow-xs">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-emerald-200/80">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-700 text-white">
+            Study Together · Gemeinsam Lernen
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-emerald-950 mt-1.5">
+            Share This Hub With Your Study Group
+          </h2>
+          <p class="text-xs sm:text-sm text-emerald-900 mt-0.5">
+            Each friend’s completion checkboxes and custom links save privately in their own browser—nobody overwrites anyone else’s progress.
+          </p>
+        </div>
 
-                {(() => {
-                  const card = DAY1_VOCAB[fcIndex % DAY1_VOCAB.length];
-                  const fullDe = card.article ? `${card.article} ${card.german}` : card.german;
-                  return (
-                    <div
-                      onClick={() => setFcFlipped((p) => !p)}
-                      className="p-8 sm:p-12 min-h-[280px] flex flex-col items-center justify-center text-center cursor-pointer space-y-4"
-                    >
-                      {!fcFlipped ? (
-                        <>
-                          <span className="text-xs font-bold uppercase tracking-wider text-stone-400">
-                            {fcEnToDe ? 'Übersetze ins Deutsche:' : 'Was heißt das auf Englisch?'}
-                          </span>
-                          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
-                            {fcEnToDe ? card.english : fullDe}
-                          </h3>
-                          <span className="text-xs text-stone-400 pt-2">
-                            Klicken zum Umdrehen
-                          </span>
-                        </>
-                      ) : (
-                        <div className="space-y-3">
-                          <div className="flex items-center justify-center gap-2">
-                            {getArticleBadge(card.article)}
-                            <span className="text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
-                              {card.german}
-                            </span>
-                          </div>
-                          <div className="text-lg font-bold text-[#1B4332]">{card.english}</div>
-                          <p className="text-xs text-stone-500">{card.forms}</p>
-                          <div className="p-3 rounded-xl bg-[#FAF9F6] border border-stone-200 text-xs text-stone-700 max-w-md">
-                            „{card.exampleDe}“
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })()}
+        <!-- One-Click Copy Hub URL -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+          <input
+            id="hub-share-url-input"
+            type="text"
+            readonly
+            aria-label="Shareable hub URL"
+            class="px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm text-slate-800 w-full sm:w-72 focus:outline-none"
+          />
+          <button
+            id="copy-hub-url-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white hover:bg-emerald-800 active:scale-[0.99] transition cursor-pointer shrink-0"
+          >
+            Copy Hub Link
+          </button>
+        </div>
+      </div>
 
-                <div className="px-6 py-4 bg-[#FAF9F6] border-t border-stone-200 flex items-center justify-between">
-                  <button
-                    onClick={() => {
-                      setFcIndex((p) => (p - 1 + DAY1_VOCAB.length) % DAY1_VOCAB.length);
-                      setFcFlipped(false);
-                    }}
-                    className="px-4 py-2 rounded-xl bg-white border border-stone-200 text-xs font-bold inline-flex items-center gap-1"
-                  >
-                    <ChevronLeft className="w-4 h-4" /> Zurück
-                  </button>
-                  <button
-                    onClick={() => {
-                      const c = DAY1_VOCAB[fcIndex % DAY1_VOCAB.length];
-                      speakGerman(c.article ? `${c.article} ${c.german}` : c.german, 0.92);
-                    }}
-                    className="px-4 py-2 rounded-xl bg-emerald-50 text-[#1B4332] text-xs font-bold inline-flex items-center gap-1.5"
-                  >
-                    <Volume2 className="w-4 h-4" /> Anhören
-                  </button>
-                  <button
-                    onClick={() => {
-                      setFcIndex((p) => (p + 1) % DAY1_VOCAB.length);
-                      setFcFlipped(false);
-                    }}
-                    className="px-4 py-2 rounded-xl bg-[#1B4332] text-white text-xs font-bold inline-flex items-center gap-1"
-                  >
-                    Weiter <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            )}
+      <!-- 4-Step Study Group Session Routine -->
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-xl bg-white/90 border border-emerald-200/80 p-3.5">
+          <div class="text-xs font-bold text-emerald-700">STEP 1 · 10 MIN</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-0.5">Solo Prep</h3>
+          <p class="text-xs text-slate-600 mt-1">Review the 25 daily words and complete the grammar drills on your own device before meeting.</p>
+        </div>
+        <div class="rounded-xl bg-white/90 border border-emerald-200/80 p-3.5">
+          <div class="text-xs font-bold text-emerald-700">STEP 2 · 5 MIN</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-0.5">Shadowing Aloud</h3>
+          <p class="text-xs text-slate-600 mt-1">Read the daily passage aloud together, focusing on rhythm, pauses, and verbs at the end of clauses.</p>
+        </div>
+        <div class="rounded-xl bg-white/90 border border-emerald-200/80 p-3.5">
+          <div class="text-xs font-bold text-emerald-700">STEP 3 · 10 MIN</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-0.5">Sentence Swap</h3>
+          <p class="text-xs text-slate-600 mt-1">Take turns building personal examples using the day’s target grammar connectors and past forms.</p>
+        </div>
+        <div class="rounded-xl bg-white/90 border border-emerald-200/80 p-3.5">
+          <div class="text-xs font-bold text-emerald-700">STEP 4 · 5 MIN</div>
+          <h3 class="text-sm font-bold text-slate-900 mt-0.5">Quick Quiz &amp; Check-Off</h3>
+          <p class="text-xs text-slate-600 mt-1">Test tricky words with meanings hidden, then mark the day complete on your hub tracker.</p>
+        </div>
+      </div>
+    </section>
 
-            {/* MODE C: ACTIVE TYPING MINI-QUIZ */}
-            {vocabMode === 'quiz' && (
-              <div className="max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 space-y-5">
-                {(() => {
-                  const target = DAY1_VOCAB[quizIndex % DAY1_VOCAB.length];
-                  return (
-                    <>
-                      <div className="flex items-center justify-between text-xs font-bold text-stone-400">
-                        <span>
-                          Aktives Schreib-Quiz {(quizIndex % DAY1_VOCAB.length) + 1} /{' '}
-                          {DAY1_VOCAB.length}
-                        </span>
-                        <span>{target.pos}</span>
-                      </div>
+    <!-- =====================================================================
+         TODAY'S FOCUS / ACTIVE LESSON HERO CARD
+         ===================================================================== -->
+    <section id="todays-focus-section" class="mb-7 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white p-6 sm:p-8 shadow-md border border-slate-800">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-950">
+              Today’s Focus · Active Lesson
+            </span>
+            <span id="hero-week-phase" class="text-xs font-semibold text-slate-300">
+              Week 1 · Phase 1 (A2+ Foundation)
+            </span>
+            <span id="day1-sync-badge" class="hidden inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              Day 1 App Activity Detected
+            </span>
+          </div>
 
-                      <div className="p-5 rounded-2xl bg-[#FAF9F6] border border-stone-200 space-y-1">
-                        <span className="text-[11px] font-bold uppercase text-stone-400">
-                          Schreibe das deutsche Wort (inkl. Artikel bei Nomen):
-                        </span>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-[#1E293B]">
-                          {target.english}
-                        </h3>
-                      </div>
+          <h2 id="hero-lesson-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Day 1: Alltag und Vergangenheit
+          </h2>
+          <p id="hero-lesson-subtitle" class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
+            25 Vokabeln · Präteritum vs. Perfekt · Nebensätze mit <em>weil, dass, wenn</em> · Lesen &amp; Shadowing
+          </p>
 
-                      <div className="flex flex-wrap gap-1.5">
-                        {SPECIAL_CHARS.map((ch) => (
-                          <button
-                            key={ch}
-                            type="button"
-                            onClick={() => {
-                              setQuizInput((p) => p + ch);
-                              quizInputRef.current?.focus();
-                            }}
-                            className="w-8 h-8 rounded-lg bg-[#FAF9F6] hover:bg-stone-200 font-bold text-sm border border-stone-200"
-                          >
-                            {ch}
-                          </button>
-                        ))}
-                      </div>
+          <!-- Automatic Day 1 localStorage progress detection banner -->
+          <div id="day1-sync-details" class="hidden mt-4 rounded-xl bg-white/10 border border-white/15 px-4 py-2.5 text-xs sm:text-sm text-emerald-200"></div>
+        </div>
 
-                      <div className="flex gap-2">
+        <!-- Hero Action Buttons -->
+        <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <a
+            id="hero-launch-link"
+            href="day-01-alltag-und-vergangenheit.html"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-sm"
+          >
+            <span>Open Lesson</span>
+            <span>→</span>
+          </a>
+
+          <button
+            id="hero-complete-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold border border-slate-600 bg-slate-800/90 text-white hover:bg-slate-700 transition cursor-pointer"
+          >
+            <span id="hero-complete-icon">○</span>
+            <span id="hero-complete-label">Mark Day Complete</span>
+          </button>
+
+          <button
+            id="hero-edit-btn"
+            type="button"
+            class="inline-flex items-center justify-center px-3.5 py-3 rounded-xl text-xs sm:text-sm font-medium border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 transition cursor-pointer"
+          >
+            Configure Link
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FILTER BAR: PHASES, WEEKS, STATUS, SEARCH
+         ===================================================================== -->
+    <section aria-label="Curriculum Filters" class="bg-white border border-slate-200/90 rounded-2xl shadow-xs p-4 sm:p-5 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Phase Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter by Phase">
+          <button type="button" data-phase-filter="all" class="phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white cursor-pointer">
+            All 180 Days
+          </button>
+          <button type="button" data-phase-filter="1" class="phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Phase 1 (1–60)
+          </button>
+          <button type="button" data-phase-filter="2" class="phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Phase 2 (61–120)
+          </button>
+          <button type="button" data-phase-filter="3" class="phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Phase 3 (121–180)
+          </button>
+        </div>
+
+        <!-- Search, Week Selector & Status Filter -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input
+            id="search-days-input"
+            type="search"
+            placeholder="Search day #, topic, grammar..."
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 w-full sm:w-56 focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+
+          <select
+            id="week-filter-select"
+            aria-label="Filter by Week"
+            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+          >
+            <option value="all">All 26 Weeks</option>
+          </select>
+
+          <select
+            id="status-filter-select"
+            aria-label="Filter by Lesson Status"
+            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+          >
+            <option value="all">All Statuses</option>
+            <option value="ready">Ready to Study</option>
+            <option value="completed">Completed</option>
+            <option value="upcoming">Upcoming</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <span id="visible-days-count">Showing 180 of 180 days across 26 weeks</span>
+        <button id="reset-filters-btn" type="button" class="font-semibold text-amber-700 hover:underline cursor-pointer">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         180-DAY STRUCTURED CURRICULUM GRID (GROUPED BY WEEK)
+         ===================================================================== -->
+    <main id="curriculum-weeks-container" class="space-y-8"></main>
+
+    <!-- Empty Filter State -->
+    <div id="empty-filter-state" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+      <p class="text-base font-bold text-slate-800">No days match your current search or filters.</p>
+      <p class="text-sm text-slate-500 mt-1">Try clearing the search box or switching back to All 180 Days.</p>
+      <button id="empty-reset-btn" type="button" class="mt-4 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
+        Show All 180 Days
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <span>180-Day German Learning Program (A2 → B2) · Self-Contained Study Hub</span>
+      <button id="reset-hub-progress-btn" type="button" class="text-rose-600 hover:underline font-medium cursor-pointer">
+        Reset Hub Progress
+      </button>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CONFIGURE LESSON LINK, TITLE & STATUS FOR ANY DAY
+       ========================================================================= -->
+  <div id="config-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-xl max-w-lg w-full p-6">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+        <div>
+          <span id="modal-day-badge" class="text-xs font-bold uppercase tracking-wider text-amber-700">Day 1 Configuration</span>
+          <h3 id="modal-title" class="text-lg font-bold text-slate-900 mt-0.5">Configure Lesson Link &amp; Status</h3>
+        </div>
+        <button id="close-modal-btn" type="button" class="px-2.5 py-1 rounded-lg text-sm font-semibold text-slate-500 hover:bg-slate-100 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="config-form" class="mt-4 space-y-4">
+        <input type="hidden" id="modal-day-number" />
+
+        <div>
+          <label for="modal-lesson-title" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Lesson Title
+          </label>
+          <input
+            id="modal-lesson-title"
+            type="text"
+            required
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+        </div>
+
+        <div>
+          <label for="modal-lesson-focus" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Grammar &amp; Vocabulary Focus
+          </label>
+          <input
+            id="modal-lesson-focus"
+            type="text"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+        </div>
+
+        <div>
+          <label for="modal-lesson-url" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Lesson HTML Filename or URL
+          </label>
+          <input
+            id="modal-lesson-url"
+            type="text"
+            placeholder="e.g., day-02.html or https://..."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900 font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+          <p class="mt-1 text-xs text-slate-500">
+            Use a relative filename like <code class="bg-slate-100 px-1 rounded">day-02.html</code> if hosted in the same GitHub repository.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modal-lesson-status" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Lesson Status
+            </label>
+            <select
+              id="modal-lesson-status"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+            >
+              <option value="ready">Ready (Launchable)</option>
+              <option value="upcoming">Upcoming (Planned)</option>
+            </select>
+          </div>
+
+          <div class="flex items-end">
+            <label class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 w-full cursor-pointer select-none">
+              <input id="modal-lesson-completed" type="checkbox" class="w-4 h-4 rounded accent-emerald-600" />
+              <span class="text-sm font-semibold text-slate-800">Completed</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button
+            id="modal-set-active-btn"
+            type="button"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 cursor-pointer"
+          >
+            Set as Today’s Focus
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="modal-cancel-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 180-DAY GERMAN STUDY HUB (A2 -> B2) — DATA & APPLICATION CONTROLLER
+     * Pure vanilla JS with localStorage persistence (`german_180_hub_v1`).
+     * =========================================================================
+     */
+
+    const HUB_STORAGE_KEY = "german_180_hub_v1";
+
+    // 26 Weekly Themes across the 3 Phases (180 Days total)
+    const WEEK_SYLLABUS = [
+      // PHASE 1: DAYS 1–60 (Weeks 1–9) — A2+ Foundation & Structure
+      { week: 1, phase: 1, title: "Alltag, Vergangenheit & Nebensätze", subtitle: "Building fluent everyday narrative and core clause word order" },
+      { week: 2, phase: 1, title: "Wohnen, Stadt & Mobilität", subtitle: "Two-way prepositions, local descriptions, and polite requests" },
+      { week: 3, phase: 1, title: "Beruf, Bewerbung & Arbeitsalltag", subtitle: "Modal verbs in past/present, temporal prepositions, and workplace vocabulary" },
+      { week: 4, phase: 1, title: "Gesundheit, Ernährung & Wohlbefinden", subtitle: "Reflexive verbs, giving advice with sollten, and expressing symptoms" },
+      { week: 5, phase: 1, title: "Einkaufen, Konsum & Dienstleistungen", subtitle: "Adjective endings (Nominative/Accusative) and comparative structures" },
+      { week: 6, phase: 1, title: "Freizeit, Kultur & Veranstaltungen", subtitle: "Future intentions with werden, invitations, and event reviews" },
+      { week: 7, phase: 1, title: "Reisen, Urlaub & Interkulturelles", subtitle: "Directional prepositions, recounting travel stories, and complaints" },
+      { week: 8, phase: 1, title: "Medien, Nachrichten & Digitales Leben", subtitle: "Relative clauses (Nominative/Accusative) and expressing opinions" },
+      { week: 9, phase: 1, title: "Phase-1 Konsolidierung & A2+/B1-Brücke", subtitle: "Comprehensive review of Days 1–59, verb-preposition pairs, and milestone check" },
+
+      // PHASE 2: DAYS 61–120 (Weeks 10–18) — B1 Fluency & Complex Clauses
+      { week: 10, phase: 2, title: "Bildung, Lernen & Lebenslanges Wissen", subtitle: "Infinitive clauses with um ... zu, ohne ... zu, and statt ... zu" },
+      { week: 11, phase: 2, title: "Beziehungen, Familie & Generationen", subtitle: "Dative & genitive relative clauses and nuanced emotional vocabulary" },
+      { week: 12, phase: 2, title: "Umwelt, Klima & Nachhaltigkeit", subtitle: "Causal & concessive connectors (obwohl, trotzdem, deshalb, da)" },
+      { week: 13, phase: 2, title: "Wirtschaft, Geld & Arbeitswelt im Wandel", subtitle: "Passive voice (Vorgangspassiv) in present and past tenses" },
+      { week: 14, phase: 2, title: "Wünsche, Hypothesen & Höflichkeit", subtitle: "Konjunktiv II (wäre, hätte, würde + Infinitiv, könnte) in everyday life" },
+      { week: 15, phase: 2, title: "Geschichte, Politik & Gesellschaft", subtitle: "Plusquamperfekt and temporal clauses with nachdem, bevor, während" },
+      { week: 16, phase: 2, title: "Kunst, Literatur & Film", subtitle: "Partizip I and Partizip II used as adjectives, describing atmosphere" },
+      { week: 17, phase: 2, title: "Wissenschaft, Technik & Zukunft", subtitle: "Two-part connectors (nicht nur ... sondern auch, sowohl ... als auch, weder ... noch)" },
+      { week: 18, phase: 2, title: "Phase-2 Konsolidierung & B1-Zertifikatscheck", subtitle: "Full B1 reading, listening/shadowing, and structured argumentation review" },
+
+      // PHASE 3: DAYS 121–180 (Weeks 19–26) — B2 Precision & Exam Readiness
+      { week: 19, phase: 3, title: "Argumentation, Debatte & Rhetorik", subtitle: "Advanced discourse markers, counterarguments, and formal register" },
+      { week: 20, phase: 3, title: "Arbeitsmarkt, Führung & Globalisierung", subtitle: "Passive alternatives (sich lassen + Infinitiv, -bar adjectives, man)" },
+      { week: 21, phase: 3, title: "Psychologie, Motivation & Verhalten", subtitle: "Nomen-Verb-Verbindungen (eine Entscheidung treffen, in Frage kommen)" },
+      { week: 22, phase: 3, title: "Recht, Ethik & Soziale Verantwortung", subtitle: "Subjective meaning of modal verbs (müsste, dürfte, soll, will)" },
+      { week: 23, phase: 3, title: "Forschung, Innovation & Künstliche Intelligenz", subtitle: "Extended participial attributes and nominalization vs. verbal style" },
+      { week: 24, phase: 3, title: "Kulturvergleich, Migration & Identität", subtitle: "Konjunktiv I for indirect speech in journalism and academic texts" },
+      { week: 25, phase: 3, title: "B2-Schreibtraining: Stellungnahme & Beschwerde", subtitle: "Cohesion, formal structure, stylistic precision, and error proofing" },
+      { week: 26, phase: 3, title: "B2-Generalprobe & 180-Tage-Abschluss", subtitle: "Final B2 mock modules, oral presentation mastery, and next-step roadmap" }
+    ];
+
+    // Custom curriculum entries for Days 1–7 (Week 1)
+    const WEEK_1_CUSTOM_DAYS = {
+      1: {
+        title: "Alltag und Vergangenheit",
+        focus: "25 Vokabeln · Präteritum vs. Perfekt · weil, dass, wenn",
+        url: "day-01-alltag-und-vergangenheit.html",
+        status: "ready"
+      },
+      2: {
+        title: "Arbeit, Studium & Ziele",
+        focus: "25 Vokabeln · Modalverben im Präteritum · um ... zu & damit",
+        url: "day-02.html",
+        status: "upcoming"
+      },
+      3: {
+        title: "Gesundheit & Körper",
+        focus: "25 Vokabeln · Reflexive Verben · Ratschläge mit sollten & Imperativ",
+        url: "day-03.html",
+        status: "upcoming"
+      },
+      4: {
+        title: "Medien & Kommunikation",
+        focus: "25 Vokabeln · Relativsätze (Nominativ/Akkusativ) · indirekte Fragen",
+        url: "day-04.html",
+        status: "upcoming"
+      },
+      5: {
+        title: "Reisen & Unterwegs",
+        focus: "25 Vokabeln · Wechselpräpositionen · Perfekt mit haben vs. sein",
+        url: "day-05.html",
+        status: "upcoming"
+      },
+      6: {
+        title: "Meinung äußern & Diskutieren",
+        focus: "25 Vokabeln · obwohl, trotzdem & deshalb · Redemittel für Diskussionen",
+        url: "day-06.html",
+        status: "upcoming"
+      },
+      7: {
+        title: "Wochenrückblick & B1-Check",
+        focus: "Wiederholung Woche 1 · Gemischtes Grammatik-Quiz · Freies Sprechen",
+        url: "day-07.html",
+        status: "upcoming"
+      }
+    };
+
+    // Topic seeds for Days 8–180 so every single day has a realistic, structured German topic
+    const DAILY_TOPIC_PATTERNS = [
+      { topic: "Wortschatz & Kontext", focus: "25 neue Vokabeln · Kollokationen · Hör- & Leseverstehen" },
+      { topic: "Struktur & Satzbau", focus: "Kern-Grammatik · Satzklammern · Interaktive Übungen" },
+      { topic: "Praxis & Alltagssituationen", focus: "Dialoge · Redemittel · Shadowing-Training" },
+      { topic: "Vertiefung & Komplexität", focus: "Nebensätze & Konnektoren · Textanalyse" },
+      { topic: "Aktiver Ausdruck", focus: "Schreibimpuls (100+ Wörter) · Sprechtraining" },
+      { topic: "Lesen & Hörverständnis", focus: "Authentischer Lesetext · Detailfragen · Wortschatz-Check" },
+      { topic: "Wochenrückblick & Transfer", focus: "Wochen-Quiz · Fehleranalyse · Partner-Übung" }
+    ];
+
+    function padDay(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function getPhaseForDay(dayNum) {
+      if (dayNum <= 60) return 1;
+      if (dayNum <= 120) return 2;
+      return 3;
+    }
+
+    function getWeekForDay(dayNum) {
+      // 26 weeks across 180 days (Weeks 1–25 have 7 days = 175 days; Week 26 has Days 176–180)
+      return Math.min(26, Math.ceil(dayNum / 7));
+    }
+
+    // Build baseline 180-day curriculum catalog
+    function buildBaseCatalog() {
+      const days = [];
+      for (let d = 1; d <= 180; d++) {
+        const weekNum = getWeekForDay(d);
+        const phaseNum = getPhaseForDay(d);
+        const weekInfo = WEEK_SYLLABUS[weekNum - 1];
+
+        if (WEEK_1_CUSTOM_DAYS[d]) {
+          const c = WEEK_1_CUSTOM_DAYS[d];
+          days.push({
+            day: d,
+            week: weekNum,
+            phase: phaseNum,
+            title: c.title,
+            focus: c.focus,
+            defaultUrl: c.url,
+            defaultStatus: c.status
+          });
+        } else {
+          const pattern = DAILY_TOPIC_PATTERNS[(d - 1) % DAILY_TOPIC_PATTERNS.length];
+          const shortWeekTopic = weekInfo.title.split("&")[0].trim();
+          days.push({
+            day: d,
+            week: weekNum,
+            phase: phaseNum,
+            title: `${shortWeekTopic}: ${pattern.topic}`,
+            focus: pattern.focus,
+            defaultUrl: `day-${padDay(d)}.html`,
+            defaultStatus: "upcoming"
+          });
+        }
+      }
+      return days;
+    }
+
+    const BASE_CATALOG = buildBaseCatalog();
+
+    // Default persisted state
+    function getDefaultState() {
+      return {
+        completedDays: [],        // array of completed day numbers [1, 2, ...]
+        activeFocusDay: 1,        // which day is highlighted in Today's Focus hero card
+        dayOverrides: {},         // { [dayNum]: { title?, focus?, url?, status? } }
+        phaseFilter: "all",       // 'all' | '1' | '2' | '3'
+        weekFilter: "all",        // 'all' | '1'..'26'
+        statusFilter: "all",      // 'all' | 'ready' | 'completed' | 'upcoming'
+        searchQuery: "",
+        showGroupPanel: false
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(HUB_STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...getDefaultState(),
+          ...parsed,
+          completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
+          dayOverrides: parsed.dayOverrides && typeof parsed.dayOverrides === "object" ? parsed.dayOverrides : {}
+        };
+      } catch (err) {
+        console.warn("Failed to parse hub localStorage state:", err);
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(HUB_STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn("Failed to save hub state:", err);
+      }
+    }
+
+    // Merge base day info with user overrides
+    function getResolvedDay(dayNum) {
+      const base = BASE_CATALOG[dayNum - 1];
+      const ov = state.dayOverrides[dayNum] || {};
+      const isCompleted = state.completedDays.includes(dayNum);
+      return {
+        ...base,
+        title: ov.title || base.title,
+        focus: ov.focus || base.focus,
+        url: ov.url !== undefined ? ov.url : base.defaultUrl,
+        status: ov.status || base.defaultStatus,
+        completed: isCompleted
+      };
+    }
+
+    // Inspect localStorage for Day 1 app progress if hosted on same origin
+    function detectDay1ExternalProgress() {
+      const candidateKeys = [
+        "german_180_day_w1_d1_progress_v1",
+        "deutsch_w1d1_state_v1"
+      ];
+
+      for (const key of candidateKeys) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) continue;
+          const data = JSON.parse(raw);
+          if (Array.isArray(data.masteredVocab)) {
+            return {
+              found: true,
+              summary: `Day 1 Progress Synced: ${data.masteredVocab.length}/25 vocabulary words mastered in browser storage.`
+            };
+          }
+          if (Array.isArray(data.learnedVocabIds)) {
+            return {
+              found: true,
+              summary: `Day 1 Progress Synced: ${data.learnedVocabIds.length}/25 vocabulary words learned in browser storage.`
+            };
+          }
+        } catch (e) {
+          // Ignore malformed external keys
+        }
+      }
+      return { found: false, summary: "" };
+    }
+
+    // Compute consecutive completion streak (counting from Day 1 or highest contiguous block)
+    function computeStreak(completedSet) {
+      if (completedSet.size === 0) return 0;
+      const sorted = Array.from(completedSet).sort((a, b) => a - b);
+      let maxRun = 1;
+      let currentRun = 1;
+      for (let i = 1; i < sorted.length; i++) {
+        if (sorted[i] === sorted[i - 1] + 1) {
+          currentRun++;
+          if (currentRun > maxRun) maxRun = currentRun;
+        } else {
+          currentRun = 1;
+        }
+      }
+      return maxRun;
+    }
+
+    // Inline status banner helper (no alert/confirm)
+    let pendingHubReset = false;
+    function showInlineBanner(message, { tone = "info", confirmReset = false } = {}) {
+      const banner = document.getElementById("inline-banner");
+      const textEl = document.getElementById("inline-banner-text");
+      const closeBtn = document.getElementById("inline-banner-close");
+
+      const tones = {
+        info: "bg-sky-50 border-sky-200 text-sky-900",
+        success: "bg-emerald-50 border-emerald-200 text-emerald-950",
+        warning: "bg-amber-50 border-amber-200 text-amber-950"
+      };
+
+      banner.className = `mb-6 rounded-xl border px-4 py-3 text-sm font-medium flex flex-wrap items-center justify-between gap-3 ${tones[tone] || tones.info}`;
+      textEl.textContent = message;
+
+      // Remove any existing confirm button
+      const oldConfirm = document.getElementById("confirm-hub-reset-action");
+      if (oldConfirm) oldConfirm.remove();
+
+      if (confirmReset) {
+        const confirmBtn = document.createElement("button");
+        confirmBtn.id = "confirm-hub-reset-action";
+        confirmBtn.type = "button";
+        confirmBtn.className = "px-3 py-1 rounded-lg text-xs font-bold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer mr-2";
+        confirmBtn.textContent = "Confirm Reset";
+        confirmBtn.addEventListener("click", () => {
+          state = getDefaultState();
+          saveState();
+          pendingHubReset = false;
+          renderAll();
+          showInlineBanner("Hub progress and custom overrides have been reset.", { tone: "success" });
+        });
+        closeBtn.parentNode.insertBefore(confirmBtn, closeBtn);
+        closeBtn.textContent = "Cancel";
+      } else {
+        closeBtn.textContent = "Dismiss";
+      }
+
+      banner.classList.remove("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Populate Week dropdown options once
+    function populateWeekSelector() {
+      const select = document.getElementById("week-filter-select");
+      WEEK_SYLLABUS.forEach((w) => {
+        const opt = document.createElement("option");
+        opt.value = String(w.week);
+        opt.textContent = `Week ${w.week}: ${w.title}`;
+        select.appendChild(opt);
+      });
+    }
+
+    // Render Top Stats, Phase Progress Bars, and Active Milestone
+    function renderGlobalStats() {
+      const completedSet = new Set(state.completedDays);
+      const totalCompleted = completedSet.size;
+      const percent = Math.round((totalCompleted / 180) * 100);
+      const streak = computeStreak(completedSet);
+
+      let p1 = 0, p2 = 0, p3 = 0, readyCount = 0;
+      for (let d = 1; d <= 180; d++) {
+        const item = getResolvedDay(d);
+        if (item.completed) {
+          if (d <= 60) p1++;
+          else if (d <= 120) p2++;
+          else p3++;
+        }
+        if (item.status === "ready") readyCount++;
+      }
+
+      document.getElementById("stat-completed-days").textContent = String(totalCompleted);
+      document.getElementById("stat-ready-count").textContent =
+        `${readyCount} ${readyCount === 1 ? "lesson" : "lessons"} marked Ready`;
+      document.getElementById("stat-percent").textContent = `${percent}%`;
+      document.getElementById("stat-streak").textContent = String(streak);
+
+      // Determine active milestone based on highest uncompleted or active focus day
+      const activeDayObj = getResolvedDay(state.activeFocusDay || 1);
+      const milestoneBadge = document.getElementById("current-cefr-badge");
+      const milestoneTitle = document.getElementById("stat-milestone-title");
+      const milestoneSub = document.getElementById("stat-milestone-sub");
+
+      if (activeDayObj.phase === 1) {
+        milestoneBadge.textContent = "Phase 1 · A2+ Foundation & Structure";
+        milestoneTitle.textContent = "A2+ Foundation";
+        milestoneSub.textContent = "Days 1–60 · Core Grammar & Routine";
+      } else if (activeDayObj.phase === 2) {
+        milestoneBadge.textContent = "Phase 2 · B1 Fluency & Complex Clauses";
+        milestoneTitle.textContent = "B1 Fluency";
+        milestoneSub.textContent = "Days 61–120 · Clauses & Nuance";
+      } else {
+        milestoneBadge.textContent = "Phase 3 · B2 Precision & Exam Readiness";
+        milestoneTitle.textContent = "B2 Exam Readiness";
+        milestoneSub.textContent = "Days 121–180 · Rhetoric & Precision";
+      }
+
+      // Segmented bar widths (each phase represents up to 33.33% of total bar)
+      document.getElementById("bar-phase-1").style.width = `${(p1 / 180) * 100}%`;
+      document.getElementById("bar-phase-2").style.width = `${(p2 / 180) * 100}%`;
+      document.getElementById("bar-phase-3").style.width = `${(p3 / 180) * 100}%`;
+      document.getElementById("phase-breakdown-text").textContent =
+        `Phase 1: ${p1}/60 · Phase 2: ${p2}/60 · Phase 3: ${p3}/60`;
+
+      // Group panel visibility & share URL input
+      const groupPanel = document.getElementById("group-study-panel");
+      const groupBtn = document.getElementById("toggle-group-banner-btn");
+      groupPanel.classList.toggle("hidden", !state.showGroupPanel);
+      groupBtn.setAttribute("aria-pressed", String(state.showGroupPanel));
+      if (state.showGroupPanel) {
+        document.getElementById("hub-share-url-input").value = window.location.href;
+      }
+    }
+
+    // Render Today's Focus Hero Card
+    function renderHeroCard() {
+      const focusDay = getResolvedDay(state.activeFocusDay || 1);
+      const phaseNames = {
+        1: "Phase 1 (A2+ Foundation)",
+        2: "Phase 2 (B1 Fluency)",
+        3: "Phase 3 (B2 Precision)"
+      };
+
+      document.getElementById("hero-week-phase").textContent =
+        `Week ${focusDay.week} · ${phaseNames[focusDay.phase]}`;
+      document.getElementById("hero-lesson-title").textContent =
+        `Day ${focusDay.day}: ${focusDay.title}`;
+      document.getElementById("hero-lesson-subtitle").textContent = focusDay.focus;
+
+      const launchLink = document.getElementById("hero-launch-link");
+      launchLink.href = focusDay.url || `day-${padDay(focusDay.day)}.html`;
+
+      const completeBtn = document.getElementById("hero-complete-btn");
+      const completeIcon = document.getElementById("hero-complete-icon");
+      const completeLabel = document.getElementById("hero-complete-label");
+
+      if (focusDay.completed) {
+        completeBtn.className = "inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold border border-emerald-500 bg-emerald-600 text-white hover:bg-emerald-500 transition cursor-pointer";
+        completeIcon.textContent = "✓";
+        completeLabel.textContent = "Completed";
+      } else {
+        completeBtn.className = "inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold border border-slate-600 bg-slate-800/90 text-white hover:bg-slate-700 transition cursor-pointer";
+        completeIcon.textContent = "○";
+        completeLabel.textContent = "Mark Day Complete";
+      }
+
+      // Day 1 automatic browser progress detection
+      const syncInfo = detectDay1ExternalProgress();
+      const syncBadge = document.getElementById("day1-sync-badge");
+      const syncDetails = document.getElementById("day1-sync-details");
+      if (syncInfo.found && focusDay.day === 1) {
+        syncBadge.classList.remove("hidden");
+        syncDetails.textContent = syncInfo.summary;
+        syncDetails.classList.remove("hidden");
+      } else {
+        syncBadge.classList.add("hidden");
+        syncDetails.classList.add("hidden");
+      }
+    }
+
+    // Render Filter Controls & 180-Day Weekly Grid
+    function renderCurriculumGrid() {
+      // Sync filter UI controls
+      document.querySelectorAll(".phase-tab").forEach((btn) => {
+        const active = btn.dataset.phaseFilter === state.phaseFilter;
+        btn.className = active
+          ? "phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white cursor-pointer"
+          : "phase-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+      });
+
+      document.getElementById("week-filter-select").value = state.weekFilter;
+      document.getElementById("status-filter-select").value = state.statusFilter;
+      const searchInput = document.getElementById("search-days-input");
+      if (searchInput.value !== state.searchQuery) {
+        searchInput.value = state.searchQuery;
+      }
+
+      const query = state.searchQuery.trim().toLowerCase();
+      const container = document.getElementById("curriculum-weeks-container");
+      const emptyState = document.getElementById("empty-filter-state");
+      container.innerHTML = "";
+
+      let totalMatchedDays = 0;
+
+      WEEK_SYLLABUS.forEach((weekMeta) => {
+        if (state.phaseFilter !== "all" && String(weekMeta.phase) !== state.phaseFilter) {
+          return;
+        }
+        if (state.weekFilter !== "all" && String(weekMeta.week) !== state.weekFilter) {
+          return;
+        }
+
+        const startDay = (weekMeta.week - 1) * 7 + 1;
+        const endDay = Math.min(180, weekMeta.week * 7);
+        const weekDays = [];
+
+        for (let d = startDay; d <= endDay; d++) {
+          const dayObj = getResolvedDay(d);
+
+          // Status filter check
+          if (state.statusFilter === "completed" && !dayObj.completed) continue;
+          if (state.statusFilter === "ready" && dayObj.status !== "ready") continue;
+          if (state.statusFilter === "upcoming" && (dayObj.status !== "upcoming" || dayObj.completed)) continue;
+
+          // Search query check
+          if (query) {
+            const haystack = `day ${dayObj.day} tag ${dayObj.day} ${dayObj.title} ${dayObj.focus} ${weekMeta.title}`.toLowerCase();
+            if (!haystack.includes(query)) continue;
+          }
+
+          weekDays.push(dayObj);
+        }
+
+        if (weekDays.length === 0) return;
+        totalMatchedDays += weekDays.length;
+
+        // Calculate completed days within this full week
+        let weekDoneCount = 0;
+        const weekTotalCount = endDay - startDay + 1;
+        for (let d = startDay; d <= endDay; d++) {
+          if (state.completedDays.includes(d)) weekDoneCount++;
+        }
+
+        const phasePillColors = {
+          1: "bg-amber-100 text-amber-900 border-amber-200",
+          2: "bg-indigo-100 text-indigo-900 border-indigo-200",
+          3: "bg-emerald-100 text-emerald-900 border-emerald-200"
+        };
+
+        const weekSection = document.createElement("section");
+        weekSection.className = "bg-white border border-slate-200/90 rounded-2xl shadow-xs p-5 sm:p-6";
+
+        const cardsHtml = weekDays
+          .map((dObj) => {
+            const isFocus = state.activeFocusDay === dObj.day;
+            const isReady = dObj.status === "ready";
+            const statusBadge = dObj.completed
+              ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Completed</span>`
+              : isReady
+              ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200">Ready</span>`
+              : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Upcoming</span>`;
+
+            const cardBorder = dObj.completed
+              ? "border-emerald-200 bg-emerald-50/30"
+              : isFocus
+              ? "border-amber-400 bg-amber-50/35 ring-1 ring-amber-300"
+              : isReady
+              ? "border-slate-300 bg-white"
+              : "border-slate-200/90 bg-slate-50/40";
+
+            const launchButtonHtml = isReady
+              ? `<a href="${escapeHtml(dObj.url)}" class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition">Open →</a>`
+              : `<button type="button" data-open-config="${dObj.day}" class="config-day-btn inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer">Attach Link</button>`;
+
+            return `
+              <article class="card-hover rounded-xl border p-4 flex flex-col justify-between ${cardBorder}">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <label class="inline-flex items-center gap-2 cursor-pointer select-none">
                         <input
-                          ref={quizInputRef}
-                          type="text"
-                          value={quizInput}
-                          disabled={quizFeedback !== null}
-                          onChange={(e) => setQuizInput(e.target.value)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter') {
-                              e.preventDefault();
-                              if (quizFeedback === null) checkVocabQuiz();
-                              else {
-                                setQuizIndex((p) => (p + 1) % DAY1_VOCAB.length);
-                                setQuizInput('');
-                                setQuizFeedback(null);
-                              }
-                            }
-                          }}
-                          placeholder="z.B. der Wecker oder verschlafen..."
-                          className="flex-1 px-4 py-3 rounded-xl border-2 border-stone-200 focus:border-[#1B4332] focus:outline-none text-sm font-bold"
+                          type="checkbox"
+                          data-toggle-day="${dObj.day}"
+                          ${dObj.completed ? "checked" : ""}
+                          aria-label="Mark Day ${dObj.day} complete"
+                          class="day-complete-checkbox w-4 h-4 rounded accent-emerald-600 cursor-pointer"
                         />
-                        {quizFeedback === null ? (
-                          <button
-                            onClick={checkVocabQuiz}
-                            className="px-5 py-3 rounded-xl bg-[#1B4332] text-white text-xs font-bold"
-                          >
-                            Prüfen
-                          </button>
-                        ) : (
-                          <button
-                            onClick={() => {
-                              setQuizIndex((p) => (p + 1) % DAY1_VOCAB.length);
-                              setQuizInput('');
-                              setQuizFeedback(null);
-                            }}
-                            className="px-5 py-3 rounded-xl bg-[#D97706] text-white text-xs font-bold"
-                          >
-                            Nächstes
-                          </button>
-                        )}
-                      </div>
-
-                      {quizFeedback && (
-                        <div
-                          className={`p-4 rounded-2xl border text-sm font-bold ${
-                            quizFeedback.isCorrect
-                              ? 'bg-emerald-50 border-emerald-200 text-[#1B4332]'
-                              : 'bg-rose-50 border-rose-200 text-[#BE123C]'
-                          }`}
-                        >
-                          {quizFeedback.isCorrect
-                            ? `✓ Richtig! „${quizFeedback.expected}“`
-                            : `✗ Richtige Lösung: „${quizFeedback.expected}“`}
-                        </div>
-                      )}
-                    </>
-                  );
-                })()}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* ====================================================================
-            TAB 2: 2. GRAMMATIK & DRILLS
-           ==================================================================== */}
-        {activeTab === 'grammar' && (
-          <div className="space-y-6">
-            {/* Side-by-Side Concise Grammar Reference Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Card A: Präteritum vs. Perfekt */}
-              <div className="bg-white rounded-3xl border border-stone-200 p-6 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#1B4332] text-xs font-extrabold">
-                    Teil A · Vergangenheit im Alltag
-                  </span>
-                </div>
-                <h2 className="text-lg font-extrabold text-[#1E293B]">
-                  Präteritum vs. Perfekt
-                </h2>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  Im gesprochenen Deutsch nutzt man für fast alle Handlungen das{' '}
-                  <strong>Perfekt</strong> (<em>Ich habe verschlafen. Ich bin umgestiegen.</em>).
-                  Aber für <strong>sein, haben</strong> und die <strong>Modalverben</strong> nutzt
-                  man im Alltag das <strong>Präteritum</strong>:
-                </p>
-                <div className="grid grid-cols-2 gap-2 text-xs bg-[#FAF9F6] p-3.5 rounded-2xl border border-stone-200">
-                  <div>
-                    <div className="font-extrabold text-[#1B4332] mb-1">sein & haben</div>
-                    <ul className="space-y-0.5 text-stone-700 font-medium">
-                      <li>sein → <strong>ich war / wir waren</strong></li>
-                      <li>haben → <strong>ich hatte / wir hatten</strong></li>
-                    </ul>
-                  </div>
-                  <div>
-                    <div className="font-extrabold text-[#D97706] mb-1">
-                      Modalverben (ohne Umlaut!)
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Day ${dObj.day}</span>
+                      </label>
+                      ${isFocus ? `<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-900 text-amber-300">Focus</span>` : ""}
                     </div>
-                    <ul className="space-y-0.5 text-stone-700 font-medium">
-                      <li>können → <strong>konnte</strong></li>
-                      <li>müssen → <strong>musste</strong></li>
-                      <li>wollen → <strong>wollte</strong></li>
-                      <li>dürfen / sollen → <strong>durfte / sollte</strong></li>
-                    </ul>
+                    ${statusBadge}
                   </div>
-                </div>
-              </div>
 
-              {/* Card B: Nebensätze mit weil, dass, wenn */}
-              <div className="bg-white rounded-3xl border border-stone-200 p-6 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="px-2.5 py-1 rounded-lg bg-amber-50 text-[#D97706] text-xs font-extrabold">
-                    Teil B · Satzbau & Konnektoren
-                  </span>
-                </div>
-                <h2 className="text-lg font-extrabold text-[#1E293B]">
-                  Nebensätze mit „weil“, „dass“ & „wenn“
-                </h2>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  Nach <strong>weil</strong> (Grund), <strong>dass</strong> (Tatsache/Aussage) und{' '}
-                  <strong>wenn</strong> (Bedingung/Zeit) steht immer ein Komma und das{' '}
-                  <strong>konjugierte Verb wandert ganz ans Ende</strong>. Trennbare Verben wachsen
-                  wieder zusammen!
-                </p>
-                <div className="space-y-1.5 text-xs bg-[#FAF9F6] p-3.5 rounded-2xl border border-stone-200 text-stone-800">
-                  <p>
-                    • Ich kam zu spät, <strong>weil</strong> der Zug Verspätung{' '}
-                    <strong className="text-[#1B4332] underline">hatte</strong>.
-                  </p>
-                  <p>
-                    • Ich bin froh, <strong>dass</strong> der Zug pünktlich{' '}
-                    <strong className="text-[#1B4332] underline">abfährt</strong>. (ab·fahren)
-                  </p>
-                  <p>
-                    • <strong>Wenn</strong> es regnet,{' '}
-                    <strong className="text-[#D97706] underline">nehme</strong> ich den Bus.
-                    (Verb–Komma–Verb)
+                  <h4 class="mt-2 text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                    ${escapeHtml(dObj.title)}
+                  </h4>
+                  <p class="mt-1 text-xs text-slate-600 leading-relaxed">
+                    ${escapeHtml(dObj.focus)}
                   </p>
                 </div>
-              </div>
-            </div>
 
-            {/* Filter & Score Bar */}
-            <div className="bg-white rounded-2xl border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  { id: 'ALL', label: 'Alle 18 Übungen' },
-                  { id: 'A', label: 'Teil A: Präteritum vs. Perfekt (9)' },
-                  { id: 'B', label: 'Teil B: weil / dass / wenn (9)' }
-                ].map((f) => (
+                <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2">
                   <button
-                    key={f.id}
-                    onClick={() => setGrammarPartFilter(f.id)}
-                    className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
-                      grammarPartFilter === f.id
-                        ? 'bg-[#1B4332] text-white'
-                        : 'bg-[#FAF9F6] text-stone-600 border border-stone-200 hover:bg-stone-100'
-                    }`}
+                    type="button"
+                    data-open-config="${dObj.day}"
+                    class="config-day-btn text-xs font-medium text-slate-500 hover:text-slate-900 underline decoration-slate-300 underline-offset-2 cursor-pointer"
                   >
-                    {f.label}
+                    Edit / Link
                   </button>
-                ))}
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-extrabold text-[#1B4332]">
-                  Punktzahl: {correctGrammarTotal} / {GRAMMAR_EXERCISES.length}
-                </span>
-                <button
-                  onClick={() => {
-                    setState((prev) => ({ ...prev, grammarAnswers: {} }));
-                    setGrammarInputs({});
-                  }}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-700"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" /> Reset
-                </button>
-              </div>
-            </div>
-
-            {/* 18 Interactive Grammar Drills */}
-            <div className="space-y-4">
-              {visibleExercises.map((ex, idx) => {
-                const record = state.grammarAnswers[ex.id];
-                const currentInput = grammarInputs[ex.id] || '';
-
-                return (
-                  <div
-                    key={ex.id}
-                    className={`bg-white rounded-2xl border p-5 space-y-3 transition ${
-                      record
-                        ? record.correct
-                          ? 'border-emerald-300'
-                          : 'border-rose-300'
-                        : 'border-stone-200'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-stone-400">
-                        Übung {idx + 1} · {ex.part}
-                      </span>
-                      {record && (
-                        <span
-                          className={`text-xs font-extrabold inline-flex items-center gap-1 ${
-                            record.correct ? 'text-[#1B4332]' : 'text-[#BE123C]'
-                          }`}
-                        >
-                          {record.correct ? (
-                            <>
-                              <CheckCircle2 className="w-4 h-4" /> Richtig
-                            </>
-                          ) : (
-                            <>
-                              <XCircle className="w-4 h-4" /> Lösung: {ex.answer}
-                            </>
-                          )}
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-sm sm:text-base font-bold text-[#1E293B]">{ex.prompt}</p>
-                    {showEnglish && (
-                      <p className="text-xs text-stone-500 italic">Hint: {ex.hintEn}</p>
-                    )}
-
-                    {/* Multiple Choice Input */}
-                    {ex.type === 'choice' && (
-                      <div className="flex flex-wrap gap-2 pt-1">
-                        {ex.options.map((opt) => {
-                          const isPicked = record?.userAnswer === opt;
-                          const isAnswer = opt === ex.answer;
-                          let style =
-                            'bg-[#FAF9F6] border-stone-200 text-stone-800 hover:border-[#1B4332]';
-                          if (record) {
-                            if (isAnswer)
-                              style =
-                                'bg-emerald-50 border-emerald-500 text-[#1B4332] font-extrabold';
-                            else if (isPicked && !isAnswer)
-                              style = 'bg-rose-50 border-rose-400 text-[#BE123C]';
-                          }
-                          return (
-                            <button
-                              key={opt}
-                              disabled={Boolean(record)}
-                              onClick={() => submitGrammarAnswer(ex, opt)}
-                              className={`px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition ${style}`}
-                            >
-                              {opt}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-
-                    {/* Typing Input with German Special Characters */}
-                    {ex.type === 'input' && (
-                      <div className="space-y-2 pt-1">
-                        {!record && (
-                          <div className="flex flex-wrap gap-1">
-                            {SPECIAL_CHARS.map((ch) => (
-                              <button
-                                key={ch}
-                                type="button"
-                                onClick={() =>
-                                  setGrammarInputs((prev) => ({
-                                    ...prev,
-                                    [ex.id]: (prev[ex.id] || '') + ch
-                                  }))
-                                }
-                                className="w-7 h-7 rounded-md bg-[#FAF9F6] hover:bg-stone-200 border border-stone-200 text-xs font-bold"
-                              >
-                                {ch}
-                              </button>
-                            ))}
-                          </div>
-                        )}
-                        <div className="flex flex-col sm:flex-row gap-2 max-w-lg">
-                          <input
-                            type="text"
-                            disabled={Boolean(record)}
-                            value={record ? record.userAnswer : currentInput}
-                            onChange={(e) =>
-                              setGrammarInputs((prev) => ({
-                                ...prev,
-                                [ex.id]: e.target.value
-                              }))
-                            }
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter') {
-                                e.preventDefault();
-                                submitGrammarAnswer(ex, currentInput);
-                              }
-                            }}
-                            placeholder="Antwort eingeben..."
-                            className="flex-1 px-3.5 py-2 rounded-xl border border-stone-300 focus:border-[#1B4332] focus:outline-none text-sm font-bold"
-                          />
-                          {!record && (
-                            <button
-                              onClick={() => submitGrammarAnswer(ex, currentInput)}
-                              className="px-4 py-2 rounded-xl bg-[#1B4332] text-white text-xs font-bold"
-                            >
-                              Prüfen
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {record && (
-                      <div className="p-3 rounded-xl bg-[#FAF9F6] border border-stone-200 text-xs text-stone-700">
-                        💡 <strong>Erklärung:</strong> {ex.explanation}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* ====================================================================
-            TAB 3: 3. LESEN & HÖREN (SHADOWING)
-           ==================================================================== */}
-        {activeTab === 'reading' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left 8 Cols: Story & Comprehension */}
-            <div className="lg:col-span-8 space-y-6">
-              <article className="bg-white rounded-3xl border border-stone-200 overflow-hidden">
-                <div className="p-6 sm:p-8 bg-[#FAF9F6] border-b border-stone-200 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-[#1B4332] text-white text-xs font-extrabold">
-                      {DAY1_STORY.level} · Lesetext & Shadowing
-                    </span>
-
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <button
-                        onClick={() => setReaderSpeed(0.75)}
-                        className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border ${
-                          readerSpeed === 0.75
-                            ? 'bg-[#D97706] text-white border-[#D97706]'
-                            : 'bg-white text-stone-700 border-stone-200'
-                        }`}
-                      >
-                        0.75x Langsam
-                      </button>
-                      <button
-                        onClick={() => setReaderSpeed(0.95)}
-                        className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border ${
-                          readerSpeed === 0.95
-                            ? 'bg-[#1B4332] text-white border-[#1B4332]'
-                            : 'bg-white text-stone-700 border-stone-200'
-                        }`}
-                      >
-                        1.0x Normal
-                      </button>
-                      {speakingText ? (
-                        <button
-                          onClick={stopSpeech}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#BE123C] text-white text-xs font-bold"
-                        >
-                          <Square className="w-3.5 h-3.5" /> Stopp
-                        </button>
-                      ) : (
-                        <button
-                          onClick={() =>
-                            speakGerman(
-                              DAY1_STORY.paragraphs.map((p) => p.de).join(' '),
-                              readerSpeed
-                            )
-                          }
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#1B4332] text-white text-xs font-bold"
-                        >
-                          <Volume2 className="w-3.5 h-3.5" /> Alles vorlesen
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
-                      {DAY1_STORY.titleDe}
-                    </h2>
-                    {showEnglish && (
-                      <p className="text-base font-bold text-[#1B4332] mt-1">
-                        {DAY1_STORY.titleEn}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {/* 3 Clickable Paragraphs */}
-                <div className="p-6 sm:p-8 space-y-6">
-                  {DAY1_STORY.paragraphs.map((para, pIdx) => (
-                    <div
-                      key={pIdx}
-                      className="p-4 sm:p-5 rounded-2xl border border-stone-200/80 bg-white space-y-3"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <p className="text-base sm:text-lg text-[#1E293B] leading-loose">
-                          {renderStoryText(para.de)}
-                        </p>
-                        <button
-                          onClick={() => speakGerman(para.de, readerSpeed)}
-                          className="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#1B4332] shrink-0"
-                          title="Absatz anhören & laut nachsprechen"
-                        >
-                          <Volume2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                      {showEnglish && (
-                        <p className="text-xs sm:text-sm text-stone-500 italic pt-2.5 border-t border-stone-100 leading-relaxed">
-                          {para.en}
-                        </p>
-                      )}
-                    </div>
-                  ))}
+                  ${launchButtonHtml}
                 </div>
               </article>
+            `;
+          })
+          .join("");
 
-              {/* 5 Comprehension Questions */}
-              <div className="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 space-y-5">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-extrabold text-[#1E293B]">
-                    Leseverständnis (5 Fragen zum Text)
-                  </h3>
-                  <button
-                    onClick={() =>
-                      setState((prev) => ({ ...prev, storyQuizSubmitted: true }))
-                    }
-                    className="px-4 py-2 rounded-xl bg-[#1B4332] text-white text-xs font-bold"
-                  >
-                    Antworten prüfen
-                  </button>
-                </div>
-
-                <div className="space-y-4">
-                  {DAY1_STORY.questions.map((qItem, qIdx) => {
-                    const picked = state.storyQuizAnswers[qIdx];
-                    return (
-                      <div
-                        key={qIdx}
-                        className="p-4 rounded-2xl bg-[#FAF9F6] border border-stone-200 space-y-2"
-                      >
-                        <p className="text-sm font-bold text-[#1E293B]">
-                          {qIdx + 1}. {qItem.q}
-                        </p>
-                        <div className="space-y-1.5">
-                          {qItem.options.map((opt, oIdx) => {
-                            const isPicked = picked === oIdx;
-                            const isRight = qItem.answerIdx === oIdx;
-                            let cls =
-                              'bg-white border-stone-200 text-stone-700 hover:border-[#1B4332]';
-                            if (state.storyQuizSubmitted) {
-                              if (isRight)
-                                cls =
-                                  'bg-emerald-50 border-emerald-500 text-[#1B4332] font-bold';
-                              else if (isPicked && !isRight)
-                                cls = 'bg-rose-50 border-rose-400 text-[#BE123C]';
-                            } else if (isPicked) {
-                              cls = 'bg-[#1B4332] border-[#1B4332] text-white font-bold';
-                            }
-
-                            return (
-                              <button
-                                key={oIdx}
-                                onClick={() =>
-                                  !state.storyQuizSubmitted &&
-                                  setState((prev) => ({
-                                    ...prev,
-                                    storyQuizAnswers: {
-                                      ...prev.storyQuizAnswers,
-                                      [qIdx]: oIdx
-                                    }
-                                  }))
-                                }
-                                className={`w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}`}
-                              >
-                                {opt}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Right 4 Cols: Sticky Click-Word Dictionary */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
-              {selectedReaderWord && (
-                <div className="bg-white rounded-3xl border-2 border-[#1B4332]/20 p-5 sm:p-6 space-y-3 shadow-2xs">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#1B4332]">
-                      Klick-Wörterbuch
-                    </span>
-                    <button
-                      onClick={() =>
-                        speakGerman(selectedReaderWord.base.split('(')[0].trim(), 0.85)
-                      }
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-[#1B4332] text-xs font-bold"
-                    >
-                      <Volume2 className="w-3.5 h-3.5" /> Anhören
-                    </button>
-                  </div>
-
-                  <div className="text-2xl font-extrabold text-[#1E293B]">
-                    {selectedReaderWord.base}
-                  </div>
-                  <div className="text-xs font-semibold text-stone-500">
-                    {selectedReaderWord.note}
-                  </div>
-                  <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-stone-200">
-                    <div className="text-[10px] font-bold uppercase text-stone-400">
-                      English Translation
-                    </div>
-                    <div className="text-base font-extrabold text-[#1B4332] mt-0.5">
-                      {selectedReaderWord.en}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <div className="bg-white rounded-3xl border border-stone-200 p-5 space-y-2.5">
-                <h4 className="text-xs font-extrabold uppercase tracking-wider text-stone-400">
-                  Shadowing-Anleitung (40 Min.)
-                </h4>
-                <ol className="text-xs text-stone-600 space-y-1.5 list-decimal pl-4">
-                  <li>Lies den Text zuerst still und klicke unbekannte Wörter an.</li>
-                  <li>Spiele jeden Absatz auf <strong>0.75x</strong> ab und lies halblaut mit.</li>
-                  <li>Spiele ihn auf <strong>1.0x</strong> ab und imitiere Betonung & Pausen.</li>
-                </ol>
-              </div>
-            </aside>
-          </div>
-        )}
-
-        {/* ====================================================================
-            TAB 4: 4. SPRECHEN & SCHREIBEN (ACTIVE OUTPUT STUDIO)
-           ==================================================================== */}
-        {activeTab === 'output' && (
-          <div className="space-y-8">
-            {/* PART 1: 3 STRUCTURED SPEAKING PROMPTS */}
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-xl font-extrabold text-[#1E293B]">
-                    Teil 1: Aktives Sprechen (3 Sprech-Impulse)
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-500">
-                    Nutze die Redemittel und sprich 2–3 Minuten laut auf Deutsch.
-                  </p>
-                </div>
-                {liveTranscript && (
-                  <div className="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-[#1B4332] max-w-md">
-                    <strong>Erkannt:</strong> „{liveTranscript}“
-                  </div>
-                )}
-              </div>
-
-              <div className="grid grid-cols-1 gap-5">
-                {SPEAKING_PROMPTS.map((sp) => {
-                  const isPracticed = state.spokenPromptIds.includes(sp.id);
-                  const isThisRec = isRecording && activePromptRecId === sp.id;
-                  return (
-                    <div
-                      key={sp.id}
-                      className={`bg-white rounded-3xl border p-6 space-y-4 ${
-                        isPracticed ? 'border-emerald-300' : 'border-stone-200'
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-start justify-between gap-3">
-                        <div className="space-y-1 max-w-2xl">
-                          <span className="text-xs font-extrabold text-[#D97706]">
-                            {sp.title}
-                          </span>
-                          <p className="text-base font-bold text-[#1E293B]">{sp.promptDe}</p>
-                          {showEnglish && (
-                            <p className="text-xs text-stone-500 italic">{sp.promptEn}</p>
-                          )}
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => togglePromptRecording(sp.id)}
-                            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
-                              isThisRec
-                                ? 'bg-[#BE123C] text-white animate-pulse'
-                                : 'bg-[#1B4332] text-white hover:bg-emerald-900'
-                            }`}
-                          >
-                            {micAvailable ? (
-                              isThisRec ? (
-                                <>
-                                  <MicOff className="w-3.5 h-3.5" /> Stopp
-                                </>
-                              ) : (
-                                <>
-                                  <Mic className="w-3.5 h-3.5" /> Sprechen & Aufnehmen
-                                </>
-                              )
-                            ) : (
-                              <>
-                                <Check className="w-3.5 h-3.5" />
-                                {isPracticed ? 'Gesprochen ✓' : 'Als gesprochen markieren'}
-                              </>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-
-                      {/* Redemittel */}
-                      <div className="bg-[#FAF9F6] rounded-2xl p-4 border border-stone-200/80 space-y-2">
-                        <div className="text-[11px] font-extrabold uppercase tracking-wider text-stone-400">
-                          Nützliche Redemittel (Sentence Starters):
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {sp.redemittel.map((rm, idx) => (
-                            <div
-                              key={idx}
-                              className="p-2.5 rounded-xl bg-white border border-stone-200/70 text-xs"
-                            >
-                              <div className="font-bold text-[#1E293B]">„{rm.de}“</div>
-                              {showEnglish && (
-                                <div className="text-stone-500 italic mt-0.5">{rm.en}</div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* B1 Model Response */}
-                      <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200/70 space-y-1.5">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-extrabold uppercase text-[#1B4332]">
-                            B1-Musterantwort (Anhören & Vergleichen)
-                          </span>
-                          <button
-                            onClick={() => speakGerman(sp.modelDe, 0.92)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white text-[#1B4332] text-xs font-bold border border-emerald-200"
-                          >
-                            <Volume2 className="w-3.5 h-3.5" /> Anhören
-                          </button>
-                        </div>
-                        <p className="text-xs sm:text-sm font-medium text-[#1E293B] leading-relaxed">
-                          „{sp.modelDe}“
-                        </p>
-                        {showEnglish && (
-                          <p className="text-xs text-stone-500 italic">{sp.modelEn}</p>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* PART 2: GUIDED WRITING TASK WITH LIVE STRUCTURE CHECKER */}
-            <div className="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <span className="px-2.5 py-1 rounded-lg bg-amber-50 text-[#D97706] text-xs font-extrabold">
-                    Teil 2 · Schreibaufgabe (80–120 Wörter)
-                  </span>
-                  <h2 className="text-xl font-extrabold text-[#1E293B] mt-1">
-                    Mein chaotischer Tag oder mein letztes Wochenende
-                  </h2>
-                  <p className="text-xs sm:text-sm text-stone-600 mt-0.5">
-                    Schreibe einen kurzen Text (80–120 Wörter) und baue alle Zielstrukturen von
-                    Tag 1 aktiv ein:
-                  </p>
-                </div>
-                <div className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] border border-stone-200 text-xs font-extrabold">
-                  Wörter:{' '}
-                  <span
-                    className={
-                      writingAnalysis.wordCount >= 80
-                        ? 'text-[#1B4332]'
-                        : 'text-[#D97706]'
-                    }
-                  >
-                    {writingAnalysis.wordCount}
-                  </span>{' '}
-                  / 80–120
-                </div>
-              </div>
-
-              {/* Live Grammar & Structure Checklist Badges */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-                {[
-                  {
-                    label: '80–120 Wörter',
-                    ok: writingAnalysis.hasEnoughWords
-                  },
-                  {
-                    label: '≥ 3 Perfekt-Verben',
-                    ok: writingAnalysis.hasEnoughPerfekt
-                  },
-                  {
-                    label: '≥ 2 Präteritum (war/hatte/Modal)',
-                    ok: writingAnalysis.hasEnoughModals
-                  },
-                  {
-                    label: '1× „weil“',
-                    ok: writingAnalysis.hasWeil
-                  },
-                  {
-                    label: '1× „dass“',
-                    ok: writingAnalysis.hasDass
-                  },
-                  {
-                    label: '1× „wenn“',
-                    ok: writingAnalysis.hasWenn
-                  }
-                ].map((chk, i) => (
-                  <div
-                    key={i}
-                    className={`px-3 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 ${
-                      chk.ok
-                        ? 'bg-emerald-50 border-emerald-300 text-[#1B4332]'
-                        : 'bg-[#FAF9F6] border-stone-200 text-stone-500'
-                    }`}
-                  >
-                    {chk.ok ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#1B4332] shrink-0" />
-                    ) : (
-                      <div className="w-3.5 h-3.5 rounded-full border border-stone-300 shrink-0" />
-                    )}
-                    <span className="truncate">{chk.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* German Special Chars + Textarea */}
-              <div className="space-y-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {SPECIAL_CHARS.map((ch) => (
-                    <button
-                      key={ch}
-                      type="button"
-                      onClick={() =>
-                        setState((prev) => ({
-                          ...prev,
-                          writingDraft: (prev.writingDraft || '') + ch
-                        }))
-                      }
-                      className="w-8 h-8 rounded-lg bg-[#FAF9F6] hover:bg-stone-200 border border-stone-200 text-xs font-bold"
-                    >
-                      {ch}
-                    </button>
-                  ))}
-                </div>
-
-                <textarea
-                  rows={6}
-                  value={state.writingDraft}
-                  onChange={(e) =>
-                    setState((prev) => ({ ...prev, writingDraft: e.target.value }))
-                  }
-                  placeholder="Schreibe hier deinen Text... Beispiel: Am letzten Samstag wollte ich eigentlich früh aufstehen, aber ich habe verschlafen, weil..."
-                  className="w-full p-4 rounded-2xl border-2 border-stone-200 focus:border-[#1B4332] focus:outline-none text-sm sm:text-base leading-relaxed"
-                />
-              </div>
-
-              {(writingAnalysis.uniqueModals.length > 0 ||
-                writingAnalysis.participleMatches.length > 0) && (
-                <div className="p-3.5 rounded-2xl bg-[#FAF9F6] border border-stone-200 text-xs text-stone-600 flex flex-wrap gap-4">
-                  {writingAnalysis.uniqueModals.length > 0 && (
-                    <div>
-                      <strong className="text-[#1B4332]">Erkannte Präteritum-Formen:</strong>{' '}
-                      {writingAnalysis.uniqueModals.join(', ')}
-                    </div>
-                  )}
-                  {writingAnalysis.participleMatches.length > 0 && (
-                    <div>
-                      <strong className="text-[#D97706]">Erkannte Partizip-II-Formen:</strong>{' '}
-                      {writingAnalysis.participleMatches.join(', ')}
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* ====================================================================
-            TAB 5: 5. TAGES-CHECKLISTE (2H 45M TRACKER & READINESS SCORECARD)
-           ==================================================================== */}
-        {activeTab === 'checklist' && (
-          <div className="max-w-4xl mx-auto space-y-6">
-            {/* Pomodoro Focus Timer */}
-            <div className="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="space-y-1 text-center sm:text-left">
-                <span className="px-2.5 py-1 rounded-full bg-amber-50 text-[#D97706] text-xs font-extrabold">
-                  Pomodoro Fokus-Timer
+        weekSection.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${phasePillColors[weekMeta.phase]}">
+                  Phase ${weekMeta.phase} · Week ${weekMeta.week}
                 </span>
-                <h2 className="text-2xl font-extrabold text-[#1E293B]">
-                  25-Minuten Lerneinheit
-                </h2>
-                <p className="text-xs sm:text-sm text-stone-500">
-                  Arbeite in konzentrierten 25-Minuten-Blöcken für dein Tagesziel (2 Std. 45 Min.).
-                </p>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="text-4xl sm:text-5xl font-mono font-extrabold text-[#1B4332]">
-                  {formatTimer(pomodoroSec)}
-                </div>
-                <div className="flex flex-col gap-2">
-                  <button
-                    onClick={() => setPomodoroRunning((p) => !p)}
-                    className="px-4 py-2 rounded-xl bg-[#1B4332] text-white text-xs font-bold inline-flex items-center gap-1.5"
-                  >
-                    {pomodoroRunning ? (
-                      <>
-                        <Pause className="w-3.5 h-3.5" /> Pause
-                      </>
-                    ) : (
-                      <>
-                        <Play className="w-3.5 h-3.5" /> Start
-                      </>
-                    )}
-                  </button>
-                  <button
-                    onClick={() => {
-                      setPomodoroRunning(false);
-                      setPomodoroSec(25 * 60);
-                    }}
-                    className="px-4 py-1.5 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold"
-                  >
-                    Reset
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* 2h 45m Routine Checklist */}
-            <div className="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-extrabold text-[#1E293B]">
-                  Tagesplan · Woche 1, Tag 1 (Gesamt: 2 Std. 45 Min.)
-                </h3>
-                <span className="text-xs font-extrabold text-[#1B4332]">
-                  {state.completedRoutineIds.length} / {DAILY_ROUTINE_BLOCKS.length} Blöcke erledigt
+                <span class="text-xs font-semibold text-slate-500">
+                  Days ${startDay}–${endDay}
                 </span>
               </div>
-
-              <div className="space-y-3">
-                {DAILY_ROUTINE_BLOCKS.map((blk) => {
-                  const done = state.completedRoutineIds.includes(blk.id);
-                  return (
-                    <div
-                      key={blk.id}
-                      onClick={() =>
-                        setState((prev) => ({
-                          ...prev,
-                          completedRoutineIds: done
-                            ? prev.completedRoutineIds.filter((x) => x !== blk.id)
-                            : [...prev.completedRoutineIds, blk.id]
-                        }))
-                      }
-                      className={`p-4 rounded-2xl border-2 cursor-pointer transition flex items-start gap-3.5 ${
-                        done
-                          ? 'bg-emerald-50/50 border-[#1B4332]'
-                          : 'bg-[#FAF9F6] border-stone-200 hover:border-[#1B4332]/50'
-                      }`}
-                    >
-                      <div
-                        className={`w-6 h-6 rounded-lg flex items-center justify-center mt-0.5 shrink-0 ${
-                          done
-                            ? 'bg-[#1B4332] text-white'
-                            : 'bg-white border-2 border-stone-300'
-                        }`}
-                      >
-                        {done && <Check className="w-4 h-4" />}
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-extrabold text-sm sm:text-base text-[#1E293B]">
-                            {blk.title}
-                          </span>
-                          <span className="px-2.5 py-0.5 rounded-lg bg-white border border-stone-200 text-xs font-bold text-[#D97706]">
-                            {blk.minutes} Min.
-                          </span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-stone-600 mt-1">{blk.detail}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1">${escapeHtml(weekMeta.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(weekMeta.subtitle)}</p>
             </div>
-
-            {/* Readiness Scorecard for Day 2 */}
-            <div className="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 className="text-lg font-extrabold text-[#1E293B]">
-                    Tag-1-Auswertung & Bereit für Tag 2
-                  </h3>
-                  <p className="text-xs text-stone-500">
-                    Dein Fortschritt wird automatisch in deinem Browser gespeichert.
-                  </p>
-                </div>
-                <span className="px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#1B4332] text-sm font-extrabold border border-emerald-200">
-                  Gesamtstand: {overallProgressPct}%
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-stone-200">
-                  <div className="text-xs text-stone-500 font-semibold">Wortschatz</div>
-                  <div className="text-2xl font-extrabold text-[#1E293B] mt-1">
-                    {state.learnedVocabIds.length} / 25
-                  </div>
-                </div>
-                <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-stone-200">
-                  <div className="text-xs text-stone-500 font-semibold">Grammatik</div>
-                  <div className="text-2xl font-extrabold text-[#1B4332] mt-1">
-                    {correctGrammarTotal} / 18
-                  </div>
-                </div>
-                <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-stone-200">
-                  <div className="text-xs text-stone-500 font-semibold">Lesetext</div>
-                  <div className="text-2xl font-extrabold text-[#D97706] mt-1">
-                    {state.storyQuizSubmitted ? 'Geprüft ✓' : 'Offen'}
-                  </div>
-                </div>
-                <div className="p-4 rounded-2xl bg-[#FAF9F6] border border-stone-200">
-                  <div className="text-xs text-stone-500 font-semibold">Schreibtext</div>
-                  <div className="text-2xl font-extrabold text-[#1E293B] mt-1">
-                    {writingAnalysis.wordCount} Wörter
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="text-xs sm:text-sm text-[#1B4332] font-medium">
-                  {overallProgressPct >= 75
-                    ? '🎉 Starke Leistung! Du hast Tag 1 gemeistert und bist bereit für Woche 1, Tag 2 (Perfekt mit „sein“ vs. „haben“ + temporale Nebensätze mit „als“ vs. „wenn“).'
-                    : 'Arbeite die 5 Tabs oben durch, bis du mindestens 75% erreichst, und frag dann nach „Woche 1, Tag 2“!'}
-                </div>
-              </div>
+            <div class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 self-start sm:self-auto tabular-nums">
+              ${weekDoneCount} / ${weekTotalCount} Days Done
             </div>
           </div>
-        )}
-      </main>
-    </div>
-  );
-}
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+            ${cardsHtml}
+          </div>
+        `;
+
+        container.appendChild(weekSection);
+      });
+
+      document.getElementById("visible-days-count").textContent =
+        `Showing ${totalMatchedDays} of 180 days`;
+      emptyState.classList.toggle("hidden", totalMatchedDays > 0);
+
+      // Bind day completion checkboxes
+      container.querySelectorAll(".day-complete-checkbox").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const dayNum = Number(cb.dataset.toggleDay);
+          toggleDayCompletion(dayNum, cb.checked);
+        });
+      });
+
+      // Bind Edit / Attach Link buttons
+      container.querySelectorAll(".config-day-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dayNum = Number(btn.dataset.openConfig);
+          openConfigModal(dayNum);
+        });
+      });
+    }
+
+    function toggleDayCompletion(dayNum, forceState) {
+      const idx = state.completedDays.indexOf(dayNum);
+      const shouldComplete = typeof forceState === "boolean" ? forceState : idx === -1;
+
+      if (shouldComplete && idx === -1) {
+        state.completedDays.push(dayNum);
+      } else if (!shouldComplete && idx >= 0) {
+        state.completedDays.splice(idx, 1);
+      }
+      saveState();
+      renderAll();
+    }
+
+    // Open Lesson Configuration Modal
+    function openConfigModal(dayNum) {
+      const dObj = getResolvedDay(dayNum);
+      document.getElementById("modal-day-number").value = String(dayNum);
+      document.getElementById("modal-day-badge").textContent = `Day ${dayNum} · Week ${dObj.week} · Phase ${dObj.phase}`;
+      document.getElementById("modal-title").textContent = `Configure Day ${dayNum}`;
+      document.getElementById("modal-lesson-title").value = dObj.title;
+      document.getElementById("modal-lesson-focus").value = dObj.focus;
+      document.getElementById("modal-lesson-url").value = dObj.url;
+      document.getElementById("modal-lesson-status").value = dObj.status;
+      document.getElementById("modal-lesson-completed").checked = dObj.completed;
+
+      document.getElementById("config-modal").classList.remove("hidden");
+    }
+
+    function closeConfigModal() {
+      document.getElementById("config-modal").classList.add("hidden");
+    }
+
+    function renderAll() {
+      renderGlobalStats();
+      renderHeroCard();
+      renderCurriculumGrid();
+    }
+
+    function bindStaticEvents() {
+      // Group Study Panel Toggle
+      document.getElementById("toggle-group-banner-btn").addEventListener("click", () => {
+        state.showGroupPanel = !state.showGroupPanel;
+        saveState();
+        renderGlobalStats();
+      });
+
+      // Copy Shareable Hub URL using execCommand fallback for iframe compatibility
+      document.getElementById("copy-hub-url-btn").addEventListener("click", () => {
+        const input = document.getElementById("hub-share-url-input");
+        input.value = window.location.href;
+        input.select();
+        input.setSelectionRange(0, 99999);
+        try {
+          document.execCommand("copy");
+          showInlineBanner("Hub link copied to clipboard! Share it with your study group.", { tone: "success" });
+        } catch (err) {
+          showInlineBanner("Select the link in the box and copy it to share with friends.", { tone: "info" });
+        }
+      });
+
+      // Export JSON Backup
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          program: "180-Day German Study Hub",
+          state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "german-180-day-hub-backup.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showInlineBanner("Progress backup downloaded as german-180-day-hub-backup.json.", { tone: "success" });
+      });
+
+      // Import JSON Backup
+      document.getElementById("import-json-input").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result));
+            const importedState = parsed.state ? parsed.state : parsed;
+            if (!Array.isArray(importedState.completedDays)) {
+              throw new Error("Invalid backup format");
+            }
+            state = {
+              ...getDefaultState(),
+              ...importedState
+            };
+            saveState();
+            renderAll();
+            showInlineBanner("Backup restored! Your 180-day progress and lesson links are updated.", { tone: "success" });
+          } catch (err) {
+            showInlineBanner("Could not import that JSON file. Please choose a valid hub backup file.", { tone: "warning" });
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      // Hero Card Actions
+      document.getElementById("hero-complete-btn").addEventListener("click", () => {
+        toggleDayCompletion(state.activeFocusDay || 1);
+      });
+
+      document.getElementById("hero-edit-btn").addEventListener("click", () => {
+        openConfigModal(state.activeFocusDay || 1);
+      });
+
+      // Filter Controls
+      document.querySelectorAll(".phase-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.phaseFilter = tab.dataset.phaseFilter;
+          saveState();
+          renderCurriculumGrid();
+        });
+      });
+
+      document.getElementById("week-filter-select").addEventListener("change", (e) => {
+        state.weekFilter = e.target.value;
+        saveState();
+        renderCurriculumGrid();
+      });
+
+      document.getElementById("status-filter-select").addEventListener("change", (e) => {
+        state.statusFilter = e.target.value;
+        saveState();
+        renderCurriculumGrid();
+      });
+
+      document.getElementById("search-days-input").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        saveState();
+        renderCurriculumGrid();
+      });
+
+      const resetFilters = () => {
+        state.phaseFilter = "all";
+        state.weekFilter = "all";
+        state.statusFilter = "all";
+        state.searchQuery = "";
+        saveState();
+        renderCurriculumGrid();
+      };
+
+      document.getElementById("reset-filters-btn").addEventListener("click", resetFilters);
+      document.getElementById("empty-reset-btn").addEventListener("click", resetFilters);
+
+      // Modal Events
+      document.getElementById("close-modal-btn").addEventListener("click", closeConfigModal);
+      document.getElementById("modal-cancel-btn").addEventListener("click", closeConfigModal);
+
+      document.getElementById("modal-set-active-btn").addEventListener("click", () => {
+        const dayNum = Number(document.getElementById("modal-day-number").value);
+        state.activeFocusDay = dayNum;
+        saveState();
+        renderHeroCard();
+        renderCurriculumGrid();
+        showInlineBanner(`Day ${dayNum} is now set as Today’s Focus.`, { tone: "info" });
+      });
+
+      document.getElementById("config-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const dayNum = Number(document.getElementById("modal-day-number").value);
+        const title = document.getElementById("modal-lesson-title").value.trim();
+        const focus = document.getElementById("modal-lesson-focus").value.trim();
+        const url = document.getElementById("modal-lesson-url").value.trim();
+        const status = document.getElementById("modal-lesson-status").value;
+        const completed = document.getElementById("modal-lesson-completed").checked;
+
+        state.dayOverrides[dayNum] = { title, focus, url, status };
+        toggleDayCompletion(dayNum, completed);
+        saveState();
+        closeConfigModal();
+        renderAll();
+        showInlineBanner(`Saved settings for Day ${dayNum}.`, { tone: "success" });
+      });
+
+      // Inline Banner Dismiss
+      document.getElementById("inline-banner-close").addEventListener("click", () => {
+        pendingHubReset = false;
+        document.getElementById("inline-banner").classList.add("hidden");
+      });
+
+      // Reset Hub Progress
+      document.getElementById("reset-hub-progress-btn").addEventListener("click", () => {
+        if (pendingHubReset) {
+          pendingHubReset = false;
+          document.getElementById("inline-banner").classList.add("hidden");
+          return;
+        }
+        pendingHubReset = true;
+        showInlineBanner("Reset all 180-day completion checkmarks and custom lesson links?", {
+          tone: "warning",
+          confirmReset: true
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      populateWeekSelector();
+      bindStaticEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
